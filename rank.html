@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TapTap 模仿项目排行榜页面：热玩榜、新游榜、预约榜。">
+  <title>排行榜 | 叶浩然 24002120407</title>
+  <!-- 作者：叶浩然  学号：24002120407  页面：栏目首页（二级页面） -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body data-page="rank">
+  <div class="yhr_app yhr_app--plain">
+    <header class="yhr_topbar yhr_topbar--sub">
+      <a class="yhr_icon-btn" href="index.html" aria-label="返回首页">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-back"></use></svg>
+      </a>
+      <h1 class="yhr_topbar-title">排行榜</h1>
+      <div class="yhr_topbar-actions">
+        <button class="yhr_icon-btn" type="button" data-yhr-theme aria-label="切换深浅色主题">
+          <svg class="yhr_icon yhr_icon-moon" aria-hidden="true"><use href="images/icons.svg#i-moon"></use></svg>
+          <svg class="yhr_icon yhr_icon-sun" aria-hidden="true"><use href="images/icons.svg#i-sun"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="yhr_page yhr_page-enter">
+      <div class="yhr_rank-tabs" role="tablist" aria-label="榜单切换">
+        <button class="yhr_rank-tab is-active" type="button" data-tab="hot" role="tab" aria-selected="true">热玩榜</button>
+        <button class="yhr_rank-tab" type="button" data-tab="new" role="tab" aria-selected="false">新游榜</button>
+        <button class="yhr_rank-tab" type="button" data-tab="reserve" role="tab" aria-selected="false">预约榜</button>
+      </div>
+
+      <section class="yhr_podium" id="yhrPodium" aria-label="前三名"></section>
+      <div class="yhr_rank-list" id="yhrRankList"></div>
+    </main>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/rank.js"></script>
+</body>
+</html>
