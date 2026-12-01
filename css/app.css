@@ -624,7 +624,7 @@
 .yhr_home-hero {
   position: relative;
   margin: 0 -16px;
-  padding: 20px 16px 22px;
+  padding: 20px 16px 24px;
   border-radius: 0 0 26px 26px;
   background: linear-gradient(140deg, #0fb3bb 0%, #2f7bff 62%, #5b6bff 100%);
   color: #fff;
@@ -752,7 +752,7 @@
 
 /* 分类宫格 */
 .yhr_cat-card {
-  margin-top: 14px;
+  margin-top: 20px;
   padding: 18px 8px 6px;
   border-radius: 20px;
   background: var(--yhr-card);
@@ -809,7 +809,7 @@
 .yhr_feed-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .yhr_home-card {
