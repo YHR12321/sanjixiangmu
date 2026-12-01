@@ -1,0 +1,619 @@
+/* ============================================================
+   高级网页设计 I 期末项目 · TapTap 模仿
+   姓名：叶浩然    学号：24002120407
+   文件：css/app.css  应用外壳 / 顶部栏 / 底部导航 / 通用模块
+   ============================================================ */
+
+/* ---------------- 应用外壳 ---------------- */
+.yhr_app {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--yhr-bg);
+  box-shadow: 0 0 60px rgba(10, 30, 60, 0.08);
+  padding-bottom: calc(var(--yhr-nav-h) + 24px);
+  overflow-x: hidden;
+  transition: background-color 0.3s;
+}
+
+.yhr_app--plain {
+  padding-bottom: 24px;
+}
+
+.yhr_page {
+  padding: 2px 16px 18px;
+}
+
+@media (min-width: 520px) {
+  .yhr_app {
+    min-height: 100vh;
+  }
+}
+
+/* ---------------- 顶部栏 ---------------- */
+.yhr_topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 14px;
+  background: var(--yhr-topbar);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.yhr_brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.yhr_brand img {
+  width: 30px;
+  height: 30px;
+}
+
+.yhr_brand-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  background: linear-gradient(120deg, #17c8ce, #2f7bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.yhr_search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--yhr-text-3);
+  background: var(--yhr-chip);
+}
+
+.yhr_search .yhr_icon {
+  width: 15px;
+  height: 15px;
+}
+
+.yhr_icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--yhr-text-2);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.yhr_icon-btn:hover {
+  background: var(--yhr-chip);
+}
+
+/* 子页面顶部栏 */
+.yhr_topbar--sub {
+  justify-content: flex-start;
+}
+
+.yhr_topbar-title {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  padding-right: 36px;
+}
+
+.yhr_topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---------------- 底部导航 ---------------- */
+.yhr_tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  max-width: 480px;
+  height: calc(var(--yhr-nav-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--yhr-nav);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--yhr-line);
+  transform: translateX(-50%);
+}
+
+.yhr_tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: var(--yhr-text-3);
+  transition: color 0.2s;
+}
+
+.yhr_tab .yhr_icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.7;
+}
+
+.yhr_tab::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  width: 46px;
+  height: 30px;
+  border-radius: 12px;
+  background: transparent;
+  transition: background-color 0.25s;
+}
+
+.yhr_tab.is-active {
+  color: var(--yhr-brand);
+}
+
+.yhr_tab.is-active::before {
+  background: var(--yhr-brand-soft);
+}
+
+.yhr_tab .yhr_icon,
+.yhr_tab span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------------- 区块标题 ---------------- */
+.yhr_section {
+  margin-top: 22px;
+}
+
+.yhr_section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.yhr_section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.yhr_section-title::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--yhr-brand), var(--yhr-blue));
+}
+
+.yhr_link-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 12px;
+  color: var(--yhr-text-3);
+}
+
+.yhr_link-more .yhr_icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------------- 首页轮播 ---------------- */
+.yhr_banner {
+  position: relative;
+  margin-top: 10px;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--yhr-card-2);
+  box-shadow: var(--yhr-shadow);
+  touch-action: pan-y;
+}
+
+.yhr_banner-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.35, 0.1, 0.25, 1);
+  will-change: transform;
+}
+
+.yhr_banner-item {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+.yhr_banner-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yhr_banner-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 18, 28, 0.78) 0%,
+    rgba(4, 18, 28, 0.25) 58%,
+    rgba(4, 18, 28, 0) 100%
+  );
+}
+
+.yhr_banner-text {
+  position: absolute;
+  left: 16px;
+  right: 34%;
+  bottom: 18px;
+  color: #fff;
+}
+
+.yhr_banner-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(4px);
+}
+
+.yhr_banner-title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.yhr_banner-sub {
+  margin-top: 3px;
+  font-size: 12px;
+  opacity: 0.86;
+}
+
+.yhr_banner-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.yhr_banner-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  transition: width 0.25s, background-color 0.25s;
+}
+
+.yhr_banner-dot.is-active {
+  width: 16px;
+  background: #fff;
+}
+
+/* ---------------- 快捷入口 ---------------- */
+.yhr_quick {
+  display: flex;
+  gap: 8px;
+  margin: 14px -16px 0;
+  padding: 2px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.yhr_quick::-webkit-scrollbar {
+  display: none;
+}
+
+.yhr_quick-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 8px 13px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--yhr-text-2);
+  background: var(--yhr-card);
+  box-shadow: var(--yhr-shadow);
+  transition: transform 0.2s, color 0.2s;
+}
+
+.yhr_quick-item:active {
+  transform: scale(0.95);
+}
+
+.yhr_quick-item .yhr_icon {
+  width: 16px;
+  height: 16px;
+  color: var(--yhr-brand);
+}
+
+/* ---------------- 游戏卡片（双列瀑布） ---------------- */
+.yhr_feed-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.yhr_game-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--yhr-radius);
+  overflow: hidden;
+  background: var(--yhr-card);
+  box-shadow: var(--yhr-shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.yhr_game-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--yhr-shadow-lg);
+}
+
+.yhr_game-cover {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--yhr-card-2);
+}
+
+.yhr_game-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.yhr_game-card:hover .yhr_game-cover img {
+  transform: scale(1.05);
+}
+
+.yhr_game-score {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffcf5c;
+  background: rgba(8, 14, 20, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.yhr_game-score .yhr_icon {
+  width: 11px;
+  height: 11px;
+  stroke: none;
+  fill: currentColor;
+}
+
+.yhr_game-flag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #ff9a4d, #ff5f6d);
+  box-shadow: 0 4px 10px rgba(255, 95, 109, 0.35);
+}
+
+.yhr_game-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px 10px;
+}
+
+.yhr_game-name {
+  font-size: 14px;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.yhr_game-tags {
+  display: flex;
+  gap: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.yhr_game-reason {
+  font-size: 11px;
+  color: var(--yhr-text-3);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.yhr_feed-end {
+  padding: 18px 10px 6px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--yhr-text-3);
+}
+
+.yhr_game-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.yhr_game-dl {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--yhr-text-3);
+}
+
+.yhr_game-dl .yhr_icon {
+  width: 12px;
+  height: 12px;
+}
+
+.yhr_install {
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--yhr-brand-deep);
+  background: var(--yhr-brand-soft);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.yhr_install.is-done {
+  color: var(--yhr-text-3);
+  background: var(--yhr-chip);
+}
+
+/* ---------------- 横向游戏列表项 ---------------- */
+.yhr_row-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--yhr-radius);
+  background: var(--yhr-card);
+  box-shadow: var(--yhr-shadow);
+  transition: transform 0.2s;
+}
+
+.yhr_row-item:active {
+  transform: scale(0.99);
+}
+
+.yhr_row-cover {
+  width: 64px;
+  height: 82px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--yhr-card-2);
+}
+
+.yhr_row-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.yhr_row-title {
+  font-size: 14px;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.yhr_row-desc {
+  font-size: 12px;
+  color: var(--yhr-text-3);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.yhr_row-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yhr_row-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+/* ---------------- 返回顶部 ---------------- */
+.yhr_backtop {
+  position: fixed;
+  right: max(16px, calc(50vw - 224px));
+  bottom: calc(var(--yhr-nav-h) + 20px);
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--yhr-text-2);
+  background: var(--yhr-card);
+  box-shadow: var(--yhr-shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+}
+
+.yhr_backtop.is-show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.yhr_backtop .yhr_icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------------- 页面加载错误 ---------------- */
+.yhr_error {
+  padding: 30px 20px;
+  text-align: center;
+  color: var(--yhr-text-3);
+  font-size: 13px;
+  line-height: 1.8;
+}
