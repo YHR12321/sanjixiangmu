@@ -1,0 +1,39 @@
+{
+  "banners": [
+    {
+      "id": "b1",
+      "image": "images/banners/banner-1.svg",
+      "tag": "版本前瞻",
+      "title": "《鸣潮》2.4 版本",
+      "subtitle": "风起之时 · 全新共鸣者登场",
+      "gameId": "wuthering"
+    },
+    {
+      "id": "b2",
+      "image": "images/banners/banner-2.svg",
+      "tag": "编辑推荐",
+      "title": "崩坏：星穹铁道",
+      "subtitle": "登上星穹列车，开启银河冒险",
+      "gameId": "starrail"
+    },
+    {
+      "id": "b3",
+      "image": "images/banners/banner-3.svg",
+      "tag": "限时活动",
+      "title": "王者荣耀 · 峡谷庆典",
+      "subtitle": "登录即领限定皮肤与英雄",
+      "gameId": "hok"
+    }
+  ],
+  "recommend": [
+    { "gameId": "wuthering", "reason": "因为你关注了「开放世界」" },
+    { "gameId": "genshin", "reason": "9.1 分 · 本周口碑上升" },
+    { "gameId": "starrail", "reason": "编辑推荐 · 剧情向佳作" },
+    { "gameId": "arknights", "reason": "相似玩家都在玩" },
+    { "gameId": "sky", "reason": "治愈系 · 适合睡前放松" },
+    { "gameId": "zzz", "reason": "动作手感出色" },
+    { "gameId": "egg", "reason": "好友都在玩的派对游戏" },
+    { "gameId": "reverse", "reason": "复古美学 · 高分推荐" }
+  ],
+  "searchHot": ["原神", "星穹铁道", "王者荣耀", "蛋仔派对", "鸣潮", "明日方舟"]
+}

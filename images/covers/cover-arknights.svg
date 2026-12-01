@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="854" viewBox="0 0 640 854">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#1b2433"/></linearGradient>
+    <pattern id="haz" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="30" height="60" fill="#f2c53d"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1220" stop-opacity="0"/><stop offset="1" stop-color="#0b1220" stop-opacity=".92"/></linearGradient>
+  </defs>
+  <rect width="640" height="854" fill="url(#bg)"/>
+  <g opacity=".16" stroke="#7fd8ff" fill="none" stroke-width="2">
+    <path d="M60 120h180v220H60Z"/><path d="M400 460h190v180H400Z"/><path d="M110 520l160-180"/>
+  </g>
+  <path d="M0 640h640v40H0Z" fill="url(#haz)"/>
+  <path d="M0 720h640v18H0Z" fill="url(#haz)" opacity=".6"/>
+  <g transform="translate(320 400)">
+    <path d="M0-190 165-95v190L0 190-165 95V-95Z" fill="#111a28" stroke="#e9f4ff" stroke-width="6"/>
+    <path d="M0-110 92-57v114L0 110-92 57V-57Z" fill="none" stroke="#f2c53d" stroke-width="5" opacity=".9"/>
+    <path d="M-36-6h72M0-42v72" stroke="#7fd8ff" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <rect y="520" width="640" height="334" fill="url(#fade)"/>
+  <g fill="#f2c53d" opacity=".9"><circle cx="80" cy="90" r="5"/><circle cx="560" cy="180" r="4"/><circle cx="520" cy="120" r="2.5"/></g>
+</svg>

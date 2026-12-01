@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TapTap 模仿项目首页 - 发现好游戏。高级网页设计 I 期末作品。">
+  <title>TapTap · 发现好游戏 | 叶浩然 24002120407</title>
+  <!-- 作者：叶浩然  学号：24002120407  页面：网站首页（一级页面） -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body data-page="home">
+  <div class="yhr_app">
+    <header class="yhr_topbar">
+      <a class="yhr_brand" href="index.html" aria-label="TapTap 首页">
+        <img src="images/logo.svg" alt="TapTap Logo">
+        <span class="yhr_brand-name">TapTap</span>
+      </a>
+      <a class="yhr_search" href="library.html" aria-label="搜索游戏">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-search"></use></svg>
+        <span>搜索游戏、帖子</span>
+      </a>
+      <button class="yhr_icon-btn" type="button" data-yhr-theme aria-label="切换深浅色主题">
+        <svg class="yhr_icon yhr_icon-moon" aria-hidden="true"><use href="images/icons.svg#i-moon"></use></svg>
+        <svg class="yhr_icon yhr_icon-sun" aria-hidden="true"><use href="images/icons.svg#i-sun"></use></svg>
+      </button>
+    </header>
+
+    <main class="yhr_page yhr_page-enter">
+      <section class="yhr_banner" id="yhrBanner" aria-label="推荐横幅">
+        <div class="yhr_banner-track" id="yhrBannerTrack"></div>
+        <div class="yhr_banner-dots" id="yhrBannerDots"></div>
+      </section>
+
+      <nav class="yhr_quick" aria-label="快捷入口">
+        <a class="yhr_quick-item" href="rank.html?tab=hot">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-fire"></use></svg>热玩榜
+        </a>
+        <a class="yhr_quick-item" href="rank.html?tab=new">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-clock"></use></svg>新游榜
+        </a>
+        <a class="yhr_quick-item" href="rank.html?tab=reserve">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-bookmark"></use></svg>预约榜
+        </a>
+        <a class="yhr_quick-item" href="library.html">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-grid"></use></svg>全部分类
+        </a>
+        <a class="yhr_quick-item" href="community.html">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-chat"></use></svg>社区精选
+        </a>
+      </nav>
+
+      <section class="yhr_section" aria-label="为你推荐">
+        <div class="yhr_section-head">
+          <h2 class="yhr_section-title">为你推荐</h2>
+          <a class="yhr_link-more" href="library.html">全部游戏
+            <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-arrow-right"></use></svg>
+          </a>
+        </div>
+        <div class="yhr_feed-grid" id="yhrFeed"></div>
+        <div id="yhrFeedMore"></div>
+      </section>
+    </main>
+
+    <nav class="yhr_tabbar" aria-label="底部导航">
+      <a class="yhr_tab is-active" href="index.html" aria-current="page">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-home"></use></svg>
+        <span>首页</span>
+      </a>
+      <a class="yhr_tab" href="library.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-grid"></use></svg>
+        <span>游戏库</span>
+      </a>
+      <a class="yhr_tab" href="community.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-chat"></use></svg>
+        <span>社区</span>
+      </a>
+      <a class="yhr_tab" href="profile.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-user"></use></svg>
+        <span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="854" viewBox="0 0 640 854">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0b12"/><stop offset=".6" stop-color="#5c1420"/><stop offset="1" stop-color="#1b070c"/></linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".45" r=".45"><stop offset="0" stop-color="#ffd88a"/><stop offset=".6" stop-color="#ff9d3f"/><stop offset="1" stop-color="#ff9d3f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="854" fill="url(#bg)"/>
+  <circle cx="320" cy="380" r="260" fill="url(#sun)" opacity=".85"/>
+  <circle cx="320" cy="380" r="120" fill="#ffe6a8" opacity=".9"/>
+  <path d="M0 620l140-90 110 54 130-96 120 76 140-72v362H0Z" fill="#12060a" opacity=".9"/>
+  <path d="M0 700l160-70 120 60 150-80 210 80v164H0Z" fill="#000000" opacity=".55"/>
+  <g stroke="#ffd88a" stroke-width="7" stroke-linecap="round" fill="none" opacity=".9">
+    <path d="M320 470V700"/><path d="M300 560h40"/><path d="M286 620l34 22 34-22"/>
+  </g>
+  <path d="M320 200l16 46 48 4-38 30 12 48-38-28-38 28 12-48-38-30 48-4Z" fill="#ffe6a8" opacity=".85"/>
+  <g fill="#ffb347" opacity=".8"><circle cx="120" cy="200" r="4"/><circle cx="520" cy="260" r="3"/><circle cx="480" cy="640" r="5"/><circle cx="90" cy="560" r="3.5"/></g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="854" viewBox="0 0 640 854">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161616"/><stop offset="1" stop-color="#2b2b2b"/></linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#f5d90a" opacity=".8"/></pattern>
+  </defs>
+  <rect width="640" height="854" fill="url(#bg)"/>
+  <rect x="0" y="0" width="300" height="854" fill="#f5d90a"/>
+  <rect x="300" y="0" width="70" height="854" fill="#f5d90a" opacity=".18"/>
+  <path d="M0 0h640v854L300 460Z" fill="#f5d90a" opacity=".08"/>
+  <path d="M300 120 210 300l120 70-40 160 170-230-130-60Z" fill="#f5d90a"/>
+  <path d="M300 120 210 300l120 70-40 160" fill="none" stroke="#161616" stroke-width="10"/>
+  <g fill="#161616">
+    <circle cx="420" cy="640" r="58"/><circle cx="530" cy="700" r="36"/><circle cx="470" cy="760" r="24"/>
+  </g>
+  <rect x="0" y="700" width="300" height="154" fill="url(#dots)"/>
+  <path d="M60 160h160M60 200h120" stroke="#161616" stroke-width="14"/>
+  <rect x="560" y="140" width="10" height="300" fill="#f5d90a"/>
+</svg>
