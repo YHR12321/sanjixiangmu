@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TapTap 模仿项目登录页面，支持表单校验与本地登录状态。">
+  <title>登录 | 叶浩然 24002120407</title>
+  <!-- 作者：叶浩然  学号：24002120407  页面：登录页 -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body data-page="login">
+  <div class="yhr_login-app">
+    <a class="yhr_login-back" href="index.html" aria-label="返回首页">
+      <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-back"></use></svg>
+    </a>
+
+    <div class="yhr_login-hero">
+      <img src="images/logo.svg" alt="TapTap Logo">
+      <h1>TapTap</h1>
+      <p>发现好游戏，遇见同好</p>
+    </div>
+
+    <div class="yhr_login-card">
+      <form id="yhrLoginForm" novalidate>
+        <label class="yhr_login-field" for="yhrLoginPhone">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-phone"></use></svg>
+          <input id="yhrLoginPhone" type="tel" maxlength="11" placeholder="请输入 11 位手机号" autocomplete="tel">
+        </label>
+        <div class="yhr_login-field">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-lock"></use></svg>
+          <input id="yhrLoginPassword" type="password" maxlength="20" placeholder="请输入密码（至少 6 位）" autocomplete="current-password">
+          <button class="yhr_pwd-toggle" id="yhrPwdToggle" type="button" aria-label="显示或隐藏密码">
+            <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-eye"></use></svg>
+          </button>
+        </div>
+        <p class="yhr_login-error" id="yhrLoginError" role="alert"></p>
+        <button class="yhr_btn yhr_btn--primary yhr_btn--block yhr_login-submit" id="yhrLoginSubmit" type="submit">登录</button>
+      </form>
+      <p class="yhr_login-hint">演示账号：13800138000 / 123456<br>任意符合格式的账号均可登录，数据仅保存在本地。</p>
+    </div>
+
+    <div class="yhr_login-links">
+      <a href="index.html">游客浏览</a>
+      <a href="profile.html">前往个人中心</a>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
