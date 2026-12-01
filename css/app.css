@@ -626,7 +626,7 @@
   margin: 0 -16px;
   padding: 20px 16px 24px;
   border-radius: 0 0 26px 26px;
-  background: linear-gradient(140deg, #0fb3bb 0%, #2f7bff 62%, #5b6bff 100%);
+  background: linear-gradient(135deg, #12b8bd 0%, #0a9aa8 48%, #0b6b8a 100%);
   color: #fff;
   overflow: hidden;
 }
@@ -798,11 +798,8 @@
 .cat-orange { background: rgba(255, 138, 61, 0.14); color: #ff8a3d; }
 .cat-blue { background: rgba(76, 141, 255, 0.14); color: #4c8dff; }
 .cat-purple { background: rgba(139, 92, 246, 0.14); color: #8b5cf6; }
-.cat-pink { background: rgba(255, 111, 145, 0.14); color: #ff6f91; }
-.cat-red { background: rgba(242, 88, 109, 0.14); color: #f2586d; }
 .cat-gold { background: rgba(255, 176, 32, 0.16); color: #e59a00; }
 .cat-teal { background: rgba(18, 189, 196, 0.14); color: #0eaab3; }
-.cat-indigo { background: rgba(99, 102, 241, 0.14); color: #6366f1; }
 .cat-green { background: rgba(46, 184, 114, 0.14); color: #2eb872; }
 
 /* 猜你喜欢大卡片 */
