@@ -25,7 +25,7 @@
     var tags = game.tags.slice(0, 3).map(function (tag) {
       return '<span class="yhr_tag">' + YHR.escapeHtml(tag) + '</span>';
     }).join('');
-    var artwork = (game.shots && game.shots[0]) || game.cover;
+    var artwork = YHR.getKeyArt(game);
 
     return (
       '<div class="yhr_home-card yhr_reveal" data-game="' + game.id + '" role="link" tabindex="0">' +

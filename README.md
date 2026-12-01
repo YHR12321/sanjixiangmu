@@ -67,6 +67,7 @@
 │   ├── empty.svg           # 空状态插画
 │   ├── banners/            # 3 张首页 Banner
 │   ├── covers/             # 12 张游戏封面
+│   ├── keys/               # 12 张游戏主题原画（16:9，首页卡片与详情页）
 │   ├── avatars/            # 5 个用户头像
 │   └── shots/              # 3 张游戏截图
 └── README.md

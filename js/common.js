@@ -270,6 +270,26 @@
     onScroll();
   };
 
+  /* ---------------- 游戏主题原画 ---------------- */
+  YHR.KEY_ART = {
+    genshin: 'images/keys/key-genshin.svg',
+    starrail: 'images/keys/key-starrail.svg',
+    hok: 'images/keys/key-hok.svg',
+    pubg: 'images/keys/key-pubg.svg',
+    arknights: 'images/keys/key-arknights.svg',
+    sky: 'images/keys/key-sky.svg',
+    wuthering: 'images/keys/key-wuthering.svg',
+    zzz: 'images/keys/key-zzz.svg',
+    egg: 'images/keys/key-egg.svg',
+    identity: 'images/keys/key-identity.svg',
+    reverse: 'images/keys/key-reverse.svg',
+    honkai3: 'images/keys/key-honkai3.svg'
+  };
+
+  YHR.getKeyArt = function (game) {
+    return YHR.KEY_ART[game.id] || (game.shots && game.shots[0]) || game.cover;
+  };
+
   /* ---------------- 页面初始化 ---------------- */
   function init() {
     YHR.initThemeToggle();

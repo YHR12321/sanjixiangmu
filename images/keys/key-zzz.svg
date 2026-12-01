@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171717"/><stop offset="1" stop-color="#26241c"/>
+    </linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.4" fill="#ffd60a" opacity=".35"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <path d="M0 0h620L380 675H0Z" fill="#ffd60a" opacity=".92"/>
+  <path d="M0 0h620L380 675H0Z" fill="url(#dots)"/>
+  <g fill="#171717" opacity=".9">
+    <rect x="60" y="420" width="150" height="255"/>
+    <rect x="240" y="470" width="110" height="205"/>
+    <rect x="380" y="400" width="90" height="275"/>
+  </g>
+  <g fill="#2b2b2b">
+    <rect x="760" y="330" width="140" height="345"/>
+    <rect x="920" y="240" width="100" height="435"/>
+    <rect x="1040" y="380" width="120" height="295"/>
+  </g>
+  <g fill="#ffd60a" opacity=".9">
+    <rect x="790" y="370" width="26" height="18"/><rect x="840" y="370" width="26" height="18"/>
+    <rect x="950" y="290" width="20" height="16"/><rect x="950" y="340" width="20" height="16"/>
+  </g>
+  <path d="M700 90 560 300h110l-70 170 240-250H720l90-130Z" fill="#ffd60a"/>
+  <g stroke="#ffd60a" stroke-width="6" opacity=".8">
+    <path d="M700 90 560 300h110l-70 170 240-250H720l90-130Z" fill="none" stroke="#171717" stroke-width="10"/>
+  </g>
+  <g fill="#171717">
+    <circle cx="1060" cy="120" r="46"/><circle cx="1140" cy="180" r="26"/>
+    <path d="M1000 160c30-30 80-30 110 0-30 26-80 26-110 0Z"/>
+  </g>
+  <g stroke="#ffd60a" stroke-width="5" fill="none" opacity=".7">
+    <path d="M60 80h220M60 110h140M900 620h180"/>
+  </g>
+</svg>

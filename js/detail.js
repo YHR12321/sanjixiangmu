@@ -95,10 +95,11 @@
   }
 
   function screenshotHtml() {
-    if (!game.shots || !game.shots.length) return '';
+    var shots = (YHR.KEY_ART[game.id] ? [YHR.KEY_ART[game.id]] : []).concat(game.shots || []);
+    if (!shots.length) return '';
     return (
       '<div class="yhr_shots">' +
-        game.shots.map(function (shot, index) {
+        shots.map(function (shot, index) {
           return '<img class="yhr_shot" src="' + shot + '" alt="' + YHR.escapeHtml(game.name) +
             ' 游戏截图 ' + (index + 1) + '" loading="lazy">';
         }).join('') +
