@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TapTap 模仿项目后台管理页面：游戏数据统计与增删改查。">
+  <title>后台管理 | 叶浩然 24002120407</title>
+  <!-- 作者：叶浩然  学号：24002120407  页面：后台管理 -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body class="yhr_admin-body" data-page="admin">
+  <div class="yhr_admin">
+    <aside class="yhr_admin-side">
+      <div class="yhr_admin-brand">
+        <img src="images/logo.svg" alt="TapTap Logo">
+        <div>TapTap<br><small>后台管理系统</small></div>
+      </div>
+      <nav class="yhr_admin-nav" aria-label="后台导航">
+        <a class="yhr_admin-nav-item is-active" href="admin.html">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-trend"></use></svg>数据概览
+        </a>
+        <a class="yhr_admin-nav-item" href="#yhrAdminGames">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-grid"></use></svg>游戏管理
+        </a>
+        <a class="yhr_admin-nav-item" href="profile.html">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-user"></use></svg>个人中心
+        </a>
+        <a class="yhr_admin-nav-item" href="index.html">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-home"></use></svg>返回前台
+        </a>
+      </nav>
+      <div class="yhr_admin-side-foot">高级网页设计 I 期末项目<br>叶浩然 · 24002120407</div>
+    </aside>
+
+    <main class="yhr_admin-main">
+      <div class="yhr_admin-top">
+        <div>
+          <h1 class="yhr_admin-title">数据概览</h1>
+          <p class="yhr_admin-sub">基于本地 mock 接口的游戏数据管理，修改后仅保存在浏览器中</p>
+        </div>
+        <div class="yhr_admin-top-actions">
+          <button class="yhr_btn yhr_btn--ghost yhr_btn--sm" id="yhrAdminReset" type="button">恢复初始数据</button>
+          <button class="yhr_btn yhr_btn--primary yhr_btn--sm" id="yhrAdminAdd" type="button">+ 新增游戏</button>
+        </div>
+      </div>
+
+      <section class="yhr_stats" id="yhrAdminStats" aria-label="数据统计"></section>
+
+      <section class="yhr_chart" aria-label="分类占比">
+        <div class="yhr_chart-head">分类占比 <small>按游戏数量统计</small></div>
+        <div id="yhrAdminChart"></div>
+      </section>
+
+      <div class="yhr_admin-toolbar" id="yhrAdminGames">
+        <label class="yhr_admin-search" for="yhrAdminSearch">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-search"></use></svg>
+          <input id="yhrAdminSearch" type="search" placeholder="搜索游戏名称、开发商" autocomplete="off">
+        </label>
+        <select class="yhr_select" id="yhrAdminSort" aria-label="排序方式">
+          <option value="default">默认顺序</option>
+          <option value="rating">评分从高到低</option>
+          <option value="download">下载量从高到低</option>
+        </select>
+      </div>
+
+      <section class="yhr_admin-list" aria-label="游戏列表">
+        <div class="yhr_admin-row yhr_admin-row--head">
+          <span>封面</span>
+          <span>游戏</span>
+          <span class="yhr_col-category">分类</span>
+          <span>评分</span>
+          <span class="yhr_col-download">下载</span>
+          <span>操作</span>
+        </div>
+        <div id="yhrAdminRows"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="yhr_modal" id="yhrAdminModal" role="dialog" aria-modal="true" aria-labelledby="yhrModalTitle">
+    <div class="yhr_modal-card">
+      <div class="yhr_modal-head">
+        <h2 id="yhrModalTitle">新增游戏</h2>
+        <button class="yhr_admin-icon-btn" id="yhrModalClose" type="button" aria-label="关闭弹窗">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-close"></use></svg>
+        </button>
+      </div>
+      <form id="yhrGameForm" novalidate>
+        <div class="yhr_form-grid">
+          <div class="yhr_form-field">
+            <label for="yhrFieldName">游戏名称 *</label>
+            <input id="yhrFieldName" type="text" maxlength="20" placeholder="如：原神">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrFieldCategory">游戏分类</label>
+            <select id="yhrFieldCategory"></select>
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrFieldRating">评分（0 - 10）</label>
+            <input id="yhrFieldRating" type="number" min="0" max="10" step="0.1" placeholder="如：9.1">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrFieldDownload">下载量</label>
+            <input id="yhrFieldDownload" type="text" maxlength="12" placeholder="如：1200万">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrFieldSize">安装包大小</label>
+            <input id="yhrFieldSize" type="text" maxlength="12" placeholder="如：386MB">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrFieldDeveloper">开发商</label>
+            <input id="yhrFieldDeveloper" type="text" maxlength="24" placeholder="如：米哈游">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrFieldCover">封面图片</label>
+            <select id="yhrFieldCover"></select>
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrFieldTags">标签（用逗号分隔）</label>
+            <input id="yhrFieldTags" type="text" maxlength="40" placeholder="如：开放世界,二次元">
+          </div>
+          <div class="yhr_form-field yhr_form-field--full">
+            <label for="yhrFieldIntro">游戏简介</label>
+            <textarea id="yhrFieldIntro" maxlength="200" placeholder="一句话介绍这款游戏"></textarea>
+          </div>
+        </div>
+        <p class="yhr_form-error" id="yhrFormError" role="alert"></p>
+        <div class="yhr_modal-foot">
+          <button class="yhr_btn yhr_btn--ghost" id="yhrModalCancel" type="button">取消</button>
+          <button class="yhr_btn yhr_btn--primary" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
