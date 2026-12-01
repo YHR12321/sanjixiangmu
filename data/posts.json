@@ -1,0 +1,125 @@
+{
+  "posts": [
+    {
+      "id": "p1",
+      "author": "璃月小导游",
+      "avatar": "images/avatars/avatar-a.svg",
+      "title": "5.2 深渊满星配队思路，零氪也能打",
+      "tags": ["原神", "攻略"],
+      "time": "2 小时前",
+      "views": 12840,
+      "likes": 326,
+      "content": [
+        "这期深渊上半是持续站场环境，下半对单点爆发要求更高。整体思路是上半稳住节奏，下半集中资源打关键窗口。",
+        "上半推荐双水加护盾的组合，容错率很高；下半把主力输出放在第二波，利用元素反应补足伤害。圣遗物词条不用极限，主词条对就能过。",
+        "最后提醒一下，12 层时间限制比较紧，进图前记得把队伍能量提前充满，进场先手一套能省下不少时间。"
+      ],
+      "images": ["images/shots/shot-1.svg", "images/shots/shot-3.svg"],
+      "comments": [
+        { "user": "提瓦特旅行者", "avatar": "images/avatars/avatar-b.svg", "text": "按这个思路一遍满星，感谢！", "time": "1 小时前", "likes": 24 },
+        { "user": "七七想睡觉", "avatar": "images/avatars/avatar-c.svg", "text": "下半没有主 C 的话有替代方案吗？", "time": "48 分钟前", "likes": 6 },
+        { "user": "璃月小导游", "avatar": "images/avatars/avatar-a.svg", "text": "回复 @七七想睡觉：可以用四星队伍，注意破盾顺序就行。", "time": "30 分钟前", "likes": 11 }
+      ]
+    },
+    {
+      "id": "p2",
+      "author": "银河列车员",
+      "avatar": "images/avatars/avatar-b.svg",
+      "title": "3.6 剧情看完，聊聊「记忆」这条暗线",
+      "tags": ["星穹铁道", "剧情"],
+      "time": "5 小时前",
+      "views": 9640,
+      "likes": 512,
+      "content": [
+        "这次版本的叙事明显收束了前几个版本的伏笔，尤其是关于「记忆」与「遗忘」的对照，很多台词前后呼应。",
+        "我最喜欢的是中段那场没有战斗的对话戏，角色的沉默比台词本身更有信息量。演出调度也比上个版本克制了很多。",
+        "当然也有遗憾，部分支线的节奏偏慢，如果不是剧情党可能会觉得拖。欢迎在评论区一起讨论。"
+      ],
+      "images": ["images/shots/shot-2.svg"],
+      "comments": [
+        { "user": "无名客", "avatar": "images/avatars/avatar-d.svg", "text": "那段对话戏真的封神。", "time": "3 小时前", "likes": 42 },
+        { "user": "开拓者号", "avatar": "images/avatars/avatar-c.svg", "text": "支线确实有点长，但信息量够。", "time": "2 小时前", "likes": 13 }
+      ]
+    },
+    {
+      "id": "p3",
+      "author": "晚风与海",
+      "avatar": "images/avatars/avatar-c.svg",
+      "title": "鸣潮 2.4 回坑体验：战斗是真的爽",
+      "tags": ["鸣潮", "测评"],
+      "time": "昨天",
+      "views": 21530,
+      "likes": 874,
+      "content": [
+        "半年没上线，这次 2.4 回来打了一周。最直观的感受是战斗手感依然在线，闪避反击的反馈很干脆。",
+        "新地图的探索密度比之前高，声骸收集终于不那么枯燥了。不过养成线还是老问题，新手追进度会比较累。",
+        "综合来看，喜欢动作游戏的值得试试，纯剧情党可以先云一下再决定。"
+      ],
+      "images": ["images/shots/shot-3.svg", "images/shots/shot-2.svg"],
+      "comments": [
+        { "user": "漂泊者", "avatar": "images/avatars/avatar-a.svg", "text": "同感，打击感是最大的优势。", "time": "20 小时前", "likes": 33 },
+        { "user": "海风", "avatar": "images/avatars/avatar-d.svg", "text": "养成确实劝退，但打起来真香。", "time": "18 小时前", "likes": 9 }
+      ]
+    },
+    {
+      "id": "p4",
+      "author": "云上的旅人",
+      "avatar": "images/avatars/avatar-d.svg",
+      "title": "在光遇里，被一个陌生人牵着手走完了整张图",
+      "tags": ["光·遇", "日常"],
+      "time": "2 天前",
+      "views": 7680,
+      "likes": 1206,
+      "content": [
+        "刚入坑的时候什么都不懂，在雨林里迷路，被一个没有头像的小人牵着走了一整张图。",
+        "她一句话也没说，只是在我停下的地方等我，在我摔倒的地方点亮蜡烛。最后在终点，她向我鞠了一躬就下线了。",
+        "这大概就是这款游戏最特别的地方吧，陌生人之间的善意不需要语言。"
+      ],
+      "images": [],
+      "comments": [
+        { "user": "晨岛的风", "avatar": "images/avatars/avatar-b.svg", "text": "看哭了，光遇真的是这样的游戏。", "time": "1 天前", "likes": 88 },
+        { "user": "一只小光", "avatar": "images/avatars/avatar-c.svg", "text": "我也遇到过，那种温暖会记很久。", "time": "1 天前", "likes": 45 }
+      ]
+    },
+    {
+      "id": "p5",
+      "author": "蛋仔工坊",
+      "avatar": "images/avatars/avatar-b.svg",
+      "title": "自制了一张「天台跑酷」地图，欢迎来挑战",
+      "tags": ["蛋仔派对", "地图"],
+      "time": "3 天前",
+      "views": 15320,
+      "likes": 642,
+      "content": [
+        "花了两周时间做的地图，主题是城市天台跑酷，一共 5 个关卡，最后一关有隐藏路线。",
+        "难度中等偏上，建议和好友一起玩，能互相拉一把。地图编号已经放在评论区置顶，玩过的朋友欢迎反馈。",
+        "如果卡关严重，我后面会做一期通关视频，先看看大家的完成率再决定。"
+      ],
+      "images": ["images/shots/shot-3.svg"],
+      "comments": [
+        { "user": "滚来滚去", "avatar": "images/avatars/avatar-a.svg", "text": "第二关跳台设计太妙了！", "time": "2 天前", "likes": 26 },
+        { "user": "小蛋壳", "avatar": "images/avatars/avatar-d.svg", "text": "求通关视频，卡在第四关。", "time": "2 天前", "likes": 8 }
+      ]
+    },
+    {
+      "id": "p6",
+      "author": "罗德岛新博士",
+      "avatar": "images/avatars/avatar-a.svg",
+      "title": "新手开局到底先练谁？求一份不踩坑的清单",
+      "tags": ["明日方舟", "求助"],
+      "time": "4 天前",
+      "views": 4980,
+      "likes": 96,
+      "content": [
+        "刚入坑一周，资源比较紧张，想问问各位老博士，前期优先培养哪些干员比较划算？",
+        "目前主要卡在第三章，感觉输出不够，近卫和术师之间不知道怎么取舍。希望能有一份按照优先级排列的清单。",
+        "另外想问问，合成玉应该攒着还是先抽新手池？"
+      ],
+      "images": [],
+      "comments": [
+        { "user": "干员调度员", "avatar": "images/avatars/avatar-c.svg", "text": "优先练能站住的先锋和群奶，输出后面再补。", "time": "3 天前", "likes": 31 },
+        { "user": "老陈的盾", "avatar": "images/avatars/avatar-b.svg", "text": "合成玉先攒，等限定池，别急。", "time": "3 天前", "likes": 18 }
+      ]
+    }
+  ]
+}

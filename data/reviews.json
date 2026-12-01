@@ -1,0 +1,22 @@
+{
+  "genshin": [
+    { "user": "提瓦特旅行者", "avatar": "images/avatars/avatar-b.svg", "score": 5, "text": "开放世界的探索感依然顶级，新地图的地形设计很有想象力。", "time": "2026-11-21", "likes": 128 },
+    { "user": "七七想睡觉", "avatar": "images/avatars/avatar-c.svg", "score": 4, "text": "剧情演出越来越好了，就是养成节奏偏慢，适合慢慢玩。", "time": "2026-11-19", "likes": 76 },
+    { "user": "风起地", "avatar": "images/avatars/avatar-a.svg", "score": 5, "text": "音乐和美术是加分项，每次进新地图都像旅行。", "time": "2026-11-15", "likes": 54 }
+  ],
+  "starrail": [
+    { "user": "无名客", "avatar": "images/avatars/avatar-d.svg", "score": 5, "text": "回合制做得很有策略深度，剧情演出在手游里属于第一梯队。", "time": "2026-11-22", "likes": 210 },
+    { "user": "开拓者号", "avatar": "images/avatars/avatar-c.svg", "score": 4, "text": "角色塑造很用心，就是版本活动有点肝。", "time": "2026-11-20", "likes": 63 },
+    { "user": "银鬃铁卫", "avatar": "images/avatars/avatar-b.svg", "score": 5, "text": "战斗演出太帅了，自动战斗也很省心。", "time": "2026-11-16", "likes": 88 }
+  ],
+  "wuthering": [
+    { "user": "漂泊者", "avatar": "images/avatars/avatar-a.svg", "score": 4, "text": "战斗手感一流，闪避反击的反馈非常爽快。", "time": "2026-11-28", "likes": 145 },
+    { "user": "海风", "avatar": "images/avatars/avatar-d.svg", "score": 3, "text": "地图探索不错，但养成线对新手不太友好。", "time": "2026-11-26", "likes": 52 },
+    { "user": "声骸收藏家", "avatar": "images/avatars/avatar-c.svg", "score": 5, "text": "音乐和场景氛围拉满，跑图的时候很享受。", "time": "2026-11-24", "likes": 71 }
+  ],
+  "default": [
+    { "user": "TapTap玩家", "avatar": "images/avatars/avatar-b.svg", "score": 4, "text": "整体体验不错，玩法有特色，值得一试。", "time": "2026-11-20", "likes": 36 },
+    { "user": "路过的旅人", "avatar": "images/avatars/avatar-c.svg", "score": 5, "text": "美术风格很戳我，玩起来很上头。", "time": "2026-11-18", "likes": 42 },
+    { "user": "深夜游戏厅", "avatar": "images/avatars/avatar-d.svg", "score": 3, "text": "内容量还可以，希望后续多更新一些玩法。", "time": "2026-11-12", "likes": 18 }
+  ]
+}
