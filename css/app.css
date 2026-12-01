@@ -678,14 +678,23 @@
   margin-top: 14px;
   padding: 4px 4px 4px 14px;
   border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 10px 24px rgba(6, 40, 80, 0.2);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 22px rgba(6, 40, 80, 0.14);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.yhr_home-search:focus-within {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.6);
 }
 
 .yhr_home-search > .yhr_icon {
   width: 17px;
   height: 17px;
-  color: #98a1ae;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .yhr_home-search input {
@@ -696,11 +705,11 @@
   outline: none;
   background: none;
   font-size: 13px;
-  color: #12161c;
+  color: #ffffff;
 }
 
 .yhr_home-search input::placeholder {
-  color: #98a1ae;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .yhr_home-search-btn {
@@ -710,9 +719,10 @@
   border-radius: 999px;
   font-size: 13px;
   font-weight: 700;
-  color: #fff;
-  background: #101820;
-  transition: transform 0.18s;
+  color: var(--yhr-brand-deep);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 12px rgba(4, 30, 60, 0.16);
+  transition: transform 0.18s, background-color 0.2s;
 }
 
 .yhr_home-search-btn:active {
@@ -738,10 +748,6 @@
 .yhr_home-hot a {
   color: #fff;
   opacity: 0.92;
-}
-
-.yhr_home-banner {
-  margin-top: 14px;
 }
 
 /* 分类宫格 */

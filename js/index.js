@@ -1,7 +1,7 @@
 /* ============================================================
    高级网页设计 I 期末项目 · TapTap 模仿
    姓名：叶浩然    学号：24002120407
-   文件：js/index.js  首页：轮播图 / 推荐流 / 无限加载
+   文件：js/index.js  首页：猜你喜欢信息流 / 无限加载
    ============================================================ */
 
 (function () {
@@ -9,9 +9,6 @@
 
   var feedEl = YHR.qs('#yhrFeed');
   var moreEl = YHR.qs('#yhrFeedMore');
-  var bannerEl = YHR.qs('#yhrBanner');
-  var trackEl = YHR.qs('#yhrBannerTrack');
-  var dotsEl = YHR.qs('#yhrBannerDots');
 
   var state = {
     games: {},
@@ -21,124 +18,6 @@
     done: false,
     loading: false
   };
-
-  var bannerIndex = 0;
-  var bannerCount = 0;
-  var bannerTimer = null;
-  var bannerPaused = false;
-
-  /* ---------------- 轮播图 ---------------- */
-  function renderBanners(banners) {
-    bannerCount = banners.length;
-    banners.forEach(function (item, index) {
-      var game = state.games[item.gameId];
-      var link = game ? 'detail.html?id=' + encodeURIComponent(item.gameId) : 'library.html';
-      trackEl.insertAdjacentHTML(
-        'beforeend',
-        '<a class="yhr_banner-item" href="' + link + '" aria-label="' + YHR.escapeHtml(item.title) + '">' +
-          '<img src="' + item.image + '" alt="' + YHR.escapeHtml(item.title) + '" draggable="false">' +
-          '<span class="yhr_banner-mask"></span>' +
-          '<span class="yhr_banner-text">' +
-            '<em class="yhr_banner-tag">' + YHR.escapeHtml(item.tag) + '</em>' +
-            '<strong class="yhr_banner-title">' + YHR.escapeHtml(item.title) + '</strong>' +
-            '<span class="yhr_banner-sub">' + YHR.escapeHtml(item.subtitle) + '</span>' +
-          '</span>' +
-        '</a>'
-      );
-      dotsEl.insertAdjacentHTML(
-        'beforeend',
-        '<button class="yhr_banner-dot' + (index === 0 ? ' is-active' : '') +
-          '" type="button" aria-label="第' + (index + 1) + '张"></button>'
-      );
-    });
-
-    var dots = YHR.qsa('.yhr_banner-dot', dotsEl);
-    dots.forEach(function (dot, index) {
-      dot.addEventListener('click', function () {
-        goBanner(index);
-        restartAutoplay();
-      });
-    });
-
-    bindSwipe();
-    startAutoplay();
-  }
-
-  function goBanner(index) {
-    if (!bannerCount) return;
-    bannerIndex = (index + bannerCount) % bannerCount;
-    trackEl.style.transform = 'translateX(-' + bannerIndex * 100 + '%)';
-    YHR.qsa('.yhr_banner-dot', dotsEl).forEach(function (dot, i) {
-      dot.classList.toggle('is-active', i === bannerIndex);
-    });
-  }
-
-  function startAutoplay() {
-    stopAutoplay();
-    bannerTimer = window.setInterval(function () {
-      if (!bannerPaused) goBanner(bannerIndex + 1);
-    }, 4500);
-  }
-
-  function stopAutoplay() {
-    window.clearInterval(bannerTimer);
-    bannerTimer = null;
-  }
-
-  function restartAutoplay() {
-    if (!bannerPaused) startAutoplay();
-  }
-
-  function bindSwipe() {
-    var startX = 0;
-    var moved = false;
-    var tracking = false;
-
-    bannerEl.addEventListener('pointerdown', function (event) {
-      tracking = true;
-      moved = false;
-      startX = event.clientX;
-      bannerPaused = true;
-      stopAutoplay();
-    });
-
-    bannerEl.addEventListener('pointermove', function (event) {
-      if (!tracking) return;
-      if (Math.abs(event.clientX - startX) > 8) moved = true;
-    });
-
-    function endSwipe(event) {
-      if (!tracking) return;
-      tracking = false;
-      var delta = event.clientX - startX;
-      if (moved && Math.abs(delta) > 40) {
-        goBanner(bannerIndex + (delta < 0 ? 1 : -1));
-      }
-      bannerPaused = false;
-      startAutoplay();
-    }
-
-    bannerEl.addEventListener('pointerup', endSwipe);
-    bannerEl.addEventListener('pointercancel', endSwipe);
-    bannerEl.addEventListener('pointerleave', function (event) {
-      if (tracking) endSwipe(event);
-    });
-
-    bannerEl.addEventListener('click', function (event) {
-      if (moved) {
-        event.preventDefault();
-        moved = false;
-      }
-    });
-  }
-
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) {
-      stopAutoplay();
-    } else if (!bannerPaused) {
-      startAutoplay();
-    }
-  });
 
   /* ---------------- 推荐卡片 ---------------- */
   function gameCard(game) {
@@ -274,7 +153,6 @@
         state.done = false;
 
         feedEl.innerHTML = '';
-        renderBanners(feed.banners);
         renderBatch();
         initInfiniteScroll();
       })
