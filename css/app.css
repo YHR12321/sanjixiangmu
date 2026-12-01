@@ -795,12 +795,12 @@
   stroke-width: 1.9;
 }
 
-.cat-orange { background: rgba(255, 138, 61, 0.14); color: #ff8a3d; }
-.cat-blue { background: rgba(76, 141, 255, 0.14); color: #4c8dff; }
-.cat-purple { background: rgba(139, 92, 246, 0.14); color: #8b5cf6; }
-.cat-gold { background: rgba(255, 176, 32, 0.16); color: #e59a00; }
-.cat-teal { background: rgba(18, 189, 196, 0.14); color: #0eaab3; }
-.cat-green { background: rgba(46, 184, 114, 0.14); color: #2eb872; }
+.yhr_cat-icon--orange { background: rgba(255, 138, 61, 0.14); color: #ff8a3d; }
+.yhr_cat-icon--blue { background: rgba(76, 141, 255, 0.14); color: #4c8dff; }
+.yhr_cat-icon--purple { background: rgba(139, 92, 246, 0.14); color: #8b5cf6; }
+.yhr_cat-icon--gold { background: rgba(255, 176, 32, 0.16); color: #e59a00; }
+.yhr_cat-icon--teal { background: rgba(18, 189, 196, 0.14); color: #0eaab3; }
+.yhr_cat-icon--green { background: rgba(46, 184, 114, 0.14); color: #2eb872; }
 
 /* 猜你喜欢大卡片 */
 .yhr_feed-list {
