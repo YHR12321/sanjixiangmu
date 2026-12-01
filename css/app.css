@@ -617,3 +617,320 @@
   font-size: 13px;
   line-height: 1.8;
 }
+
+/* ============================================================
+   首页新版布局：搜索头图 / 分类宫格 / 猜你喜欢大卡片流
+   ============================================================ */
+.yhr_home-hero {
+  position: relative;
+  margin: 0 -16px;
+  padding: 20px 16px 22px;
+  border-radius: 0 0 26px 26px;
+  background: linear-gradient(140deg, #0fb3bb 0%, #2f7bff 62%, #5b6bff 100%);
+  color: #fff;
+  overflow: hidden;
+}
+
+.yhr_home-hero::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -40px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.yhr_home-hero::after {
+  content: "";
+  position: absolute;
+  right: 60px;
+  bottom: -95px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.yhr_home-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.yhr_home-kicker {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.75;
+}
+
+.yhr_home-title {
+  margin-top: 5px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.yhr_home-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 4px 4px 4px 14px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(6, 40, 80, 0.2);
+}
+
+.yhr_home-search > .yhr_icon {
+  width: 17px;
+  height: 17px;
+  color: #98a1ae;
+}
+
+.yhr_home-search input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  border: 0;
+  outline: none;
+  background: none;
+  font-size: 13px;
+  color: #12161c;
+}
+
+.yhr_home-search input::placeholder {
+  color: #98a1ae;
+}
+
+.yhr_home-search-btn {
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: #101820;
+  transition: transform 0.18s;
+}
+
+.yhr_home-search-btn:active {
+  transform: scale(0.96);
+}
+
+.yhr_home-hot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.yhr_home-hot::-webkit-scrollbar {
+  display: none;
+}
+
+.yhr_home-hot a {
+  color: #fff;
+  opacity: 0.92;
+}
+
+.yhr_home-banner {
+  margin-top: 14px;
+}
+
+/* 分类宫格 */
+.yhr_cat-card {
+  margin-top: 14px;
+  padding: 18px 8px 6px;
+  border-radius: 20px;
+  background: var(--yhr-card);
+  box-shadow: var(--yhr-shadow);
+}
+
+.yhr_cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.yhr_cat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 4px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  color: var(--yhr-text-2);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.yhr_cat-item:active {
+  transform: scale(0.94);
+}
+
+.yhr_cat-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+.yhr_cat-icon .yhr_icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.9;
+}
+
+.cat-orange { background: rgba(255, 138, 61, 0.14); color: #ff8a3d; }
+.cat-blue { background: rgba(76, 141, 255, 0.14); color: #4c8dff; }
+.cat-purple { background: rgba(139, 92, 246, 0.14); color: #8b5cf6; }
+.cat-pink { background: rgba(255, 111, 145, 0.14); color: #ff6f91; }
+.cat-red { background: rgba(242, 88, 109, 0.14); color: #f2586d; }
+.cat-gold { background: rgba(255, 176, 32, 0.16); color: #e59a00; }
+.cat-teal { background: rgba(18, 189, 196, 0.14); color: #0eaab3; }
+.cat-indigo { background: rgba(99, 102, 241, 0.14); color: #6366f1; }
+.cat-green { background: rgba(46, 184, 114, 0.14); color: #2eb872; }
+
+/* 猜你喜欢大卡片 */
+.yhr_feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.yhr_home-card {
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--yhr-card);
+  box-shadow: var(--yhr-shadow);
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.yhr_home-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--yhr-shadow-lg);
+}
+
+.yhr_home-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--yhr-card-2);
+}
+
+.yhr_home-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.yhr_home-card:hover .yhr_home-cover img {
+  transform: scale(1.04);
+}
+
+.yhr_home-score {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffcf5c;
+  background: rgba(8, 14, 20, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.yhr_home-score .yhr_icon {
+  width: 11px;
+  height: 11px;
+  stroke: none;
+  fill: currentColor;
+}
+
+.yhr_home-flag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #ff9a4d, #ff5f6d);
+  box-shadow: 0 4px 10px rgba(255, 95, 109, 0.35);
+}
+
+.yhr_home-body {
+  display: block;
+  padding: 12px 14px 14px;
+}
+
+.yhr_home-name {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.yhr_home-desc {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--yhr-text-3);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.yhr_home-tags {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.yhr_home-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.yhr_home-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--yhr-text-3);
+}
+
+.yhr_home-meta .yhr_icon {
+  width: 13px;
+  height: 13px;
+}
+
+.yhr_home-foot .yhr_install {
+  height: 30px;
+  padding: 0 16px;
+}
+
+.yhr_home-skeleton {
+  height: 258px;
+  border-radius: 18px;
+}

@@ -146,9 +146,13 @@
   /* ---------------- 初始化 ---------------- */
   var params = new URLSearchParams(window.location.search);
   var initialKeyword = params.get('q');
+  var initialCategory = params.get('cat');
   if (initialKeyword) {
     state.keyword = initialKeyword;
     searchEl.value = initialKeyword;
+  }
+  if (initialCategory) {
+    state.category = initialCategory;
   }
 
   listEl.innerHTML = '<div class="yhr_loader">正在加载游戏数据</div>';

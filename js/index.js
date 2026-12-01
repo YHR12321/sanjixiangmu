@@ -143,28 +143,30 @@
   /* ---------------- 推荐卡片 ---------------- */
   function gameCard(game) {
     var installed = YHR.isInstalled(game.id);
-    var tags = game.tags.slice(0, 2).map(function (tag) {
+    var tags = game.tags.slice(0, 3).map(function (tag) {
       return '<span class="yhr_tag">' + YHR.escapeHtml(tag) + '</span>';
     }).join('');
+    var artwork = (game.shots && game.shots[0]) || game.cover;
 
     return (
-      '<a class="yhr_game-card yhr_reveal" href="detail.html?id=' + encodeURIComponent(game.id) + '">' +
-        '<span class="yhr_game-cover">' +
-          '<img src="' + game.cover + '" alt="' + YHR.escapeHtml(game.name) + '" loading="lazy">' +
-          (game.isNew ? '<span class="yhr_game-flag">新游</span>' : '') +
-          '<span class="yhr_game-score">' + YHR.icon('star-fill') + game.rating.toFixed(1) + '</span>' +
+      '<div class="yhr_home-card yhr_reveal" data-game="' + game.id + '" role="link" tabindex="0">' +
+        '<span class="yhr_home-cover">' +
+          '<img src="' + artwork + '" alt="' + YHR.escapeHtml(game.name) + ' 游戏画面" loading="lazy">' +
+          (game.isNew ? '<span class="yhr_home-flag">新游</span>' : '') +
+          '<span class="yhr_home-score">' + YHR.icon('star-fill') + game.rating.toFixed(1) + '</span>' +
         '</span>' +
-        '<span class="yhr_game-body">' +
-          '<span class="yhr_game-name">' + YHR.escapeHtml(game.name) + '</span>' +
-          '<span class="yhr_game-reason">' + YHR.escapeHtml(game.summary) + '</span>' +
-          '<span class="yhr_game-tags">' + tags + '</span>' +
-          '<span class="yhr_game-foot">' +
-            '<span class="yhr_game-dl">' + YHR.icon('download') + YHR.escapeHtml(game.download) + '</span>' +
+        '<span class="yhr_home-body">' +
+          '<span class="yhr_home-name">' + YHR.escapeHtml(game.name) + '</span>' +
+          '<span class="yhr_home-desc">' + YHR.escapeHtml(game.summary) + '</span>' +
+          '<span class="yhr_home-tags">' + tags + '</span>' +
+          '<span class="yhr_home-foot">' +
+            '<span class="yhr_home-meta">' + YHR.icon('download') +
+              YHR.escapeHtml(game.download) + '下载 · ' + YHR.escapeHtml(game.ratingCount) + '评价</span>' +
             '<button class="yhr_install' + (installed ? ' is-done' : '') + '" type="button" data-install="' +
               game.id + '">' + (installed ? '已安装' : '下载') + '</button>' +
           '</span>' +
         '</span>' +
-      '</a>'
+      '</div>'
     );
   }
 
@@ -220,26 +222,41 @@
     feedObserver.observe(moreEl);
   }
 
-  /* ---------------- 下载按钮 ---------------- */
+  /* ---------------- 下载按钮与卡片跳转 ---------------- */
   feedEl.addEventListener('click', function (event) {
     var button = event.target.closest('[data-install]');
-    if (!button) return;
-    event.preventDefault();
-    event.stopPropagation();
+    if (button) {
+      event.preventDefault();
+      event.stopPropagation();
 
-    var gameId = button.getAttribute('data-install');
-    var game = state.games[gameId];
-    YHR.installGame(gameId);
-    button.classList.add('is-done');
-    button.textContent = '已安装';
-    YHR.toast('《' + (game ? game.name : '游戏') + '》已开始下载（演示）');
+      var gameId = button.getAttribute('data-install');
+      var game = state.games[gameId];
+      YHR.installGame(gameId);
+      button.classList.add('is-done');
+      button.textContent = '已安装';
+      YHR.toast('《' + (game ? game.name : '游戏') + '》已开始下载（演示）');
+      return;
+    }
+
+    var card = event.target.closest('[data-game]');
+    if (card) {
+      window.location.href = 'detail.html?id=' + encodeURIComponent(card.getAttribute('data-game'));
+    }
+  });
+
+  feedEl.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    var card = event.target.closest('[data-game]');
+    if (!card) return;
+    event.preventDefault();
+    window.location.href = 'detail.html?id=' + encodeURIComponent(card.getAttribute('data-game'));
   });
 
   /* ---------------- 数据加载 ---------------- */
   function loadData() {
     feedEl.innerHTML = '';
-    for (var i = 0; i < 4; i += 1) {
-      feedEl.insertAdjacentHTML('beforeend', '<div class="yhr_skeleton yhr_skeleton-card"></div>');
+    for (var i = 0; i < 3; i += 1) {
+      feedEl.insertAdjacentHTML('beforeend', '<div class="yhr_skeleton yhr_home-skeleton"></div>');
     }
     moreEl.innerHTML = '<div class="yhr_loader">正在加载更多</div>';
 
