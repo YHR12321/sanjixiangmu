@@ -937,3 +937,498 @@
   height: 258px;
   border-radius: 18px;
 }
+
+/* ============================================================
+   首页复刻 TapTap APP：搜索栏 / 频道 / 推荐卡 / 广告卡 / 五项导航
+   ============================================================ */
+body[data-page="home"] .yhr_app {
+  background: var(--yhr-card);
+}
+
+.yhr_home-topbar {
+  height: 58px;
+  padding: 0 12px;
+  gap: 10px;
+  background: var(--yhr-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.yhr_home-searchbar {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--yhr-chip);
+}
+
+.yhr_home-searchbar .yhr_icon {
+  width: 16px;
+  height: 16px;
+  color: var(--yhr-text-3);
+  flex-shrink: 0;
+}
+
+.yhr_home-searchbar input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  border: 0;
+  outline: none;
+  background: none;
+  font-size: 13.5px;
+  color: var(--yhr-text);
+}
+
+.yhr_home-searchbar input::placeholder {
+  color: var(--yhr-text-3);
+}
+
+.yhr_home-ai {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--yhr-card);
+  border: 1.5px solid rgba(123, 140, 255, 0.35);
+  box-shadow: 0 0 0 1.5px rgba(123, 140, 255, 0.12), 0 4px 12px rgba(70, 100, 200, 0.14);
+  transition: transform 0.2s;
+}
+
+.yhr_home-ai span {
+  font-size: 14px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.4px;
+  background-image: linear-gradient(135deg, #4fd8e8, #7b8cff 55%, #ff8ad0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.yhr_home-ai:active {
+  transform: scale(0.94);
+}
+
+.yhr_home-avatar {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--yhr-chip);
+}
+
+.yhr_home-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 频道标签 */
+.yhr_channels {
+  display: flex;
+  gap: 22px;
+  padding: 2px 14px 0;
+  background: var(--yhr-card);
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.yhr_channels::-webkit-scrollbar {
+  display: none;
+}
+
+.yhr_channel {
+  position: relative;
+  flex-shrink: 0;
+  padding: 9px 0 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--yhr-text-2);
+  transition: color 0.2s;
+}
+
+.yhr_channel.is-active {
+  color: var(--yhr-brand-deep);
+  font-weight: 800;
+}
+
+.yhr_channel.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--yhr-brand);
+  transform: translateX(-50%);
+}
+
+/* 首页内容区与推荐卡 */
+.yhr_home-page {
+  padding: 7px 6px 18px;
+}
+
+.yhr_home-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.yhr_feed-skeleton {
+  height: 322px;
+  border-radius: 14px;
+}
+
+.yhr_feature-card,
+.yhr_story-card {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--yhr-shadow);
+}
+
+.yhr_feature-card {
+  background: #2c1a10;
+}
+
+.yhr_feature-link {
+  display: block;
+}
+
+.yhr_feature-art {
+  position: relative;
+}
+
+.yhr_feature-art > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.yhr_feature-note {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 48px 14px 12px;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(24, 12, 6, 0) 0%, rgba(30, 16, 8, 0.72) 46%, rgba(36, 20, 10, 0.94) 100%);
+}
+
+.yhr_feature-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffa44d;
+}
+
+.yhr_feature-badge .yhr_icon {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2;
+}
+
+.yhr_feature-headline {
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.yhr_feature-sub {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.yhr_feature-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 14px;
+  background: linear-gradient(180deg, #3b2618, #2a180e);
+  color: #fff;
+}
+
+.yhr_feature-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.yhr_feature-text {
+  min-width: 0;
+}
+
+.yhr_feature-text h2 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.yhr_feature-text p {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.62);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.yhr_feature-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.yhr_feature-score span {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.yhr_feature-score strong {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+/* 广告资讯卡 */
+.yhr_story-card {
+  background: var(--yhr-card);
+}
+
+.yhr_story-visual {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.yhr_story-panel {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: var(--yhr-card-2);
+}
+
+.yhr_story-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.yhr_story-card:hover .yhr_story-panel img {
+  transform: scale(1.03);
+}
+
+.yhr_story-logo {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: rgba(16, 20, 28, 0.66);
+  backdrop-filter: blur(4px);
+}
+
+.yhr_story-coin {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #ffe08a;
+  background: rgba(16, 20, 28, 0.66);
+  backdrop-filter: blur(4px);
+}
+
+.yhr_story-coin .yhr_icon {
+  width: 11px;
+  height: 11px;
+  fill: #ffcf5c;
+  stroke: none;
+}
+
+.yhr_story-bubble {
+  position: absolute;
+  top: 22%;
+  left: 25%;
+  z-index: 2;
+  max-width: 118px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: #2a2f36;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.yhr_story-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 18px;
+  border-top: 6px solid #fff;
+  border-right: 6px solid transparent;
+  border-left: 6px solid transparent;
+}
+
+.yhr_story-caption {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 2;
+  max-width: 64%;
+  padding: 7px 9px;
+  border-left: 2px solid #ffb020;
+  border-radius: 4px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #fff;
+  background: linear-gradient(100deg, rgba(12, 15, 20, 0.9), rgba(12, 15, 20, 0.45));
+  white-space: pre-line;
+}
+
+.yhr_story-info {
+  position: relative;
+  padding: 12px 14px 13px;
+}
+
+.yhr_story-head {
+  display: flex;
+  align-items: center;
+}
+
+.yhr_story-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.yhr_story-ad {
+  padding: 1px 4px;
+  border: 1px solid #ffb3b5;
+  border-radius: 3px;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ff4d4f;
+}
+
+.yhr_story-more {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border-radius: 50%;
+  color: var(--yhr-text-3);
+  transition: background-color 0.2s;
+}
+
+.yhr_story-more:hover {
+  background: var(--yhr-chip);
+}
+
+.yhr_story-more .yhr_icon {
+  width: 18px;
+  height: 18px;
+}
+
+.yhr_story-tagline {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--yhr-text-2);
+}
+
+.yhr_story-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-right: 58px;
+}
+
+.yhr_story-badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  color: #ff7a2f;
+  background: rgba(255, 122, 47, 0.1);
+}
+
+.yhr_story-badges .yhr_icon {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2;
+}
+
+.yhr_story-score {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.yhr_story-score span {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--yhr-text-3);
+}
+
+.yhr_story-score strong {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--yhr-brand-deep);
+}
+
+/* 首页五项导航 */
+.yhr_tabbar--five {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.yhr_tabbar--five .yhr_tab {
+  font-size: 10px;
+  letter-spacing: 0;
+}

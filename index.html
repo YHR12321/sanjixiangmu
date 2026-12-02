@@ -14,96 +14,53 @@
 </head>
 <body data-page="home">
   <div class="yhr_app">
-    <header class="yhr_topbar">
-      <a class="yhr_brand" href="index.html" aria-label="TapTap 首页">
-        <img src="images/logo.svg" alt="TapTap Logo">
-        <span class="yhr_brand-name">TapTap</span>
-      </a>
-      <a class="yhr_search" href="library.html" aria-label="搜索游戏">
+    <header class="yhr_topbar yhr_home-topbar">
+      <form class="yhr_home-searchbar" action="library.html" method="get" role="search">
         <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-search"></use></svg>
-        <span>游戏 / 社区 / 攻略 / 榜单</span>
+        <input type="search" name="q" placeholder="深空当铺 可能是偷的" autocomplete="off" aria-label="搜索游戏">
+      </form>
+      <button class="yhr_home-ai" type="button" data-yhr-ai aria-label="AI 游戏推荐"><span>Ai</span></button>
+      <a class="yhr_home-avatar" href="profile.html" aria-label="我的">
+        <img src="images/avatars/avatar-yhr.svg" alt="用户头像">
       </a>
-      <button class="yhr_icon-btn" type="button" data-yhr-theme aria-label="切换深浅色主题">
-        <svg class="yhr_icon yhr_icon-moon" aria-hidden="true"><use href="images/icons.svg#i-moon"></use></svg>
-        <svg class="yhr_icon yhr_icon-sun" aria-hidden="true"><use href="images/icons.svg#i-sun"></use></svg>
-      </button>
     </header>
 
-    <main class="yhr_page yhr_page-enter">
-      <section class="yhr_home-hero" aria-label="搜索与推荐">
-        <p class="yhr_home-kicker">TAPTAP · 发现好游戏</p>
-        <h1 class="yhr_home-title">今天想玩点什么？</h1>
-        <form class="yhr_home-search" action="library.html" method="get" role="search">
-          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-search"></use></svg>
-          <input type="search" name="q" placeholder="搜索游戏、厂商或标签" autocomplete="off" aria-label="搜索游戏">
-          <button class="yhr_home-search-btn" type="submit">立即搜索</button>
-        </form>
-        <div class="yhr_home-hot">
-          <span>热门：</span>
-          <a href="library.html?q=原神">原神</a>
-          <a href="library.html?q=星穹铁道">星穹铁道</a>
-          <a href="library.html?q=王者荣耀">王者荣耀</a>
-          <a href="library.html?q=蛋仔派对">蛋仔派对</a>
-        </div>
-      </section>
+    <nav class="yhr_channels" aria-label="游戏频道">
+      <a class="yhr_channel is-active" href="index.html" aria-current="page">推荐</a>
+      <a class="yhr_channel" href="library.html">今日游戏</a>
+      <a class="yhr_channel" href="library.html">Tap 制造</a>
+      <a class="yhr_channel" href="library.html">游戏分类</a>
+      <a class="yhr_channel" href="library.html">PC 游戏</a>
+      <a class="yhr_channel" href="rank.html">安卓榜</a>
+    </nav>
 
-      <section class="yhr_cat-card" aria-label="游戏分类入口">
-        <div class="yhr_cat-grid">
-          <a class="yhr_cat-item" href="rank.html?tab=hot">
-            <span class="yhr_cat-icon yhr_cat-icon--orange"><svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-fire"></use></svg></span>
-            热玩榜
-          </a>
-          <a class="yhr_cat-item" href="rank.html?tab=new">
-            <span class="yhr_cat-icon yhr_cat-icon--blue"><svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-clock"></use></svg></span>
-            新游榜
-          </a>
-          <a class="yhr_cat-item" href="rank.html?tab=reserve">
-            <span class="yhr_cat-icon yhr_cat-icon--purple"><svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-bookmark"></use></svg></span>
-            预约榜
-          </a>
-          <a class="yhr_cat-item" href="library.html?cat=策略">
-            <span class="yhr_cat-icon yhr_cat-icon--gold"><svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-shield"></use></svg></span>
-            策略
-          </a>
-          <a class="yhr_cat-item" href="library.html?cat=休闲">
-            <span class="yhr_cat-icon yhr_cat-icon--teal"><svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-gamepad"></use></svg></span>
-            休闲
-          </a>
-          <a class="yhr_cat-item" href="library.html">
-            <span class="yhr_cat-icon yhr_cat-icon--green"><svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-grid"></use></svg></span>
-            全部游戏
-          </a>
-        </div>
-      </section>
-
-      <section class="yhr_section" aria-label="猜你喜欢">
-        <div class="yhr_section-head">
-          <h2 class="yhr_section-title">猜你喜欢</h2>
-          <a class="yhr_link-more" href="library.html">全部游戏
-            <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-arrow-right"></use></svg>
-          </a>
-        </div>
-        <div class="yhr_feed-list" id="yhrFeed"></div>
-        <div id="yhrFeedMore"></div>
-      </section>
+    <main class="yhr_page yhr_home-page">
+      <div class="yhr_home-feed" data-yhr-home>
+        <div class="yhr_skeleton yhr_feed-skeleton"></div>
+        <div class="yhr_skeleton yhr_feed-skeleton"></div>
+      </div>
     </main>
 
-    <nav class="yhr_tabbar" aria-label="底部导航">
+    <nav class="yhr_tabbar yhr_tabbar--five" aria-label="底部导航">
       <a class="yhr_tab is-active" href="index.html" aria-current="page">
-        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-home"></use></svg>
-        <span>首页</span>
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-gamepad"></use></svg>
+        <span>找游戏</span>
       </a>
-      <a class="yhr_tab" href="library.html">
-        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-grid"></use></svg>
-        <span>游戏库</span>
+      <a class="yhr_tab" href="rank.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-chart"></use></svg>
+        <span>排行榜</span>
       </a>
       <a class="yhr_tab" href="community.html">
         <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-chat"></use></svg>
         <span>社区</span>
       </a>
+      <a class="yhr_tab" href="community.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-comment"></use></svg>
+        <span>消息</span>
+      </a>
       <a class="yhr_tab" href="profile.html">
-        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-user"></use></svg>
-        <span>我的</span>
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-grid"></use></svg>
+        <span>我的游戏</span>
       </a>
     </nav>
   </div>

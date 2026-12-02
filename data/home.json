@@ -1,0 +1,24 @@
+{
+  "featured": {
+    "gameId": "backpack",
+    "art": "images/generated/backpack-hero.jpg",
+    "icon": "images/generated/backpack-icon.jpg",
+    "badge": "编辑推荐",
+    "headline": "背包整理，越整越强",
+    "subline": "Steam正版移植，首创Roguelike+背包玩法",
+    "name": "背包英雄",
+    "meta": "Steam移植 · 策略 · Roguelike",
+    "score": "9.3"
+  },
+  "story": {
+    "gameId": "sword",
+    "left": "images/generated/shop-scene.jpg",
+    "right": "images/generated/shop-equipment.jpg",
+    "name": "杖剑传说",
+    "tagline": "忙里偷闲，来玩杖剑！",
+    "badges": ["昨天新版本上线", "近30天85%玩家给出了好评"],
+    "bubble": "听说新版本上线，更强的装备来了！",
+    "caption": "挑战新国度：艾瑞斯\n需要换件更强力的装备。",
+    "score": "8.6"
+  }
+}

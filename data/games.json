@@ -251,6 +251,48 @@
       "isNew": false,
       "summary": "为世界上所有的美好而战，女武神出击。",
       "intro": "《崩坏3》是米哈游推出的 3D 动作角色扮演游戏。你将指挥女武神们对抗神秘的「崩坏」灾害，体验爽快连招与华丽演出，见证少女们在末日中的成长与抉择。"
+    },
+    {
+      "id": "backpack",
+      "name": "背包英雄",
+      "en": "Backpack Hero",
+      "category": "策略",
+      "tags": ["Steam移植", "策略", "Roguelike"],
+      "rating": 9.3,
+      "ratingCount": "3.6万",
+      "download": "86万",
+      "size": "620MB",
+      "version": "1.4.2",
+      "developer": "Dopa Studio",
+      "updatedAt": "2026-11-28",
+      "cover": "images/generated/backpack-icon.jpg",
+      "shots": ["images/generated/backpack-hero.jpg", "images/generated/shop-equipment.jpg"],
+      "reserve": 0,
+      "hot": true,
+      "isNew": true,
+      "summary": "背包整理，越整越强。Steam正版移植，首创 Roguelike + 背包玩法。",
+      "intro": "《背包英雄》是一款围绕背包整理展开的 Roguelike 地牢探险游戏。每一件装备都会占据背包格子，合理摆放才能让战力最大化。整理、取舍、再出发，越整越强。"
+    },
+    {
+      "id": "sword",
+      "name": "杖剑传说",
+      "en": "Sword & Staff",
+      "category": "角色扮演",
+      "tags": ["角色扮演", "冒险", "像素"],
+      "rating": 8.6,
+      "ratingCount": "18.2万",
+      "download": "420万",
+      "size": "1.2GB",
+      "version": "2.3.0",
+      "developer": "雷霆游戏",
+      "updatedAt": "2026-12-01",
+      "cover": "images/generated/shop-scene.jpg",
+      "shots": ["images/generated/shop-scene.jpg", "images/generated/shop-equipment.jpg"],
+      "reserve": 0,
+      "hot": true,
+      "isNew": true,
+      "summary": "忙里偷闲，来玩杖剑！轻松冒险，装备越换越强。",
+      "intro": "《杖剑传说》是一款轻松上手的像素风冒险 RPG。你将在新国度艾瑞斯中探索、战斗、收集装备，与伙伴一起挑战更强的敌人。忙里偷闲，来玩杖剑！"
     }
   ]
 }
