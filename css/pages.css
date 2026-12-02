@@ -5,62 +5,42 @@
    ============================================================ */
 
 /* ================= 游戏库（栏目页） ================= */
-.yhr_lib-tools {
+.yhr_lib-head {
   display: flex;
-  gap: 8px;
-  margin-top: 12px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 2px 14px;
 }
 
-.yhr_input {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  height: 38px;
-  padding: 0 12px;
-  border-radius: 12px;
-  background: var(--yhr-card);
-  border: 1px solid var(--yhr-line);
-  box-shadow: var(--yhr-shadow);
+.yhr_lib-title {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
 }
 
-.yhr_input .yhr_icon {
-  width: 16px;
-  height: 16px;
+.yhr_lib-sub {
+  margin-top: 3px;
+  font-size: 12px;
   color: var(--yhr-text-3);
 }
 
-.yhr_input input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  background: none;
-  font-size: 13px;
-  outline: none;
-}
-
-.yhr_input input::placeholder {
+.yhr_lib-total {
+  flex-shrink: 0;
+  font-size: 12px;
   color: var(--yhr-text-3);
 }
 
-.yhr_select {
-  height: 38px;
-  padding: 0 10px;
-  border-radius: 12px;
-  font-size: 13px;
-  color: var(--yhr-text-2);
-  background: var(--yhr-card);
-  border: 1px solid var(--yhr-line);
-  box-shadow: var(--yhr-shadow);
-  outline: none;
+.yhr_lib-total strong {
+  font-size: 17px;
+  color: var(--yhr-brand-deep);
 }
 
 .yhr_lib-cats {
   display: flex;
   gap: 8px;
-  margin: 12px -16px 0;
-  padding: 2px 16px;
+  margin: 0 -14px;
+  padding: 2px 14px 4px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -69,60 +49,129 @@
   display: none;
 }
 
-.yhr_lib-count {
+.yhr_lib-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 14px 2px 10px;
-  font-size: 12px;
-  color: var(--yhr-text-3);
+  gap: 10px;
+  margin: 12px 2px 10px;
 }
 
-.yhr_lib-count strong {
-  color: var(--yhr-brand-deep);
+.yhr_lib-current {
   font-size: 14px;
+  font-weight: 700;
+}
+
+.yhr_select {
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 9px;
+  font-size: 12px;
+  color: var(--yhr-text-2);
+  background: var(--yhr-chip);
+  border: 1px solid transparent;
+  outline: none;
 }
 
 .yhr_lib-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 10px;
+}
+
+.yhr_lib-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--yhr-card);
+  border: 1px solid var(--yhr-line);
+  box-shadow: 0 2px 10px rgba(20, 40, 70, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
 }
 
-.yhr_lib-item {
+.yhr_lib-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--yhr-shadow);
+}
+
+.yhr_lib-thumb {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--yhr-card-2);
+}
+
+.yhr_lib-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.yhr_lib-card:hover .yhr_lib-thumb img {
+  transform: scale(1.04);
+}
+
+.yhr_lib-score {
+  position: absolute;
+  top: 8px;
+  right: 8px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px;
-  border-radius: var(--yhr-radius);
-  background: var(--yhr-card);
-  box-shadow: var(--yhr-shadow);
-  transition: transform 0.2s;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffcf5c;
+  background: rgba(8, 14, 20, 0.55);
+  backdrop-filter: blur(6px);
 }
 
-.yhr_lib-item:active {
-  transform: scale(0.99);
+.yhr_lib-score .yhr_icon {
+  width: 11px;
+  height: 11px;
+  stroke: none;
+  fill: currentColor;
 }
 
-.yhr_lib-cover {
-  width: 64px;
-  height: 82px;
-  border-radius: 12px;
-  object-fit: cover;
-  flex-shrink: 0;
+.yhr_lib-flag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #ff9a4d, #ff5f6d);
+  box-shadow: 0 4px 10px rgba(255, 95, 109, 0.32);
 }
 
-.yhr_lib-info {
+.yhr_lib-body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 4px;
-  min-width: 0;
+  gap: 5px;
+  padding: 9px 10px 10px;
 }
 
 .yhr_lib-name {
   font-size: 14px;
   font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.yhr_lib-meta {
+  font-size: 11px;
+  color: var(--yhr-text-3);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .yhr_lib-tags {
@@ -132,10 +181,16 @@
   white-space: nowrap;
 }
 
-.yhr_lib-meta {
+.yhr_lib-foot {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+.yhr_lib-size {
   font-size: 11px;
   color: var(--yhr-text-3);
 }
@@ -2006,14 +2061,752 @@ body.yhr_modal-open {
   margin-top: 4px;
 }
 
+/* ============================================================
+   排行榜新版：提示条 / 分段标签 / 领奖台 / 榜单行
+   ============================================================ */
+.yhr_rank-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 2px 12px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  font-size: 11.5px;
+  color: var(--yhr-brand-deep);
+  background: var(--yhr-brand-soft);
+}
+
+.yhr_rank-note .yhr_icon {
+  width: 15px;
+  height: 15px;
+}
+
+.yhr_rank-tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 0;
+  padding: 4px;
+  border-bottom: 0;
+  border-radius: 12px;
+  background: var(--yhr-chip);
+}
+
+.yhr_rank-tab {
+  flex: 1;
+  padding: 8px 0;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--yhr-text-2);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.yhr_rank-tab.is-active {
+  color: var(--yhr-text);
+  font-weight: 800;
+  background: var(--yhr-card);
+  box-shadow: 0 2px 8px rgba(20, 40, 70, 0.08);
+}
+
+.yhr_rank-tab.is-active::after {
+  display: none;
+}
+
+.yhr_podium {
+  display: grid;
+  grid-template-columns: 1fr 1.16fr 1fr;
+  align-items: end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.yhr_top3-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.yhr_top3-item--1 { order: 2; }
+.yhr_top3-item--2 { order: 1; }
+.yhr_top3-item--3 { order: 3; }
+
+.yhr_top3-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--yhr-card-2);
+  box-shadow: 0 6px 16px rgba(20, 40, 70, 0.12);
+}
+
+.yhr_top3-item--1 .yhr_top3-cover {
+  border: 2px solid #ffc94d;
+  box-shadow: 0 10px 24px rgba(255, 176, 32, 0.28);
+}
+
+.yhr_top3-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yhr_top3-medal {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #4a3200;
+  background: linear-gradient(135deg, #ffe27a, #ffb020);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+.yhr_top3-item--2 .yhr_top3-medal {
+  color: #404a57;
+  background: linear-gradient(135deg, #f2f5f8, #b9c4d0);
+}
+
+.yhr_top3-item--3 .yhr_top3-medal {
+  color: #4b2a12;
+  background: linear-gradient(135deg, #ffc79a, #d98b4f);
+}
+
+.yhr_top3-name {
+  max-width: 100%;
+  font-size: 12.5px;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.yhr_top3-score {
+  font-size: 11px;
+  color: var(--yhr-text-3);
+}
+
+.yhr_top3-score span {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ff8a3d;
+}
+
+.yhr_rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.yhr_rank-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: var(--yhr-card);
+  border: 1px solid var(--yhr-line);
+  box-shadow: none;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.yhr_rank-row:hover {
+  background: var(--yhr-card-2);
+}
+
+.yhr_rank-row:active {
+  transform: scale(0.99);
+}
+
+.yhr_rank-no {
+  width: 22px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--yhr-text-3);
+}
+
+.yhr_rank-no.is-top {
+  color: var(--yhr-gold);
+}
+
+.yhr_rank-cover {
+  width: 46px;
+  height: 58px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.yhr_rank-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.yhr_rank-name {
+  font-size: 14px;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.yhr_rank-tag {
+  font-size: 11px;
+  color: var(--yhr-text-3);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.yhr_rank-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.yhr_rank-count {
+  font-size: 10.5px;
+  color: var(--yhr-text-3);
+}
+
+/* ============================================================
+   社区新版：话题横幅 / 胶囊分类 / 卡片层级
+   ============================================================ */
+.yhr_comm-hot {
+  margin: 6px 0 14px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #101820;
+  box-shadow: 0 10px 24px rgba(20, 40, 70, 0.14);
+}
+
+.yhr_comm-hot-link {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 8;
+}
+
+.yhr_comm-hot-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yhr_comm-hot-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 14, 20, 0.05) 30%, rgba(8, 14, 20, 0.82) 100%);
+}
+
+.yhr_comm-hot-text {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #fff;
+}
+
+.yhr_comm-hot-tag {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.yhr_comm-hot-text strong {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.yhr_comm-hot-desc {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.yhr_comm-tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  border-bottom: 0;
+}
+
+.yhr_comm-tab {
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--yhr-text-2);
+  background: var(--yhr-chip);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.yhr_comm-tab.is-active {
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(135deg, #1ed0d6, #0a9ec4);
+  box-shadow: 0 6px 14px rgba(18, 189, 196, 0.28);
+}
+
+.yhr_comm-tab.is-active::after {
+  display: none;
+}
+
+.yhr_post-card {
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  box-shadow: none;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.yhr_post-card:hover {
+  background: var(--yhr-card-2);
+}
+
+.yhr_post-card:active {
+  transform: scale(0.995);
+}
+
+.yhr_post-title {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.yhr_post-excerpt {
+  font-size: 13px;
+  color: var(--yhr-text-2);
+}
+
+.yhr_post-images img {
+  border-radius: 10px;
+}
+
+/* ============================================================
+   帖子详情新版
+   ============================================================ */
+.yhr_post-app {
+  padding-bottom: 84px;
+}
+
+.yhr_article {
+  padding-bottom: 18px;
+}
+
+.yhr_article-card {
+  margin-top: 8px;
+  padding: 18px;
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+.yhr_article-title {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.38;
+}
+
+.yhr_article-meta {
+  margin-top: 14px;
+  padding-bottom: 14px;
+}
+
+.yhr_article p {
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--yhr-text);
+}
+
+.yhr_article-figure {
+  margin-top: 14px;
+}
+
+.yhr_article-figure img {
+  width: 100%;
+  border-radius: 14px;
+}
+
+.yhr_composer {
+  border-top: 1px solid var(--yhr-line);
+  background: var(--yhr-card);
+  backdrop-filter: none;
+}
+
+/* ============================================================
+   游戏详情新版：全幅头图 + 固定底部操作栏
+   ============================================================ */
+.yhr_detail-app {
+  padding-bottom: 84px;
+}
+
+.yhr_detail-page {
+  padding: 0 14px 20px;
+}
+
+.yhr_detail-hero {
+  margin: 0 -14px;
+  padding: 20px 16px 18px;
+  border-radius: 0 0 22px 22px;
+}
+
+.yhr_detail-cover {
+  width: 88px;
+  height: 116px;
+  border-radius: 16px;
+}
+
+.yhr_detail-name {
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.yhr_detail-stats {
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.yhr_detail-stats > div {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 4px;
+  border-radius: 11px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.yhr_detail-stats strong {
+  font-size: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.yhr_detail-stats span {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.yhr_detail-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 50;
+  width: 100%;
+  max-width: 480px;
+  padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+  background: var(--yhr-card);
+  border-top: 1px solid var(--yhr-line);
+  transform: translateX(-50%);
+}
+
+.yhr_detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.yhr_detail-actions .yhr_btn {
+  flex: 1;
+  height: 42px;
+}
+
+.yhr_detail-action {
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--yhr-line);
+  color: var(--yhr-text-2);
+  background: var(--yhr-card);
+  backdrop-filter: none;
+}
+
+.yhr_detail-action.is-liked {
+  color: #ff5f7a;
+  border-color: rgba(255, 95, 122, 0.35);
+  background: rgba(255, 95, 122, 0.08);
+}
+
+.yhr_shots {
+  margin: 12px -14px 0;
+  padding: 2px 14px 6px;
+}
+
+.yhr_shot {
+  width: 210px;
+  border-radius: 13px;
+}
+
+/* ============================================================
+   我的新版：浅色资料卡
+   ============================================================ */
+.yhr_profile-hero {
+  margin: 8px 0 0;
+  padding: 16px;
+  border-radius: 18px;
+  color: var(--yhr-text);
+  background: linear-gradient(135deg, #e6fbfb 0%, #eef4ff 62%, #f7f0ff 100%);
+  border: 1px solid var(--yhr-line);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .yhr_profile-hero {
+  background: linear-gradient(135deg, #102a2c 0%, #131f2e 60%, #1d1730 100%);
+}
+
+.yhr_profile-hero::before,
+.yhr_profile-hero::after {
+  opacity: 0.4;
+}
+
+.yhr_profile-row {
+  gap: 12px;
+}
+
+.yhr_profile-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.yhr_profile-avatar {
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--yhr-card);
+}
+
+.yhr_profile-name {
+  font-size: 19px;
+  color: var(--yhr-text);
+}
+
+.yhr_profile-badge {
+  color: var(--yhr-brand-deep);
+  background: rgba(18, 189, 196, 0.14);
+  border: 1px solid rgba(18, 189, 196, 0.24);
+}
+
+.yhr_profile-bio {
+  max-width: 100%;
+  color: var(--yhr-text-2);
+  opacity: 1;
+}
+
+.yhr_profile-edit {
+  padding: 6px 12px;
+  color: var(--yhr-text-2);
+  background: var(--yhr-card);
+  border: 1px solid var(--yhr-line);
+  box-shadow: 0 2px 8px rgba(20, 40, 70, 0.05);
+}
+
+.yhr_profile-stats {
+  margin-top: 16px;
+  padding: 10px 0;
+  border-radius: 14px;
+  background: var(--yhr-card);
+  border: 1px solid var(--yhr-line);
+  backdrop-filter: none;
+}
+
+.yhr_profile-stat + .yhr_profile-stat {
+  border-left: 1px solid var(--yhr-line);
+}
+
+.yhr_profile-stat strong {
+  font-size: 19px;
+  color: var(--yhr-brand-deep);
+}
+
+.yhr_profile-stat span {
+  color: var(--yhr-text-3);
+  opacity: 1;
+}
+
+.yhr_menu {
+  margin-top: 14px;
+  box-shadow: none;
+}
+
+/* ============================================================
+   设置新版
+   ============================================================ */
+.yhr_form-title {
+  margin: 18px 2px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--yhr-text-3);
+  letter-spacing: 0.4px;
+}
+
+.yhr_form-title:first-child {
+  margin-top: 8px;
+}
+
+.yhr_form-card {
+  padding: 0 15px;
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.yhr_settings-card .yhr_field {
+  padding: 14px 0;
+}
+
+.yhr_settings-foot {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--yhr-text-3);
+}
+
+/* ============================================================
+   登录新版：电影感背景 + 白色登录卡
+   ============================================================ */
+.yhr_login-app {
+  justify-content: center;
+  padding: 0 20px 34px;
+  background: #0a1017;
+  color: #fff;
+}
+
+.yhr_login-app::before,
+.yhr_login-app::after {
+  display: none;
+}
+
+.yhr_login-bg {
+  position: absolute;
+  inset: 0;
+  background: url("../images/generated/fog-hero.jpg") center / cover no-repeat;
+  transform: scale(1.02);
+}
+
+.yhr_login-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 12, 18, 0.42) 0%, rgba(6, 12, 18, 0.78) 58%, rgba(6, 12, 18, 0.94) 100%);
+}
+
+.yhr_login-back {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+}
+
+.yhr_login-hero {
+  padding: 56px 0 20px;
+}
+
+.yhr_login-hero img {
+  width: 60px;
+  height: 60px;
+}
+
+.yhr_login-hero h1 {
+  font-size: 28px;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.yhr_login-hero p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.yhr_login-card {
+  padding: 18px 16px 20px;
+  border-radius: 20px;
+  border: 0;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.36);
+  color: var(--yhr-text);
+}
+
+.yhr_login-title {
+  margin: 2px 0 4px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--yhr-text);
+}
+
+.yhr_login-field {
+  margin-top: 11px;
+  background: var(--yhr-card-2);
+  border: 1px solid var(--yhr-line);
+}
+
+.yhr_login-field input {
+  color: var(--yhr-text);
+}
+
+.yhr_login-hint {
+  color: var(--yhr-text-3);
+}
+
+.yhr_login-links a {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ============================================================
+   后台新版：统一品牌色与圆角
+   ============================================================ */
+.yhr_admin-body {
+  background: #f3f5f8;
+}
+
+.yhr_admin-side {
+  background: linear-gradient(180deg, #0b2b31, #0d3b44 62%, #0f2d3a);
+}
+
+.yhr_admin-nav-item.is-active {
+  background: rgba(34, 211, 216, 0.18);
+}
+
+.yhr_stat-card,
+.yhr_chart,
+.yhr_admin-list {
+  border: 1px solid var(--yhr-line);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(20, 40, 70, 0.04);
+}
+
+.yhr_admin-row {
+  border-color: var(--yhr-line);
+}
+
 /* ================= 响应式 ================= */
 @media (max-width: 900px) {
   .yhr_admin {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
   }
 
   .yhr_admin-side {
     position: static;
+    min-width: 0;
     height: auto;
     flex-direction: row;
     align-items: center;
@@ -2051,6 +2844,49 @@ body.yhr_modal-open {
 }
 
 @media (max-width: 640px) {
+  .yhr_admin-side {
+    gap: 6px;
+    padding: 10px 12px;
+    scrollbar-width: none;
+  }
+
+  .yhr_admin-side::-webkit-scrollbar {
+    display: none;
+  }
+
+  .yhr_admin-brand {
+    gap: 6px;
+    padding-right: 4px;
+  }
+
+  .yhr_admin-brand img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .yhr_admin-brand small {
+    display: none;
+  }
+
+  .yhr_admin-nav {
+    gap: 2px;
+  }
+
+  .yhr_admin-nav-item {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+
+  .yhr_admin-nav-item .yhr_icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .yhr_admin-top {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
   .yhr_admin-row {
     grid-template-columns: 40px minmax(90px, 1fr) 54px 66px;
   }

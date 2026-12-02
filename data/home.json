@@ -20,5 +20,37 @@
     "bubble": "听说新版本上线，更强的装备来了！",
     "caption": "挑战新国度：艾瑞斯\n需要换件更强力的装备。",
     "score": "8.6"
-  }
+  },
+  "more": [
+    {
+      "gameId": "starfleet",
+      "art": "images/generated/starfleet-hero.jpg",
+      "name": "星轨远征",
+      "meta": "策略 · 科幻 · 星际舰队",
+      "tagline": "组建舰队，在环形行星的引力带中争夺航路。",
+      "badge": "新游首发",
+      "score": "9.0",
+      "download": "310万"
+    },
+    {
+      "gameId": "fog",
+      "art": "images/generated/fog-hero.jpg",
+      "name": "雾隐侦探社",
+      "meta": "悬疑 · 推理 · 剧情",
+      "tagline": "雨夜旧巷，每个证词都藏着第二层意思。",
+      "badge": "编辑推荐",
+      "score": "8.9",
+      "download": "260万"
+    },
+    {
+      "gameId": "skyfarm",
+      "art": "images/generated/skyfarm-hero.jpg",
+      "name": "云上农场",
+      "meta": "模拟经营 · 治愈 · 建造",
+      "tagline": "在漂浮的云岛上种田、建屋，养一群会飞的羊。",
+      "badge": "口碑新作",
+      "score": "8.7",
+      "download": "480万"
+    }
+  ]
 }

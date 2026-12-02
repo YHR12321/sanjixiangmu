@@ -70,25 +70,25 @@
     listEl.innerHTML = games.map(function (game) {
       var installed = YHR.isInstalled(game.id);
       return (
-        '<div class="yhr_lib-item yhr_reveal" data-game="' + game.id + '" role="link" tabindex="0">' +
-          '<img class="yhr_lib-cover" src="' + game.cover + '" alt="' + YHR.escapeHtml(game.name) + '" loading="lazy">' +
-          '<div class="yhr_lib-info">' +
-            '<div class="yhr_lib-name">' + YHR.escapeHtml(game.name) + '</div>' +
-            '<div class="yhr_lib-tags">' + game.tags.map(function (tag) {
+        '<article class="yhr_lib-card yhr_reveal" data-game="' + game.id + '" role="link" tabindex="0">' +
+          '<div class="yhr_lib-thumb">' +
+            '<img src="' + game.cover + '" alt="' + YHR.escapeHtml(game.name) + '" loading="lazy">' +
+            '<span class="yhr_lib-score">' + YHR.icon('star-fill') + game.rating.toFixed(1) + '</span>' +
+            (game.isNew ? '<span class="yhr_lib-flag">新游</span>' : '') +
+          '</div>' +
+          '<div class="yhr_lib-body">' +
+            '<h2 class="yhr_lib-name">' + YHR.escapeHtml(game.name) + '</h2>' +
+            '<p class="yhr_lib-meta">' + YHR.escapeHtml(game.category) + ' · ' + YHR.escapeHtml(game.download) + ' 下载</p>' +
+            '<div class="yhr_lib-tags">' + game.tags.slice(0, 2).map(function (tag) {
               return '<span class="yhr_tag">' + YHR.escapeHtml(tag) + '</span>';
             }).join('') + '</div>' +
-            '<div class="yhr_lib-meta">' +
-              '<span class="yhr_rating">' + YHR.icon('star-fill') + game.rating.toFixed(1) + '</span>' +
-              '<span>' + YHR.escapeHtml(game.category) + '</span>' +
-              '<span>' + YHR.escapeHtml(game.download) + '</span>' +
+            '<div class="yhr_lib-foot">' +
+              '<span class="yhr_lib-size">' + YHR.escapeHtml(game.size) + '</span>' +
+              '<button class="yhr_install' + (installed ? ' is-done' : '') + '" type="button" data-install="' +
+                game.id + '">' + (installed ? '已安装' : '下载') + '</button>' +
             '</div>' +
           '</div>' +
-          '<div class="yhr_row-side">' +
-            '<span class="yhr_tag">' + YHR.escapeHtml(game.size) + '</span>' +
-            '<button class="yhr_install' + (installed ? ' is-done' : '') + '" type="button" data-install="' +
-              game.id + '">' + (installed ? '已安装' : '下载') + '</button>' +
-          '</div>' +
-        '</div>'
+        '</article>'
       );
     }).join('');
 

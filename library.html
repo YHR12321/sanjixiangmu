@@ -14,24 +14,32 @@
 </head>
 <body data-page="library">
   <div class="yhr_app">
-    <header class="yhr_topbar">
-      <a class="yhr_brand" href="index.html" aria-label="TapTap 首页">
-        <img src="images/logo.svg" alt="TapTap Logo">
-        <span class="yhr_brand-name">TapTap</span>
+    <header class="yhr_topbar yhr_home-topbar">
+      <a class="yhr_icon-btn" href="index.html" aria-label="返回首页">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-back"></use></svg>
       </a>
-      <span class="yhr_topbar-title">游戏库</span>
-      <button class="yhr_icon-btn" type="button" data-yhr-theme aria-label="切换深浅色主题">
-        <svg class="yhr_icon yhr_icon-moon" aria-hidden="true"><use href="images/icons.svg#i-moon"></use></svg>
-        <svg class="yhr_icon yhr_icon-sun" aria-hidden="true"><use href="images/icons.svg#i-sun"></use></svg>
-      </button>
+      <form class="yhr_home-searchbar" action="library.html" method="get" role="search">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-search"></use></svg>
+        <input id="yhrLibSearch" type="search" name="q" placeholder="搜索游戏名称、标签" autocomplete="off" aria-label="搜索游戏">
+      </form>
+      <a class="yhr_home-avatar" href="profile.html" aria-label="我的">
+        <img src="images/avatars/avatar-yhr.svg" alt="用户头像">
+      </a>
     </header>
 
     <main class="yhr_page yhr_page-enter">
-      <div class="yhr_lib-tools">
-        <label class="yhr_input" for="yhrLibSearch">
-          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-search"></use></svg>
-          <input id="yhrLibSearch" type="search" placeholder="搜索游戏名称、标签" autocomplete="off">
-        </label>
+      <div class="yhr_lib-head">
+        <div>
+          <h1 class="yhr_lib-title">游戏库</h1>
+          <p class="yhr_lib-sub">发现值得一玩的好游戏</p>
+        </div>
+        <span class="yhr_lib-total">共 <strong id="yhrLibTotal">0</strong> 款</span>
+      </div>
+
+      <div class="yhr_lib-cats" id="yhrLibCats" role="tablist" aria-label="游戏分类"></div>
+
+      <div class="yhr_lib-bar">
+        <span class="yhr_lib-current" id="yhrLibCategory">全部分类</span>
         <select class="yhr_select" id="yhrLibSort" aria-label="排序方式">
           <option value="default">综合排序</option>
           <option value="rating">评分最高</option>
@@ -40,34 +48,8 @@
         </select>
       </div>
 
-      <div class="yhr_lib-cats" id="yhrLibCats" role="tablist" aria-label="游戏分类"></div>
-
-      <div class="yhr_lib-count">
-        <span>为你找到 <strong id="yhrLibTotal">0</strong> 款游戏</span>
-        <span id="yhrLibCategory">全部分类</span>
-      </div>
-
       <div class="yhr_lib-list" id="yhrLibList"></div>
     </main>
-
-    <nav class="yhr_tabbar" aria-label="底部导航">
-      <a class="yhr_tab" href="index.html">
-        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-home"></use></svg>
-        <span>首页</span>
-      </a>
-      <a class="yhr_tab is-active" href="library.html" aria-current="page">
-        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-grid"></use></svg>
-        <span>游戏库</span>
-      </a>
-      <a class="yhr_tab" href="community.html">
-        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-chat"></use></svg>
-        <span>社区</span>
-      </a>
-      <a class="yhr_tab" href="profile.html">
-        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-user"></use></svg>
-        <span>我的</span>
-      </a>
-    </nav>
   </div>
 
   <script src="js/common.js"></script>

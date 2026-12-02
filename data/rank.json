@@ -1,11 +1,11 @@
 {
-  "hot": ["genshin", "starrail", "hok", "pubg", "egg", "arknights", "identity", "zzz", "sky", "wuthering"],
-  "new": ["wuthering", "zzz", "reverse", "starrail", "sky", "egg", "genshin", "honkai3"],
+  "hot": ["genshin", "starrail", "hok", "starfleet", "pubg", "egg", "fog", "arknights", "identity", "skyfarm", "zzz", "sky"],
+  "new": ["starfleet", "fog", "skyfarm", "wuthering", "zzz", "reverse", "starrail", "sky", "egg"],
   "reserve": [
-    { "gameId": "starrail", "count": "86.4万" },
-    { "gameId": "wuthering", "count": "52.1万" },
-    { "gameId": "reverse", "count": "31.7万" },
-    { "gameId": "zzz", "count": "28.9万" },
-    { "gameId": "sky", "count": "12.3万" }
+    { "gameId": "starfleet", "count": "86.4万" },
+    { "gameId": "starrail", "count": "52.1万" },
+    { "gameId": "wuthering", "count": "31.7万" },
+    { "gameId": "fog", "count": "28.9万" },
+    { "gameId": "skyfarm", "count": "12.3万" }
   ]
 }

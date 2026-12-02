@@ -51,14 +51,15 @@
     podiumEl.innerHTML = top3.map(function (item, index) {
       var scoreHtml = state.tab === 'reserve'
         ? '预约 ' + YHR.escapeHtml(item.count)
-        : '评分 <span data-score="' + item.game.rating.toFixed(1) + '">0.0</span>';
+        : '<span data-score="' + item.game.rating.toFixed(1) + '">0.0</span> 分';
       return (
-        '<a class="yhr_podium-item" href="detail.html?id=' + encodeURIComponent(item.game.id) + '">' +
-          '<img src="' + item.game.cover + '" alt="' + YHR.escapeHtml(item.game.name) + '" loading="lazy">' +
-          '<span class="yhr_podium-badge">' + (index + 1) + '</span>' +
-          '<span class="yhr_podium-name">' + YHR.escapeHtml(item.game.name) +
-            '<em class="yhr_podium-score">' + scoreHtml + '</em>' +
+        '<a class="yhr_top3-item yhr_top3-item--' + (index + 1) + '" href="detail.html?id=' + encodeURIComponent(item.game.id) + '">' +
+          '<span class="yhr_top3-cover">' +
+            '<img src="' + item.game.cover + '" alt="' + YHR.escapeHtml(item.game.name) + '" loading="lazy">' +
+            '<span class="yhr_top3-medal">' + (index + 1) + '</span>' +
           '</span>' +
+          '<span class="yhr_top3-name">' + YHR.escapeHtml(item.game.name) + '</span>' +
+          '<span class="yhr_top3-score">' + scoreHtml + '</span>' +
         '</a>'
       );
     }).join('');

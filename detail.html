@@ -13,7 +13,7 @@
   <script src="js/theme-init.js"></script>
 </head>
 <body data-page="detail">
-  <div class="yhr_app yhr_app--plain">
+  <div class="yhr_app yhr_app--plain yhr_detail-app">
     <header class="yhr_topbar yhr_topbar--sub">
       <a class="yhr_icon-btn" href="index.html" aria-label="返回首页">
         <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-back"></use></svg>
@@ -27,7 +27,7 @@
       </div>
     </header>
 
-    <main class="yhr_page yhr_page-enter">
+    <main class="yhr_page yhr_page-enter yhr_detail-page">
       <section class="yhr_detail-hero" aria-label="游戏基本信息">
         <div class="yhr_detail-bg" id="yhrDetailBg"></div>
         <div class="yhr_detail-mask"></div>
@@ -44,21 +44,24 @@
             </div>
           </div>
           <div class="yhr_detail-stats" id="yhrDetailStats"></div>
-          <div class="yhr_detail-actions">
-            <button class="yhr_btn yhr_btn--primary" id="yhrDetailInstall" type="button">下载游戏</button>
-            <button class="yhr_detail-action" id="yhrDetailFav" type="button">
-              <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-heart"></use></svg>
-              <span>收藏</span>
-            </button>
-            <button class="yhr_detail-action" id="yhrDetailShare" type="button">
-              <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-share"></use></svg>
-            </button>
-          </div>
         </div>
       </section>
 
       <div id="yhrDetailBody"></div>
     </main>
+
+    <div class="yhr_detail-bar">
+      <div class="yhr_detail-actions">
+        <button class="yhr_btn yhr_btn--primary" id="yhrDetailInstall" type="button">下载游戏</button>
+        <button class="yhr_detail-action" id="yhrDetailFav" type="button">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-heart"></use></svg>
+          <span>收藏</span>
+        </button>
+        <button class="yhr_detail-action" id="yhrDetailShare" type="button" aria-label="分享">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-share"></use></svg>
+        </button>
+      </div>
+    </div>
   </div>
 
   <script src="js/common.js"></script>

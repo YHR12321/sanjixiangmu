@@ -72,9 +72,51 @@
     );
   }
 
+  /* ---------------- 更多推荐卡 ---------------- */
+  function recCard(item) {
+    return (
+      '<article class="yhr_rec-card yhr_reveal">' +
+        '<a class="yhr_rec-link" href="detail.html?id=' + encodeURIComponent(item.gameId) + '">' +
+          '<span class="yhr_rec-art">' +
+            '<img src="' + item.art + '" alt="' + YHR.escapeHtml(item.name) + ' 游戏宣传图" loading="lazy">' +
+            '<span class="yhr_rec-badge">' + YHR.escapeHtml(item.badge) + '</span>' +
+            '<span class="yhr_rec-score">' + YHR.icon('star-fill') + YHR.escapeHtml(item.score) + '</span>' +
+          '</span>' +
+          '<span class="yhr_rec-body">' +
+            '<span class="yhr_rec-head">' +
+              '<strong>' + YHR.escapeHtml(item.name) + '</strong>' +
+              '<em>' + YHR.escapeHtml(item.meta) + '</em>' +
+            '</span>' +
+            '<span class="yhr_rec-tagline">' + YHR.escapeHtml(item.tagline) + '</span>' +
+            '<span class="yhr_rec-foot">' +
+              '<span class="yhr_rec-tip">' + YHR.icon('download') + YHR.escapeHtml(item.download) + ' 下载</span>' +
+              '<span class="yhr_install">下载</span>' +
+            '</span>' +
+          '</span>' +
+        '</a>' +
+      '</article>'
+    );
+  }
+
+  function moreSection(list) {
+    if (!list || !list.length) return '';
+    return (
+      '<section class="yhr_home-more">' +
+        '<div class="yhr_home-more-head">' +
+          '<h2 class="yhr_home-more-title">为你推荐</h2>' +
+          '<span class="yhr_home-more-sub">根据你的口味挑选</span>' +
+        '</div>' +
+        '<div class="yhr_rec-list">' + list.map(recCard).join('') + '</div>' +
+      '</section>'
+    );
+  }
+
   /* ---------------- 渲染 ---------------- */
   function renderHome(data) {
-    feedEl.innerHTML = featureCard(data.featured) + storyCard(data.story);
+    feedEl.innerHTML =
+      featureCard(data.featured) +
+      storyCard(data.story) +
+      moreSection(data.more);
     YHR.observeReveal(feedEl);
   }
 
