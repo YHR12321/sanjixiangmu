@@ -8,14 +8,6 @@
   'use strict';
 
   var feedEl = YHR.qs('[data-yhr-home]');
-  var aiBtn = YHR.qs('[data-yhr-ai]');
-
-  /* ---------------- AI 入口 ---------------- */
-  if (aiBtn) {
-    aiBtn.addEventListener('click', function () {
-      YHR.toast('AI 推荐已开启：根据你的口味挑选游戏（演示）');
-    });
-  }
 
   /* ---------------- 编辑推荐大卡 ---------------- */
   function featureCard(item) {

@@ -2797,6 +2797,434 @@ body.yhr_modal-open {
   border-color: var(--yhr-line);
 }
 
+/* ============================================================
+   TapTap AI 助手
+   ============================================================ */
+.yhr_ai-app {
+  padding-bottom: 78px;
+}
+
+.yhr_ai-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 12px;
+}
+
+.yhr_ai-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #e6fbfb 0%, #eef4ff 100%);
+  border: 1px solid var(--yhr-line);
+}
+
+[data-theme="dark"] .yhr_ai-intro {
+  background: linear-gradient(135deg, #102a2c, #131f2e);
+}
+
+.yhr_ai-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.yhr_ai-logo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #1ed0d6, #0a9ec4);
+  box-shadow: 0 8px 18px rgba(18, 189, 196, 0.28);
+}
+
+.yhr_ai-logo .yhr_icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.6;
+}
+
+.yhr_ai-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.yhr_ai-desc {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--yhr-text-2);
+}
+
+.yhr_ai-provider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--yhr-text-2);
+}
+
+.yhr_ai-provider .yhr_select {
+  height: 30px;
+  background: var(--yhr-card);
+}
+
+.yhr_ai-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.yhr_ai-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.yhr_ai-msg.is-user {
+  flex-direction: row-reverse;
+}
+
+.yhr_ai-avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--yhr-text-2);
+  background: var(--yhr-chip);
+}
+
+.yhr_ai-msg.is-bot .yhr_ai-avatar {
+  color: #fff;
+  background: linear-gradient(135deg, #1ed0d6, #0a9ec4);
+}
+
+.yhr_ai-avatar .yhr_icon {
+  width: 16px;
+  height: 16px;
+}
+
+.yhr_ai-bubble {
+  max-width: 78%;
+  padding: 11px 13px;
+  border-radius: 14px 14px 14px 4px;
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--yhr-text);
+  background: var(--yhr-card-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.yhr_ai-msg.is-user .yhr_ai-bubble {
+  border-radius: 14px 14px 4px 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #1ed0d6, #0a9ec4);
+}
+
+.yhr_ai-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.yhr_ai-source {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  color: var(--yhr-text-2);
+  background: var(--yhr-card);
+  border: 1px solid var(--yhr-line);
+}
+
+a.yhr_ai-source:hover {
+  color: var(--yhr-brand-deep);
+  border-color: var(--yhr-brand);
+}
+
+.yhr_ai-meta {
+  margin-top: 6px;
+  font-size: 10px;
+  color: var(--yhr-text-3);
+}
+
+.yhr_ai-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+}
+
+.yhr_ai-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--yhr-text-3);
+  animation: yhr-ai-blink 1.1s infinite ease-in-out;
+}
+
+.yhr_ai-typing span:nth-child(2) { animation-delay: 0.16s; }
+.yhr_ai-typing span:nth-child(3) { animation-delay: 0.32s; }
+
+@keyframes yhr-ai-blink {
+  0%, 70%, 100% { opacity: 0.28; transform: translateY(0); }
+  35% { opacity: 1; transform: translateY(-2px); }
+}
+
+.yhr_ai-suggest {
+  display: flex;
+  gap: 8px;
+  margin: 0 -14px;
+  padding: 2px 14px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.yhr_ai-suggest::-webkit-scrollbar {
+  display: none;
+}
+
+.yhr_ai-suggest .yhr_chip {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.yhr_ai-composer {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 480px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: var(--yhr-card);
+  border-top: 1px solid var(--yhr-line);
+  transform: translateX(-50%);
+}
+
+.yhr_ai-composer input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--yhr-line);
+  background: var(--yhr-card-2);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.yhr_ai-composer input:focus {
+  border-color: var(--yhr-brand);
+  background: var(--yhr-card);
+}
+
+.yhr_ai-send {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 42px;
+  padding: 0 16px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #1ed0d6, #0a9ec4);
+  box-shadow: 0 8px 16px rgba(18, 189, 196, 0.26);
+  transition: opacity 0.2s, transform 0.18s;
+}
+
+.yhr_ai-send:active {
+  transform: scale(0.96);
+}
+
+.yhr_ai-send:disabled {
+  opacity: 0.55;
+}
+
+.yhr_ai-send .yhr_icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* 知识库弹层 */
+.yhr_kb-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(8, 14, 20, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0.25s;
+}
+
+.yhr_kb-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.yhr_kb-panel {
+  width: 100%;
+  max-width: 480px;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  background: var(--yhr-card);
+  transform: translateY(26px);
+  transition: transform 0.28s cubic-bezier(0.35, 0.1, 0.25, 1);
+}
+
+.yhr_kb-modal.is-open .yhr_kb-panel {
+  transform: none;
+}
+
+.yhr_kb-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.yhr_kb-head h2 {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.yhr_kb-head p {
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--yhr-text-3);
+}
+
+.yhr_kb-builtin {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  color: var(--yhr-brand-deep);
+  background: var(--yhr-brand-soft);
+}
+
+.yhr_kb-builtin .yhr_icon {
+  width: 15px;
+  height: 15px;
+}
+
+.yhr_kb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--yhr-card-2);
+  border: 1px dashed var(--yhr-line);
+}
+
+.yhr_kb-form input[type="file"] {
+  width: 100%;
+  font-size: 12px;
+  color: var(--yhr-text-2);
+}
+
+.yhr_kb-form input[type="file"]::file-selector-button {
+  margin-right: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--yhr-line);
+  border-radius: 8px;
+  background: var(--yhr-card);
+  color: var(--yhr-text-2);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.yhr_kb-files {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.yhr_kb-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  border-radius: 11px;
+  background: var(--yhr-card);
+  border: 1px solid var(--yhr-line);
+}
+
+.yhr_kb-file-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.yhr_kb-file-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.yhr_kb-file-meta {
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--yhr-text-3);
+}
+
+.yhr_kb-file-del {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: var(--yhr-text-3);
+  background: var(--yhr-chip);
+}
+
+.yhr_kb-file-del:hover {
+  color: #ff5a5a;
+}
+
+.yhr_kb-file-del .yhr_icon {
+  width: 14px;
+  height: 14px;
+}
+
+.yhr_kb-empty {
+  padding: 16px 8px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--yhr-text-3);
+}
+
 /* ================= 响应式 ================= */
 @media (max-width: 900px) {
   .yhr_admin {

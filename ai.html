@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TapTap AI 游戏助手：基于大模型与本地游戏知识库的智能问答。">
+  <title>TapTap AI 助手 | 叶浩然 24002120407</title>
+  <!-- 作者：叶浩然  学号：24002120407  页面：AI 游戏助手（LLM 应用） -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body data-page="ai">
+  <div class="yhr_app yhr_app--plain yhr_ai-app">
+    <header class="yhr_topbar yhr_topbar--sub">
+      <a class="yhr_icon-btn" href="index.html" aria-label="返回首页">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-back"></use></svg>
+      </a>
+      <span class="yhr_topbar-title">TapTap AI 助手</span>
+      <div class="yhr_topbar-actions">
+        <button class="yhr_icon-btn" id="yhrKbOpen" type="button" aria-label="知识库管理">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-book"></use></svg>
+        </button>
+        <button class="yhr_icon-btn" type="button" data-yhr-theme aria-label="切换深浅色主题">
+          <svg class="yhr_icon yhr_icon-moon" aria-hidden="true"><use href="images/icons.svg#i-moon"></use></svg>
+          <svg class="yhr_icon yhr_icon-sun" aria-hidden="true"><use href="images/icons.svg#i-sun"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="yhr_page yhr_ai-page">
+      <section class="yhr_ai-intro" aria-label="助手介绍">
+        <div class="yhr_ai-brand">
+          <span class="yhr_ai-logo"><svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-robot"></use></svg></span>
+          <div>
+            <h1 class="yhr_ai-title">TapTap AI 助手</h1>
+            <p class="yhr_ai-desc">已接入 17 款游戏资料，可以问类型、评分、推荐与玩法。</p>
+          </div>
+        </div>
+        <label class="yhr_ai-provider">
+          <span>模型平台</span>
+          <select class="yhr_select" id="yhrAiProvider" aria-label="选择模型平台">
+            <option value="siliconflow">硅基流动</option>
+            <option value="qiniu">七牛云</option>
+          </select>
+        </label>
+      </section>
+
+      <div class="yhr_ai-chat" id="yhrAiChat" aria-live="polite"></div>
+
+      <div class="yhr_ai-suggest" id="yhrAiSuggest">
+        <button class="yhr_chip" type="button" data-q="推荐几款适合睡前玩的治愈游戏">治愈游戏推荐</button>
+        <button class="yhr_chip" type="button" data-q="TapTap 上评分最高的游戏是哪款？">评分最高</button>
+        <button class="yhr_chip" type="button" data-q="《星轨远征》是什么类型的游戏？评分多少？">新游资料</button>
+      </div>
+    </main>
+
+    <form class="yhr_ai-composer" id="yhrAiForm">
+      <input id="yhrAiInput" type="text" maxlength="200" autocomplete="off"
+        placeholder="问问 TapTap AI，例如：有哪些开放世界游戏？" aria-label="输入问题">
+      <button class="yhr_ai-send" id="yhrAiSend" type="submit">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-send"></use></svg>
+        <span>发送</span>
+      </button>
+    </form>
+  </div>
+
+  <div class="yhr_kb-modal" id="yhrKbModal" aria-hidden="true" role="dialog" aria-label="知识库管理">
+    <div class="yhr_kb-panel">
+      <header class="yhr_kb-head">
+        <div>
+          <h2>知识库管理</h2>
+          <p>支持 TXT / MD / PDF / DOC / DOCX / PPT / PPTX，上传后参与 AI 问答检索。</p>
+        </div>
+        <button class="yhr_icon-btn" id="yhrKbClose" type="button" aria-label="关闭知识库">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-close"></use></svg>
+        </button>
+      </header>
+
+      <div class="yhr_kb-builtin">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-gamepad"></use></svg>
+        <span>已自动接入 <strong>data/games.json</strong> 中的 17 款游戏资料</span>
+      </div>
+
+      <form class="yhr_kb-form" id="yhrKbForm">
+        <input id="yhrKbInput" type="file" accept=".txt,.md,.pdf,.doc,.docx,.ppt,.pptx" aria-label="选择知识库文件">
+        <button class="yhr_btn yhr_btn--primary" id="yhrKbUpload" type="submit">上传并解析</button>
+      </form>
+
+      <div class="yhr_kb-files" id="yhrKbFiles"></div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/ai.js"></script>
+</body>
+</html>

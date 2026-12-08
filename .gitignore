@@ -4,3 +4,9 @@
 # 系统文件
 Thumbs.db
 .DS_Store
+
+# AI 助手后端依赖与运行数据
+backend/node_modules/
+backend/.env
+backend/uploads/
+backend/data/yhr_kb.json
