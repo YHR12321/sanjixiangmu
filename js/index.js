@@ -1,16 +1,17 @@
 /* ============================================================
-   高级网页设计 I 期末项目 · TapTap 模仿
+   高级网页设计 I 三级项目 · TapTap 模仿
    姓名：叶浩然    学号：24002120407
+   时间：2026-12-11
    文件：js/index.js  首页：搜索 / 频道 / 编辑推荐 / 广告卡
    ============================================================ */
 
 (function () {
   'use strict';
 
-  var feedEl = YHR.qs('[data-yhr-home]');
+  var yhr_feedEl = YHR.qs('[data-yhr-home]');
 
   /* ---------------- 编辑推荐大卡 ---------------- */
-  function featureCard(item) {
+  function yhr_featureCard(item) {
     return (
       '<article class="yhr_feature-card yhr_reveal">' +
         '<a class="yhr_feature-link" href="detail.html?id=' + encodeURIComponent(item.gameId) + '">' +
@@ -36,8 +37,8 @@
   }
 
   /* ---------------- 广告资讯卡 ---------------- */
-  function storyCard(item) {
-    var badges = item.badges.map(function (badge) {
+  function yhr_storyCard(item) {
+    var yhr_badges = item.badges.map(function (badge) {
       return '<span>' + YHR.icon('trend') + YHR.escapeHtml(badge) + '</span>';
     }).join('');
 
@@ -57,7 +58,7 @@
             '<button class="yhr_story-more" type="button" data-more aria-label="更多内容">' + YHR.icon('dots') + '</button>' +
           '</div>' +
           '<p class="yhr_story-tagline">' + YHR.escapeHtml(item.tagline) + '</p>' +
-          '<div class="yhr_story-badges">' + badges + '</div>' +
+          '<div class="yhr_story-badges">' + yhr_badges + '</div>' +
           '<div class="yhr_story-score"><span>TapTap</span><strong>' + YHR.escapeHtml(item.score) + '</strong></div>' +
         '</div>' +
       '</article>'
@@ -65,7 +66,7 @@
   }
 
   /* ---------------- 更多推荐卡 ---------------- */
-  function recCard(item) {
+  function yhr_recCard(item) {
     return (
       '<article class="yhr_rec-card yhr_reveal">' +
         '<a class="yhr_rec-link" href="detail.html?id=' + encodeURIComponent(item.gameId) + '">' +
@@ -90,7 +91,7 @@
     );
   }
 
-  function moreSection(list) {
+  function yhr_moreSection(list) {
     if (!list || !list.length) return '';
     return (
       '<section class="yhr_home-more">' +
@@ -98,41 +99,41 @@
           '<h2 class="yhr_home-more-title">为你推荐</h2>' +
           '<span class="yhr_home-more-sub">根据你的口味挑选</span>' +
         '</div>' +
-        '<div class="yhr_rec-list">' + list.map(recCard).join('') + '</div>' +
+        '<div class="yhr_rec-list">' + list.map(yhr_recCard).join('') + '</div>' +
       '</section>'
     );
   }
 
   /* ---------------- 渲染 ---------------- */
-  function renderHome(data) {
-    feedEl.innerHTML =
-      featureCard(data.featured) +
-      storyCard(data.story) +
-      moreSection(data.more);
-    YHR.observeReveal(feedEl);
+  function yhr_renderHome(data) {
+    yhr_feedEl.innerHTML =
+      yhr_featureCard(data.featured) +
+      yhr_storyCard(data.story) +
+      yhr_moreSection(data.more);
+    YHR.observeReveal(yhr_feedEl);
   }
 
-  feedEl.addEventListener('click', function (event) {
-    var more = event.target.closest('[data-more]');
-    if (!more) return;
+  yhr_feedEl.addEventListener('click', function (event) {
+    var yhr_more = event.target.closest('[data-more]');
+    if (!yhr_more) return;
     event.preventDefault();
     YHR.toast('更多内容正在准备中（演示）');
   });
 
   /* ---------------- 数据加载 ---------------- */
-  function loadHome() {
-    feedEl.innerHTML =
+  function yhr_loadHome() {
+    yhr_feedEl.innerHTML =
       '<div class="yhr_skeleton yhr_feed-skeleton"></div>' +
       '<div class="yhr_skeleton yhr_feed-skeleton"></div>';
 
-    YHR.fetchJSON('data/home.json')
-      .then(renderHome)
+    YHR.api('api/home')
+      .then(yhr_renderHome)
       .catch(function (error) {
-        feedEl.innerHTML =
-          '<div class="yhr_error">首页数据加载失败，请通过本地服务器打开页面。<br>例如执行：python -m http.server 8080<br><small>' +
+        yhr_feedEl.innerHTML =
+          '<div class="yhr_error">首页数据加载失败，请先启动后端服务（backend 目录执行 npm start）。<br><small>' +
           YHR.escapeHtml(error.message) + '</small></div>';
       });
   }
 
-  loadHome();
+  yhr_loadHome();
 })();
