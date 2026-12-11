@@ -1,85 +1,67 @@
 /* ============================================================
-   高级网页设计 I 期末项目 · TapTap 模仿
+   高级网页设计 I 三级项目 · TapTap 模仿
    姓名：叶浩然    学号：24002120407
-   文件：js/detail.js  游戏详情：资料渲染 / 收藏 / 评价发布
+   时间：2026-12-11
+   文件：js/detail.js  游戏详情：接口取数 / 收藏 / 评价发布
    ============================================================ */
 
 (function () {
   'use strict';
 
-  var bodyEl = YHR.qs('#yhrDetailBody');
-  var game = null;
-  var officialReviews = [];
-  var rateScore = 5;
+  var yhr_bodyEl = YHR.qs('#yhrDetailBody');
+  var yhr_game = null;
+  var yhr_reviews = [];
+  var yhr_rateScore = 5;
 
-  var params = new URLSearchParams(window.location.search);
-  var gameId = params.get('id') || 'genshin';
+  var yhr_params = new URLSearchParams(window.location.search);
+  var yhr_gameId = yhr_params.get('id') || 'genshin';
 
-  function today() {
-    var date = new Date();
-    var month = String(date.getMonth() + 1).padStart(2, '0');
-    var day = String(date.getDate()).padStart(2, '0');
-    return date.getFullYear() + '-' + month + '-' + day;
-  }
+  function yhr_renderHero() {
+    document.title = yhr_game.name + ' - TapTap | 叶浩然 24002120407';
+    YHR.qs('#yhrDetailTitle').textContent = yhr_game.name;
 
-  function getUserReviews() {
-    var all = YHR.storage.get('reviews', {});
-    return all[gameId] || [];
-  }
+    var yhr_bg = YHR.qs('#yhrDetailBg');
+    yhr_bg.style.backgroundImage = 'url("' + yhr_game.cover + '")';
 
-  function saveUserReview(review) {
-    var all = YHR.storage.get('reviews', {});
-    if (!all[gameId]) all[gameId] = [];
-    all[gameId].unshift(review);
-    YHR.storage.set('reviews', all);
-  }
+    var yhr_cover = YHR.qs('#yhrDetailCover');
+    yhr_cover.src = yhr_game.cover;
+    yhr_cover.alt = yhr_game.name + ' 封面';
 
-  function renderHero() {
-    document.title = game.name + ' - TapTap | 叶浩然 24002120407';
-    YHR.qs('#yhrDetailTitle').textContent = game.name;
-
-    var bg = YHR.qs('#yhrDetailBg');
-    bg.style.backgroundImage = 'url("' + game.cover + '")';
-
-    var cover = YHR.qs('#yhrDetailCover');
-    cover.src = game.cover;
-    cover.alt = game.name + ' 封面';
-
-    YHR.qs('#yhrDetailName').textContent = game.name;
-    YHR.qs('#yhrDetailSub').textContent = game.en + ' · ' + game.developer;
-    YHR.qs('#yhrDetailScore').textContent = game.rating.toFixed(1);
-    YHR.qs('#yhrDetailCount').textContent = game.ratingCount + ' 人评分';
+    YHR.qs('#yhrDetailName').textContent = yhr_game.name;
+    YHR.qs('#yhrDetailSub').textContent = yhr_game.en + ' · ' + yhr_game.developer;
+    YHR.qs('#yhrDetailScore').textContent = yhr_game.rating.toFixed(1);
+    YHR.qs('#yhrDetailCount').textContent = yhr_game.ratingCount + ' 人评分';
 
     YHR.qs('#yhrDetailStats').innerHTML =
-      '<div><strong>' + YHR.escapeHtml(game.download) + '</strong><span>下载</span></div>' +
-      '<div><strong>' + YHR.escapeHtml(game.size) + '</strong><span>安装包大小</span></div>' +
-      '<div><strong>' + YHR.escapeHtml(game.category) + '</strong><span>分类</span></div>';
+      '<div><strong>' + YHR.escapeHtml(yhr_game.download) + '</strong><span>下载</span></div>' +
+      '<div><strong>' + YHR.escapeHtml(yhr_game.size) + '</strong><span>安装包大小</span></div>' +
+      '<div><strong>' + YHR.escapeHtml(yhr_game.category) + '</strong><span>分类</span></div>';
 
-    var installBtn = YHR.qs('#yhrDetailInstall');
-    if (YHR.isInstalled(game.id)) {
-      installBtn.textContent = '已安装 · 打开';
-      installBtn.disabled = true;
+    var yhr_installBtn = YHR.qs('#yhrDetailInstall');
+    if (YHR.isInstalled(yhr_game.id)) {
+      yhr_installBtn.textContent = '已安装 · 打开';
+      yhr_installBtn.disabled = true;
     } else {
-      installBtn.addEventListener('click', function () {
-        YHR.installGame(game.id);
-        installBtn.textContent = '已安装 · 打开';
-        installBtn.disabled = true;
-        YHR.toast('《' + game.name + '》已开始下载（演示）');
+      yhr_installBtn.addEventListener('click', function () {
+        YHR.installGame(yhr_game.id);
+        yhr_installBtn.textContent = '已安装 · 打开';
+        yhr_installBtn.disabled = true;
+        YHR.toast('《' + yhr_game.name + '》已开始下载（演示）');
       });
     }
 
-    var favBtn = YHR.qs('#yhrDetailFav');
-    function syncFav() {
-      var active = YHR.isFavorite(game.id);
-      favBtn.classList.toggle('is-liked', active);
-      favBtn.querySelector('span').textContent = active ? '已收藏' : '收藏';
+    var yhr_favBtn = YHR.qs('#yhrDetailFav');
+    function yhr_syncFav() {
+      var yhr_active = YHR.isFavorite(yhr_game.id);
+      yhr_favBtn.classList.toggle('is-liked', yhr_active);
+      yhr_favBtn.querySelector('span').textContent = yhr_active ? '已收藏' : '收藏';
     }
-    favBtn.addEventListener('click', function () {
-      var active = YHR.toggleFavorite(game.id);
-      syncFav();
-      YHR.toast(active ? '已加入我的收藏' : '已取消收藏');
+    yhr_favBtn.addEventListener('click', function () {
+      var yhr_active = YHR.toggleFavorite(yhr_game.id);
+      yhr_syncFav();
+      YHR.toast(yhr_active ? '已加入我的收藏' : '已取消收藏');
     });
-    syncFav();
+    yhr_syncFav();
 
     YHR.qs('#yhrDetailShare').addEventListener('click', function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -94,23 +76,23 @@
     });
   }
 
-  function screenshotHtml() {
-    var shots = (YHR.KEY_ART[game.id] ? [YHR.KEY_ART[game.id]] : []).concat(game.shots || []);
-    if (!shots.length) return '';
+  function yhr_screenshotHtml() {
+    var yhr_shots = (YHR.KEY_ART[yhr_game.id] ? [YHR.KEY_ART[yhr_game.id]] : []).concat(yhr_game.shots || []);
+    if (!yhr_shots.length) return '';
     return (
       '<div class="yhr_shots">' +
-        shots.map(function (shot, index) {
-          return '<img class="yhr_shot" src="' + shot + '" alt="' + YHR.escapeHtml(game.name) +
-            ' 游戏截图 ' + (index + 1) + '" loading="lazy">';
+        yhr_shots.map(function (yhr_shot, yhr_index) {
+          return '<img class="yhr_shot" src="' + yhr_shot + '" alt="' + YHR.escapeHtml(yhr_game.name) +
+            ' 游戏截图 ' + (yhr_index + 1) + '" loading="lazy">';
         }).join('') +
       '</div>'
     );
   }
 
-  function reviewHtml(review) {
-    var stars = '';
-    for (var i = 1; i <= 5; i += 1) {
-      stars += '<svg class="yhr_icon' + (i <= review.score ? '' : ' is-empty') +
+  function yhr_reviewHtml(review) {
+    var yhr_stars = '';
+    for (var yhr_i = 1; yhr_i <= 5; yhr_i += 1) {
+      yhr_stars += '<svg class="yhr_icon' + (yhr_i <= review.score ? '' : ' is-empty') +
         '" aria-hidden="true"><use href="images/icons.svg#i-star-fill"></use></svg>';
     }
     return (
@@ -120,39 +102,37 @@
           '<span class="yhr_review-name">' + YHR.escapeHtml(review.user) + '</span>' +
           '<span class="yhr_review-time">' + YHR.escapeHtml(review.time) + '</span>' +
         '</div>' +
-        '<div class="yhr_review-meta"><span class="yhr_stars">' + stars + '</span> ' + review.score.toFixed(1) + ' 分</div>' +
+        '<div class="yhr_review-meta"><span class="yhr_stars">' + yhr_stars + '</span> ' + review.score.toFixed(1) + ' 分</div>' +
         '<p class="yhr_review-text">' + YHR.escapeHtml(review.text) + '</p>' +
         '<div class="yhr_review-meta">' + YHR.icon('heart') + ' ' + (review.likes || 0) + ' 人觉得有用</div>' +
       '</article>'
     );
   }
 
-  function renderBody() {
-    var userReviews = getUserReviews();
-    var reviews = userReviews.concat(officialReviews);
-    var reviewHtmlAll = reviews.map(reviewHtml).join('');
+  function yhr_renderBody() {
+    var yhr_reviewHtmlAll = yhr_reviews.map(yhr_reviewHtml).join('');
 
-    bodyEl.innerHTML =
-      screenshotHtml() +
+    yhr_bodyEl.innerHTML =
+      yhr_screenshotHtml() +
       '<section class="yhr_card">' +
         '<div class="yhr_card-title">游戏简介</div>' +
-        '<p class="yhr_intro" id="yhrIntroText">' + YHR.escapeHtml(game.intro) + '</p>' +
+        '<p class="yhr_intro" id="yhrIntroText">' + YHR.escapeHtml(yhr_game.intro) + '</p>' +
         '<button class="yhr_intro-toggle" id="yhrIntroToggle" type="button">展开全部</button>' +
       '</section>' +
       '<section class="yhr_card">' +
         '<div class="yhr_card-title">详细信息</div>' +
         '<dl class="yhr_infolist">' +
-          '<div><dt>开发商</dt><dd>' + YHR.escapeHtml(game.developer) + '</dd></div>' +
-          '<div><dt>当前版本</dt><dd>' + YHR.escapeHtml(game.version) + '</dd></div>' +
-          '<div><dt>更新时间</dt><dd>' + YHR.escapeHtml(game.updatedAt) + '</dd></div>' +
-          '<div><dt>安装包大小</dt><dd>' + YHR.escapeHtml(game.size) + '</dd></div>' +
-          '<div><dt>游戏分类</dt><dd>' + YHR.escapeHtml(game.category) + '</dd></div>' +
+          '<div><dt>开发商</dt><dd>' + YHR.escapeHtml(yhr_game.developer) + '</dd></div>' +
+          '<div><dt>当前版本</dt><dd>' + YHR.escapeHtml(yhr_game.version) + '</dd></div>' +
+          '<div><dt>更新时间</dt><dd>' + YHR.escapeHtml(yhr_game.updatedAt) + '</dd></div>' +
+          '<div><dt>安装包大小</dt><dd>' + YHR.escapeHtml(yhr_game.size) + '</dd></div>' +
+          '<div><dt>游戏分类</dt><dd>' + YHR.escapeHtml(yhr_game.category) + '</dd></div>' +
           '<div><dt>支持平台</dt><dd>Android / iOS</dd></div>' +
         '</dl>' +
       '</section>' +
       '<section class="yhr_card">' +
-        '<div class="yhr_card-title">玩家评价 <small id="yhrReviewCount">' + reviews.length + ' 条</small></div>' +
-        '<div id="yhrReviewList">' + reviewHtmlAll + '</div>' +
+        '<div class="yhr_card-title">玩家评价 <small id="yhrReviewCount">' + yhr_reviews.length + ' 条</small></div>' +
+        '<div id="yhrReviewList">' + yhr_reviewHtmlAll + '</div>' +
       '</section>' +
       '<section class="yhr_card">' +
         '<div class="yhr_card-title">发表评价 <small>分享你的真实体验</small></div>' +
@@ -172,103 +152,102 @@
         '</div>' +
       '</section>';
 
-    bindIntroToggle();
-    bindRateStars();
-    bindSubmit();
+    yhr_bindIntroToggle();
+    yhr_bindRateStars();
+    yhr_bindSubmit();
   }
 
-  function bindIntroToggle() {
-    var intro = YHR.qs('#yhrIntroText');
-    var toggle = YHR.qs('#yhrIntroToggle');
-    if (game.intro.length < 90) {
-      toggle.classList.add('yhr_hidden');
-      intro.classList.add('is-open');
+  function yhr_bindIntroToggle() {
+    var yhr_intro = YHR.qs('#yhrIntroText');
+    var yhr_toggle = YHR.qs('#yhrIntroToggle');
+    if (yhr_game.intro.length < 90) {
+      yhr_toggle.classList.add('yhr_hidden');
+      yhr_intro.classList.add('is-open');
       return;
     }
-    toggle.addEventListener('click', function () {
-      var open = intro.classList.toggle('is-open');
-      toggle.textContent = open ? '收起' : '展开全部';
+    yhr_toggle.addEventListener('click', function () {
+      var yhr_open = yhr_intro.classList.toggle('is-open');
+      yhr_toggle.textContent = yhr_open ? '收起' : '展开全部';
     });
   }
 
-  function bindRateStars() {
-    var starsEl = YHR.qs('#yhrRateStars');
-    var buttons = YHR.qsa('.yhr_rate-star', starsEl);
+  function yhr_bindRateStars() {
+    var yhr_starsEl = YHR.qs('#yhrRateStars');
+    var yhr_buttons = YHR.qsa('.yhr_rate-star', yhr_starsEl);
 
-    function paint(score) {
-      rateScore = score;
-      buttons.forEach(function (btn, index) {
+    function yhr_paint(score) {
+      yhr_rateScore = score;
+      yhr_buttons.forEach(function (btn, index) {
         btn.classList.toggle('is-on', index < score);
       });
       YHR.qs('#yhrRateScore').textContent = score.toFixed(1);
     }
 
-    buttons.forEach(function (btn) {
+    yhr_buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        paint(parseInt(btn.getAttribute('data-star'), 10));
+        yhr_paint(parseInt(btn.getAttribute('data-star'), 10));
       });
       btn.addEventListener('mouseenter', function () {
-        var score = parseInt(btn.getAttribute('data-star'), 10);
-        buttons.forEach(function (item, index) {
-          item.classList.toggle('is-on', index < score);
+        var yhr_score = parseInt(btn.getAttribute('data-star'), 10);
+        yhr_buttons.forEach(function (item, index) {
+          item.classList.toggle('is-on', index < yhr_score);
         });
       });
     });
 
-    starsEl.addEventListener('mouseleave', function () {
-      paint(rateScore);
+    yhr_starsEl.addEventListener('mouseleave', function () {
+      yhr_paint(yhr_rateScore);
     });
   }
 
-  function bindSubmit() {
+  function yhr_bindSubmit() {
     YHR.qs('#yhrRateSubmit').addEventListener('click', function () {
-      var textEl = YHR.qs('#yhrRateText');
-      var text = textEl.value.trim();
-      if (text.length < 3) {
+      var yhr_textEl = YHR.qs('#yhrRateText');
+      var yhr_text = yhr_textEl.value.trim();
+      if (yhr_text.length < 3) {
         YHR.toast('评价内容至少需要 3 个字');
-        textEl.focus();
+        yhr_textEl.focus();
         return;
       }
 
-      var user = YHR.getUser();
-      saveUserReview({
-        user: user && user.nickname ? user.nickname : '游客玩家',
-        avatar: (user && user.avatar) || 'images/avatars/avatar-yhr.svg',
-        score: rateScore,
-        text: text,
-        time: today(),
-        likes: 0,
-        mine: true
+      var yhr_user = YHR.getUser();
+      YHR.api('api/games/' + encodeURIComponent(yhr_gameId) + '/reviews', {
+        method: 'POST',
+        body: {
+          user: yhr_user && yhr_user.nickname ? yhr_user.nickname : '游客玩家',
+          avatar: (yhr_user && yhr_user.avatar) || 'images/avatars/avatar-yhr.svg',
+          userId: yhr_user ? yhr_user.id : null,
+          score: yhr_rateScore,
+          text: yhr_text
+        }
+      }).then(function (data) {
+        yhr_reviews = data.reviews;
+        yhr_textEl.value = '';
+        YHR.toast('评价发布成功，感谢分享');
+        yhr_renderBody();
+        YHR.qs('#yhrReviewList').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }).catch(function (error) {
+        YHR.toast(error.message);
       });
-
-      textEl.value = '';
-      YHR.toast('评价发布成功，感谢分享');
-      renderBody();
-      var list = YHR.qs('#yhrReviewList');
-      list.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
 
   /* ---------------- 初始化 ---------------- */
   document.title = '游戏详情加载中 | 叶浩然 24002120407';
 
-  Promise.all([YHR.fetchJSON('data/games.json'), YHR.fetchJSON('data/reviews.json')])
+  Promise.all([
+    YHR.api('api/games/' + encodeURIComponent(yhr_gameId)),
+    YHR.api('api/games/' + encodeURIComponent(yhr_gameId) + '/reviews')
+  ])
     .then(function (result) {
-      var games = result[0].games;
-      game = games.filter(function (item) { return item.id === gameId; })[0];
-
-      if (!game) {
-        bodyEl.innerHTML = '<div class="yhr_error">没有找到该游戏，可能链接有误。<br>' +
-          '<a class="yhr_btn yhr_btn--ghost yhr_btn--sm" href="library.html">返回游戏库</a></div>';
-        return;
-      }
-
-      officialReviews = result[1][gameId] || result[1].default || [];
-      renderHero();
-      renderBody();
+      yhr_game = result[0].game;
+      yhr_reviews = result[1].reviews;
+      yhr_renderHero();
+      yhr_renderBody();
     })
     .catch(function (error) {
-      bodyEl.innerHTML = '<div class="yhr_error">游戏资料加载失败，请通过本地服务器访问。<br><small>' +
-        YHR.escapeHtml(error.message) + '</small></div>';
+      yhr_bodyEl.innerHTML = '<div class="yhr_error">游戏资料加载失败，请先启动后端服务（backend 目录执行 npm start）。<br>' +
+        '<small>' + YHR.escapeHtml(error.message) + '</small><br>' +
+        '<a class="yhr_btn yhr_btn--ghost yhr_btn--sm" href="library.html">返回游戏库</a></div>';
     });
 })();
