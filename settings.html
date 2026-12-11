@@ -5,11 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="TapTap 模仿项目个人设置页面：头像、昵称、签名与外观设置。">
   <title>个人设置 | 叶浩然 24002120407</title>
-  <!-- 作者：叶浩然  学号：24002120407  页面：个人设置（我的） -->
+  <!-- 作者：叶浩然  学号：24002120407  时间：2026-12-11  页面：个人设置（我的） -->
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/app.css">
-  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/yehaoran.css">
   <script src="js/theme-init.js"></script>
 </head>
 <body data-page="settings">
@@ -58,7 +56,7 @@
         </div>
 
         <button class="yhr_btn yhr_btn--primary yhr_btn--block yhr_settings-save" type="submit">保存资料</button>
-        <p class="yhr_settings-tip">资料仅保存在当前浏览器的 localStorage 中，不会上传到服务器。</p>
+        <p class="yhr_settings-tip">资料通过后端接口保存到 SQLite 数据库，登录后可在任意浏览器同步。</p>
       </form>
 
       <h2 class="yhr_form-title">外观与数据</h2>
@@ -70,11 +68,14 @@
         </button>
         <button class="yhr_field" id="yhrClearData" type="button">
           <span class="yhr_field-label">清理数据</span>
-          <span class="yhr_menu-label yhr_menu-label--danger">清除收藏、评价与评论记录</span>
+          <span class="yhr_menu-label yhr_menu-label--danger">清除本地收藏、点赞与主题记录</span>
         </button>
       </div>
 
-      <p class="yhr_settings-foot">高级网页设计 I 期末项目 · 叶浩然 24002120407</p>
+      <footer class="yhr_footer">
+        <p>TapTap 模仿 · 高级网页设计 I 三级项目</p>
+        <p>叶浩然 · 24002120407 · 2026-12-11</p>
+      </footer>
     </main>
   </div>
 
