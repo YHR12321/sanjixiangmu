@@ -2,10 +2,11 @@
   "name": "yhr-taptap-ai-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "TapTap 游戏社区 AI 助手后端（Node.js + Express + 大模型 API）",
+  "description": "TapTap 游戏社区后端（Node.js + Express + SQLite + 大模型 API）",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js"
+    "start": "node app.js",
+    "db:export": "node db/yhr_export_sql.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
