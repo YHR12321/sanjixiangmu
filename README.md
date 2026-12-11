@@ -1,208 +1,240 @@
-# TapTap 模仿 · 移动端游戏社区网站
+# TapTap 模仿 · 移动端游戏社区网站（三级项目）
 
-> 大连东软信息学院《高级网页设计 I》期末试题作品
+> 大连东软信息学院《高级网页设计 I》三级项目
 >
 > **作者：叶浩然　学号：24002120407**
 >
-> 选题：TapTap（移动 App 模仿与设计）
+> 选题：TapTap（与前期四级项目内容保持一致）
+>
+> 端与路径：**移动端**（不要求响应式，固定 480px 手机壳）＋ **后端路径 A：真实后端 + 真实数据库**
 
 ## 一、项目简介
 
-本项目以 TapTap 移动客户端为原型，使用原生 HTML5 + CSS3 + JavaScript（ES6）从零实现了一个手机 App 形态的网页应用。站点包含首页推荐流、游戏库、排行榜、游戏详情、社区、帖子详情、AI 游戏助手、个人中心、个人设置、登录与后台管理共 **11 个页面**，完整覆盖「网站首页（一级）→ 栏目首页（二级）→ 内容页（三级）」的层级结构。在静态站点基础上，项目还新增了 Node.js + Express 后端与本地游戏知识库，实现带多轮上下文和 RAG 检索的 AI 游戏助手。
+本项目以 TapTap 移动客户端为原型，使用原生 HTML5 + CSS3 + JavaScript（ES6）实现手机 App 形态的网页应用，并使用 Node.js + Express + SQLite 提供真实后端与数据库。站点包含首页、游戏库、排行榜、游戏详情、社区、帖子详情、我的、个人设置、登录、注册、AI 游戏助手共 **11 个前台页面**，以及 **1 个后台管理页面**，覆盖「网站首页（一级）→ 栏目首页（二级）→ 内容页（三级）」的层级结构。
 
-页面采用居中 480px 的 App 外壳 + 底部 Tab 导航，在桌面浏览器中呈现手机 App 的视觉与交互，在窄屏设备上自适应铺满屏幕。首页按 TapTap 手机客户端布局复刻：顶部搜索栏 + Ai 入口 + 头像、频道标签栏（推荐 / 今日游戏 / Tap 制造 / 游戏分类 / PC 游戏 / 安卓榜）、编辑推荐大卡与双图广告卡，并在下方新增「为你推荐」三张游戏卡（星轨远征 / 雾隐侦探社 / 云上农场），底部为五项导航（找游戏 / 排行榜 / 社区 / 消息 / 我的游戏）。除首页外，其余页面统一采用与首页一致的白色应用背景、五项底部导航、细描边圆角卡片与品牌色按钮：游戏库改为双列卡片网格，排行榜改为「分段标签 + 前三领奖台 + 榜单行」，游戏详情改为全幅头图 + 固定底部操作栏，登录页改为电影感背景 + 白色登录卡。全站资源（图标、封面、Banner、头像、截图、空状态插画、AI 生成宣传图）均为项目内本地文件，不依赖任何网络资源与第三方库。
+页面采用居中 480px 的 App 外壳与底部 Tab 导航，**移动端不做响应式适配**：页面宽度固定为 480px，桌面浏览器中呈现手机 App 的视觉效果。全站所有游戏、帖子、评论、评价、用户与榜单数据均来自 **SQLite 数据库**，首页、列表、详情、搜索、登录注册、后台管理全部通过 `/api` 接口读写，不再使用本地 JSON 作为业务数据源（`data/` 仅作为首次建库的初始种子）。
 
 ## 二、技术架构
 
 | 层次 | 技术选型 | 说明 |
 | ---- | -------- | ---- |
-| 结构层 | 语义化 HTML5 | `header / main / nav / section / article / figure` 等语义标签 |
-| 样式层 | 原生 CSS3 | Flex + Grid 布局、CSS 变量主题、媒体查询、关键帧动画，无任何 UI 框架 |
-| 行为层 | 原生 JavaScript（ES6） | 模块化 IIFE、事件委托、IntersectionObserver、requestAnimationFrame，无 jQuery / Vue / React |
-| 数据层 | 本地 JSON + Node.js API | 页面数据使用本地 JSON 模拟接口；AI 助手通过 Express 调用大模型 API |
-| AI 后端 | Node.js + Express | 端口 8408，提供静态页面与 `/api/chat`、`/api/kb/*` 接口，屏蔽 API Key 并处理 CORS |
-| 大模型 | 硅基流动 / 七牛云 | `Qwen/Qwen2.5-7B-Instruct`、`qiniu/conatus-free`，支持前端切换平台 |
-| 持久化 | localStorage + 本地文件 | 主题、收藏、登录态等；知识库解析结果保存在 `backend/data/yhr_kb.json` |
-| 图形资源 | 本地 SVG + JPG | 矢量图标雪碧图、12 张游戏封面、10 张 AI 生成的无文字游戏宣传图（含 3 张新游横版原画与 3 张方形图标）、3 张 Banner、5 个头像、3 张截图、空状态插画 |
-| 主题 | CSS 自定义属性 | 浅色 / 深色两套变量，`data-theme` 切换并记忆 |
+| 结构层 | 语义化 HTML5 | `header / main / footer / nav / section / article / figure` 等语义标签，每页包含页头、主体、页脚 |
+| 样式层 | 原生 CSS3 | Flex + Grid、CSS 变量主题、关键帧动画，无 UI 框架；移动端固定 480px，不做窄屏适配 |
+| 行为层 | 原生 JavaScript（ES6） | IIFE、事件委托、事件防抖、IntersectionObserver、requestAnimationFrame，无 jQuery / Vue / React |
+| 后端 | Node.js + Express 5 | 静态页面、RESTful 业务接口、AI 助手接口，端口 8408 |
+| 数据库 | SQLite（Node 内置 `node:sqlite`） | 数据库文件 `backend/data/yhr_taptap.db`，表名统一 `yhr_` 前缀，首次启动自动建表并导入种子数据 |
+| 鉴权 | Token + scrypt 密码加密 | 登录/注册签发 7 天有效 token，密码使用 scrypt 加盐哈希；后台接口未登录返回 401 并跳转登录 |
+| AI 后端 | Express + 大模型 API | 多轮对话、RAG 游戏知识库、来源标注，API Key 仅保存在后端 `.env` |
+| 持久化 | SQLite + localStorage | 业务数据与用户资料存数据库；主题、收藏、点赞记录存浏览器本地 |
+| 图形资源 | 本地 SVG + JPG | 本地图标雪碧图、封面、头像、截图与空状态插画，无 CDN、无网络字体 |
 
 ## 三、目录结构
 
 ```text
-四级项目/
-├── index.html              # 网站首页（一级页面）
-├── library.html            # 游戏库 / 分类筛选（二级页面）
-├── rank.html               # 排行榜（二级页面）
-├── detail.html             # 游戏详情（三级页面）
-├── community.html          # 社区列表（二级页面）
-├── post.html               # 帖子详情（三级页面）
-├── profile.html            # 我的 / 个人中心
-├── settings.html           # 个人设置
-├── admin.html              # 后台管理
-├── login.html              # 登录页
-├── ai.html                 # AI 游戏助手（LLM 应用）
+三四级项目/
+├── index.html                       # 网站首页（一级页面）
+├── library.html                     # 游戏库 / 搜索筛选（二级页面）
+├── rank.html                        # 排行榜（二级页面）
+├── detail.html                      # 游戏详情（三级页面）
+├── community.html                   # 社区列表（二级页面）
+├── post.html                        # 帖子详情（三级页面）
+├── profile.html                     # 我的 / 个人中心
+├── settings.html                    # 个人设置
+├── login.html                       # 登录页
+├── register.html                    # 注册页
+├── ai.html                          # AI 游戏助手（LLM 应用）
+├── admin.html                       # 后台管理（游戏 / 帖子 / 用户 + 仪表盘）
 ├── css/
-│   ├── base.css            # 变量、重置、通用组件
-│   ├── app.css             # App 外壳、顶部栏、底部导航、首页模块
-│   └── pages.css           # 各页面与后台管理样式、响应式
+│   ├── yehaoran.css                 # 全站统一外部样式入口（@import）
+│   ├── base.css                     # 变量、重置、通用组件
+│   ├── app.css                      # 应用外壳、顶部栏、底部导航、页脚
+│   └── pages.css                    # 各页面与后台管理样式
 ├── js/
-│   ├── theme-init.js       # 主题预加载（避免闪屏）
-│   ├── common.js           # 公共工具：fetch、storage、Toast、主题、返回顶部等
-│   ├── index.js            # 首页：搜索入口、频道、编辑推荐卡、广告卡
-│   ├── library.js          # 游戏库：搜索、分类、排序
-│   ├── rank.js             # 排行榜：榜单切换、数字滚动
-│   ├── detail.js           # 游戏详情：资料渲染、收藏、评价
-│   ├── community.js        # 社区：筛选、点赞、跳转
-│   ├── post.js             # 帖子详情：正文、点赞、评论
-│   ├── profile.js          # 我的：资料、收藏管理、主题开关
-│   ├── settings.js         # 个人设置：资料保存、头像、数据清理
-│   ├── login.js            # 登录：校验、密码显隐、本地登录态
-│   ├── ai.js               # AI 助手：多轮对话、来源标注、知识库上传
-│   └── admin.js            # 后台管理：统计、图表、增删改查
-├── data/
-│   ├── home.json           # 首页编辑推荐、广告卡与「为你推荐」数据
-│   ├── feed.json           # 首页推荐备用数据（保留）
-│   ├── games.json          # 17 款游戏资料（主数据）
-│   ├── rank.json           # 热玩榜 / 新游榜 / 预约榜
-│   ├── posts.json          # 社区帖子与评论
-│   └── reviews.json        # 游戏玩家评价
+│   ├── theme-init.js                # 主题预加载
+│   ├── common.js                    # 公共工具、统一接口请求、登录态
+│   ├── index.js                     # 首页
+│   ├── library.js                   # 游戏库：接口搜索、分类、排序
+│   ├── rank.js                      # 排行榜
+│   ├── detail.js                    # 游戏详情：评价发布
+│   ├── community.js                 # 社区：点赞
+│   ├── post.js                      # 帖子详情：点赞、评论
+│   ├── profile.js                   # 我的：收藏、统计
+│   ├── settings.js                  # 个人设置：资料保存
+│   ├── login.js                     # 登录
+│   ├── register.js                  # 注册
+│   ├── ai.js                        # AI 助手
+│   └── admin.js                     # 后台：鉴权、三实体 CRUD、仪表盘
+├── data/                            # 首次建库的种子数据（业务数据以数据库为准）
 ├── backend/
-│   ├── app.js              # Express 入口：静态页面 + /api 接口
-│   ├── .env.example        # 环境变量示例（.env 不提交）
-│   ├── routes/             # API 路由
-│   ├── controllers/        # 对话、知识库控制器
-│   ├── models/             # 大模型平台配置、请求与控制台日志
-│   ├── utils/              # 文档解析、切片、检索、提示词
-│   ├── data/yhr_kb.json    # 知识库运行时数据（不提交）
-│   └── uploads/            # 上传临时文件（不提交）
-├── images/
-│   ├── logo.svg            # 站点 Logo
-│   ├── icons.svg           # SVG 图标雪碧图
-│   ├── empty.svg           # 空状态插画
-│   ├── banners/            # 3 张首页 Banner
-│   ├── covers/             # 12 张游戏封面
-│   ├── keys/               # 12 张游戏主题原画（16:9，首页卡片与详情页）
-│   ├── generated/          # 10 张 AI 生成的无文字游戏宣传图
-│   ├── avatars/            # 5 个用户头像
-│   └── shots/              # 3 张游戏截图
+│   ├── app.js                       # Express 入口：静态页面 + /api 接口
+│   ├── db/
+│   │   ├── yhr_db.js                # SQLite 建表、种子导入、数据访问
+│   │   └── yhr_export_sql.js        # 导出建表 SQL 与测试数据
+│   ├── routes/
+│   │   ├── yhr_api_routes.js        # 业务接口（统一 code / message / data）
+│   │   └── yhr_ai_routes.js         # AI 助手接口
+│   ├── controllers/                 # AI 对话与知识库控制器
+│   ├── models/                      # 大模型平台配置
+│   ├── utils/                       # 文档解析、切片、检索、提示词
+│   └── data/yhr_taptap.db           # SQLite 数据库（运行时生成，不提交）
+├── images/                          # 本地图标、封面、头像、截图等
+├── agents.md                        # 项目约束与命名规范
+├── 24002120407-叶浩然-prompt.md      # 提示词记录（≥10 条）
+├── 24002120407-叶浩然-interface.md   # 接口文档
+├── 24002120407-叶浩然-database.md    # 数据库设计文档
+├── 24002120407-叶浩然.sql            # 建表 SQL + 测试数据导出
 └── README.md
 ```
 
-## 四、页面清单与层级
+## 四、页面清单
 
 | 页面 | 文件 | 层级 | 主要功能 |
 | ---- | ---- | ---- | -------- |
-| 网站首页 | `index.html` | 一级 | 搜索栏、Ai 入口、频道标签、编辑推荐大卡、双图广告卡、三张「为你推荐」新游卡、五项底部导航 |
-| 游戏库 | `library.html` | 二级 | 顶栏搜索、分类筛选、多条件排序、双列游戏卡片、空状态 |
-| 排行榜 | `rank.html` | 二级 | 分段标签切换、前三名领奖台、榜单行、数字滚动 |
-| 游戏详情 | `detail.html?id=` | 三级 | 全幅模糊头图、资料与数据胶囊、截图、简介展开、固定底部下载 / 收藏栏、评分评价 |
-| 社区 | `community.html` | 二级 | 本周话题横幅、胶囊分类、帖子流、点赞 |
-| 帖子详情 | `post.html?id=` | 三级 | 图文正文、点赞、评论发布、底部输入条 |
-| 我的 | `profile.html` | 个人设置 | 浅色资料卡、数据统计、收藏管理、菜单与主题开关 |
-| 个人设置 | `settings.html` | 个人设置 | 头像 / 昵称 / 签名编辑、深色模式、数据清理 |
-| 后台管理 | `admin.html` | 后台 | 统计卡片、分类占比图、游戏增删改查 |
-| 登录 | `login.html` | 功能页 | 电影感背景、表单校验、密码显隐、本地登录态 |
+| 网站首页 | `index.html` | 一级 | 搜索入口、频道标签、编辑推荐大卡、广告卡、为你推荐、页脚 |
+| 游戏库 | `library.html` | 二级 | 接口搜索（防抖）、分类筛选、评分/下载排序、双列卡片 |
+| 排行榜 | `rank.html` | 二级 | 热玩榜 / 新游榜 / 预约榜切换、前三领奖台、数字滚动 |
+| 游戏详情 | `detail.html?id=` | 三级 | 头图与资料、截图、简介展开、收藏/下载、评分与评价发布 |
+| 社区 | `community.html` | 二级 | 帖子流、分类筛选、接口点赞 |
+| 帖子详情 | `post.html?id=` | 三级 | 图文正文、点赞、评论发布 |
+| 我的 | `profile.html` | 个人中心 | 登录态、数据统计、收藏管理、主题开关 |
+| 个人设置 | `settings.html` | 个人中心 | 头像 / 昵称 / 手机号 / 签名保存到数据库 |
+| 登录 | `login.html` | 功能页 | 后端登录、表单校验、token 保存、登录后跳转 |
+| 注册 | `register.html` | 功能页 | 手机号注册、密码加密、注册后自动登录 |
+| AI 助手 | `ai.html` | 功能页 | 多轮对话、RAG 来源、知识库上传、平台切换 |
+| 后台管理 | `admin.html` | 后台 | 仪表盘、游戏/帖子/用户三实体 CRUD、搜索、分页、鉴权 |
 
-## 五、Mock 数据接口
+## 五、数据库与接口
 
-所有数据均来自本地 `data/` 目录，使用 `fetch()` 访问，共 5 个核心接口：
+### 5.1 数据库
 
-| 接口 | 使用页面 | 主要字段 |
-| ---- | -------- | -------- |
-| `data/home.json` | 首页 | `featured`、`story`、`more`（编辑推荐卡、广告卡与三张「为你推荐」新游卡） |
-| `data/games.json` | 首页、游戏库、排行榜、详情、我的、后台 | `id、name、category、tags、rating、download、size、version、developer、cover、shots、intro` |
-| `data/rank.json` | 排行榜 | `hot / new / reserve` 三类榜单 |
-| `data/posts.json` | 社区、帖子详情 | `author、avatar、title、content、images、tags、likes、comments` |
-| `data/reviews.json` | 游戏详情 | 按游戏 `id` 组织的玩家评价数组 |
+- 数据库：SQLite 3，文件位于 `backend/data/yhr_taptap.db`；
+- 表：`yhr_games`、`yhr_posts`、`yhr_comments`、`yhr_reviews`、`yhr_users`、`yhr_rank_items`、`yhr_site_content`；
+- 首次启动自动建表，并导入 17 款游戏、6 篇帖子、13 条评论、51 条评价、26 条榜单数据与演示账号；
+- 详细字段、索引、测试数据与建表语句见 [数据库设计文档](24002120407-叶浩然-database.md) 与 [SQL 文件](24002120407-叶浩然.sql)。
 
-> 说明：由于浏览器对 `file://` 协议下的 `fetch` 存在跨域限制，**必须通过本地 HTTP 服务访问本项目**，详见「六、运行方式」。
+### 5.2 业务接口
 
-## 六、AI 游戏助手（LLM 应用）
+所有接口统一返回：
 
-在原有 TapTap 静态站点上新增 Node.js + Express 中间层，统一提供静态页面与 AI 接口（端口 8408）。首页右上角 `Ai` 按钮进入 `ai.html`，支持以下功能：
+```json
+{ "code": 0, "message": "ok", "data": {} }
+```
 
-1. **多轮对话**：前端保存聊天记录并随请求提交，后端只保留最近 10 条消息，兼顾上下文与 token 成本；
-2. **游戏知识库（RAG）**：启动时自动把 `data/games.json` 的 17 款游戏转成检索文档；用户还可上传 TXT / MD / PDF / DOC / DOCX / PPT / PPTX 文件，后端解析、按 480 字切片（60 字重叠）后参与检索；
-3. **来源标注**：回答中的 `[编号]` 对应检索到的游戏或知识库文件，前端渲染为可点击的来源标签；
-4. **平台切换**：支持硅基流动与七牛云两家平台，API Key 仅保存在后端 `.env`；
-5. **控制台日志**：每次请求打印完整 `messages` 与 `temperature`，响应打印 HTTP 状态与 JSON，便于测试与报告截图。
-
-| 接口 | 方法 | 说明 |
+| 分类 | 接口 | 说明 |
 | ---- | ---- | ---- |
-| `/api/chat` | POST | 传入 `messages`、`provider`，返回回答、来源与模型信息 |
-| `/api/kb/upload` | POST | 上传知识库文件（multipart/form-data，字段名 `file`） |
-| `/api/kb/files` | GET | 获取已上传知识库文件列表 |
-| `/api/kb/files/:id` | DELETE | 删除指定知识库文件 |
-| `/api/health` | GET | 健康检查与模型配置状态 |
+| 首页 / 榜单 | `GET /api/home`、`GET /api/rank` | 首页内容、三类榜单 |
+| 游戏 | `GET /api/games`、`GET /api/games/search`、`GET /api/games/:id` | 列表、搜索、详情 |
+| 评价 | `GET /api/games/:id/reviews`、`POST /api/games/:id/reviews` | 评价列表与发布 |
+| 帖子 | `GET /api/posts`、`GET /api/posts/search`、`GET /api/posts/:id` | 列表、搜索、详情 |
+| 互动 | `POST /api/posts/:id/like`、`POST /api/posts/:id/comments` | 点赞、评论 |
+| 认证 | `POST /api/auth/register`、`POST /api/auth/login`、`GET /api/auth/me` | 注册、登录、当前用户 |
+| 用户 | `GET /api/users/:id/stats`、`PUT /api/users/:id` | 统计、资料保存 |
+| 后台 | `/api/admin/games|posts|users`、`GET /api/admin/stats`、`POST /api/admin/reset` | 三实体 CRUD、统计、恢复初始数据（需 token） |
+| AI | `POST /api/chat`、`GET /api/kb/files`、`POST /api/kb/upload`、`DELETE /api/kb/files/:id`、`GET /api/health` | 大模型对话与知识库 |
 
-安全处理：`.env`、`node_modules`、上传文件与知识库运行数据均已加入 `.gitignore`；Express 静态服务禁止访问 `/backend` 与 `/node_modules`，前端代码中不出现任何 API Key。
+完整参数、响应示例与错误码见 [接口文档](24002120407-叶浩然-interface.md)；业务接口共 29 个，另含 AI 助手 5 个接口。
 
-示例知识库文件位于 `backend/samples/`（`TapTap新游试玩团规则.txt`、`TapTap社区公约.txt`），可在 AI 页面的「知识库管理」弹层中上传后测试 RAG 问答。
+## 六、运行方式
 
-## 七、运行方式
+### 6.1 环境要求
 
-### 方式一：Node.js 启动（推荐，包含 AI 助手）
+- Node.js **24 及以上**（使用内置 `node:sqlite`，无需额外安装数据库或开启实验参数）；
+- 现代浏览器（Chrome / Edge）。
 
-1. 确保已安装 Node.js 18 及以上版本；
-2. 进入 `backend` 目录，复制 `.env.example` 为 `.env` 并填写自己的 API Key；
-3. 执行 `npm install` 安装依赖；
-4. 执行 `npm start` 启动服务；
-5. 浏览器访问 `http://localhost:8408/index.html`，AI 助手页面为 `http://localhost:8408/ai.html`。
+### 6.2 启动步骤
 
-### 方式二：静态服务（仅普通页面，AI 助手不可用）
+```bash
+# 1. 进入后端目录
+cd backend
 
-1. 使用 VS Code 的 **Live Server** 插件打开 `index.html`；
-2. 或在项目根目录执行静态服务命令：
+# 2. 安装依赖（首次）
+npm install
 
-   ```bash
-   npx serve .
-   # 或 python -m http.server 8080
-   ```
+# 3. 配置大模型 Key（参考 .env.example）
+#    复制 .env.example 为 .env，并填写 API Key
 
-3. 浏览器访问 `http://localhost:8080/index.html`；
-4. 演示账号：手机号 `13800138000`，密码 `123456`（任意符合格式的账号均可登录，数据只保存在本地）。
+# 4. 启动服务
+npm start
+```
 
-> 直接双击 HTML 文件打开时，页面样式与结构正常，但 `fetch` 数据接口会因跨域被拦截，请务必使用本地服务器。AI 助手依赖后端，必须使用方式一。
+浏览器访问：
 
-## 八、JavaScript 效果清单
+- 前台首页：`http://localhost:8408/index.html`
+- 后台管理：`http://localhost:8408/admin.html`（未登录会跳转登录页）
+- AI 助手：`http://localhost:8408/ai.html`
 
-全站共实现 14 个有意义的前端交互效果（要求 ≥ 6 个）：
+> 必须通过后端服务访问，直接双击 HTML 或使用静态服务器时 `/api` 请求不可用。
 
-1. **骨架屏加载**：数据请求期间展示 shimmer 骨架，提升加载体验；
-2. **实时搜索筛选**：游戏库关键词过滤（防抖 180ms）与空状态提示；
-3. **多条件排序**：按评分、下载量（解析「亿 / 万」单位）、更新时间排序；
-4. **数字滚动动画**：排行榜评分、我的页面统计数字基于 `requestAnimationFrame` 递增；
-5. **收藏 / 点赞持久化**：详情页收藏、社区与帖子点赞，使用 localStorage 记忆并在多个页面同步；
-6. **明暗主题切换**：全站 CSS 变量主题、记忆偏好、局部页面开关同步，页面加载前预置避免闪屏；
-7. **滚动显现动画**：卡片进入视口时渐入上浮（IntersectionObserver）；
-8. **评分星级交互**：详情页 1–5 星悬停预览、点击打分、发布评价后即时渲染；
-9. **后台管理 CRUD**：新增 / 编辑 / 删除游戏、表单校验、弹窗、确认删除、统计与分类占比实时刷新；
-10. **登录表单校验**：手机号与密码格式校验、错误提示、密码显隐、登录中状态；
-11. **返回顶部按钮**：滚动超过阈值后淡入，平滑回到顶部；
-12. **AI 多轮对话**：消息气泡、typing 动画、发送中禁用、错误兜底与最近 10 条上下文压缩；
-13. **知识库上传管理**：文件选择、上传解析中状态、文件列表与删除、Toast 反馈；
-14. **模型平台切换**：下拉切换硅基流动 / 七牛云并记忆选择，回答展示模型与来源标签。
+### 6.3 演示账号
 
-## 九、命名规范
+| 手机号 | 密码 | 角色 | 说明 |
+| ------ | ---- | ---- | ---- |
+| `13800138000` | `123456` | 管理员 | 登录后只能进入后台管理，访问前台页面会被送回后台 |
+| `13900139000` | `123456` | 普通用户 | 只能浏览前台，点击后台管理不会跳转 |
 
-- 所有布局选择器统一使用姓名拼音首字母前缀 **`yhr_`**（叶浩然），例如：
-  - `.yhr_app`、`.yhr_topbar`、`.yhr_home-topbar`、`.yhr_feature-card`、`.yhr_story-card`、`.yhr_detail-hero`、`.yhr_admin-row` 等；
-  - 状态类使用 `is-` 前缀，如 `.is-active`、`.is-liked`、`.is-open`；
-- 目录与文件名全部使用小写英文，无中文目录 / 中文文件名；
-- 首页固定为 `index.html`，图片全部集中于 `images/` 并按用途分子目录；
-- 每个页面 `<title>` 与文件头注释均包含姓名与完整学号。
+也可以在注册页创建新账号，注册用户固定为普通用户角色；密码在服务端使用 scrypt 加盐哈希后存入 `yhr_users`。后台接口会校验角色，普通用户即使持有 token 也返回 403。
 
-## 十、资源与合规说明
+### 6.4 数据库维护
 
-- 全部图片资源为项目内手工绘制的 **SVG 矢量图**，无网络图片、无带文字截图、无第三方图片素材；
-- 未使用 Bootstrap、Tailwind、jQuery、Vue、React、Flash 等第三方库；
-- 未使用表格布局，页面布局基于 Flex / Grid；
-- 字体使用系统字体栈，不引入网络字体；
-- 少量图标勾选效果使用 CSS 内嵌 base64 SVG，属于课程允许的技术手段。
+- 启动时自动建库、建表并导入种子数据；
+- 后台「恢复初始数据」调用 `POST /api/admin/reset`，恢复游戏、帖子、评价与榜单（不删除用户）；
+- 重新导出 SQL：`cd backend && npm run db:export`；
+- 删除 `backend/data/yhr_taptap.db` 后重启，可完整重建数据库。
+
+## 七、JavaScript 效果与动画
+
+全站实现 14 个交互效果（要求 ≥ 6 个，至少覆盖 3 种）：
+
+1. 骨架屏加载与 shimmer 动画；
+2. 游戏库接口搜索（防抖 260ms）与空状态；
+3. 多条件排序（评分 / 下载量 / 更新时间）；
+4. 数字滚动（排行榜评分、个人中心统计）；
+5. 收藏、安装、点赞本地持久化；
+6. 浅色 / 深色主题切换与记忆；
+7. 滚动显现动画（IntersectionObserver）；
+8. 评分星级交互（悬停预览、点击打分、发布后即时渲染）；
+9. 后台三实体 CRUD（弹窗、校验、确认删除）；
+10. 登录 / 注册表单校验与密码显隐；
+11. 返回顶部按钮；
+12. AI 多轮对话与 typing 动画；
+13. 知识库上传管理与 Toast 反馈；
+14. 大模型平台切换与来源标注。
+
+动画共 5 处：骨架屏呼吸、卡片滚动渐入、页面切换淡入、按钮与卡片过渡、AI 打字指示；覆盖 CSS `transition` 与 `animation` 两类。
+
+## 八、命名与规范
+
+- 所有类名、ID、JS 顶层变量与函数、数据表统一使用姓名拼音前缀 **`yhr_`**（叶浩然）；
+- 状态类使用 `is-` 前缀，如 `.is-active`、`.is-liked`、`.is-open`；
+- 目录与代码文件名全部使用小写英文；文件头注释包含姓名、学号、时间（2026-12-11）；
+- 接口统一 `{ code, message, data }`，错误码见接口文档；
+- 每个页面包含页头、主体、页脚；移动端固定 480px，不做响应式；
+- 图片、图标、字体全部本地，无 CDN、无带文字截图冒充页面图片；
+- 项目约束详见 [agents.md](agents.md)。
+
+## 九、AI 游戏助手
+
+1. **多轮对话**：前端保存最近 10 条消息，后端限制上下文长度；
+2. **RAG 知识库**：启动时从数据库 `yhr_games` 读取 17 款游戏生成检索文档；支持上传 TXT / MD / PDF / DOC / DOCX / PPT / PPTX 并按 480 字切片；
+3. **来源标注**：回答中的 `[编号]` 对应游戏或知识库文件，可点击跳转详情页；
+4. **平台切换**：硅基流动 / 七牛云，API Key 仅保存在后端；
+5. **安全**：`.env`、`node_modules`、上传文件与数据库文件均加入 `.gitignore`。
+
+## 十、交付物与发布
+
+| 交付物 | 状态 |
+| ------ | ---- |
+| 源码 | 本仓库 |
+| 项目报告 | `高级网页设计I 三级项目报告2026-叶浩然-24002120407.docx`（初稿已生成，运行截图需补充） |
+| 提示词记录 | `24002120407-叶浩然-prompt.md` |
+| 接口文档 | `24002120407-叶浩然-interface.md` |
+| 数据库文档 + SQL | `24002120407-叶浩然-database.md`、`24002120407-叶浩然.sql` |
+| 演示视频 | 待录制（MP4，1–3 分钟） |
+| 发布地址 | 待填写（Gitee / GitHub 公开仓库或部署地址） |
+
+> 上传前请确认：仓库为 **Public**、首页可在线访问、Git 提交记录完整、压缩包不含 `node_modules` / `.env` / 数据库运行文件 / `.trae-html-share-packages`（源码约 6MB，满足 50MB 限制）。
 
 ## 十一、Git 提交规范
-
-项目使用 Git 管理，提交信息采用语义化前缀：
 
 ```text
 feat:     新增功能
@@ -212,17 +244,9 @@ docs:     文档
 chore:    工程配置、资源初始化
 ```
 
-如需将项目上传到 Gitee / GitHub：
+发布命令：
 
 ```bash
-git remote add origin <你的仓库地址>
+git remote add origin <仓库地址>
 git push -u origin main
 ```
-
-并在仓库设置中将项目设为 **公开（Public）**，或在提交评阅时添加教师账号为仓库成员。
-
-## 十二、说明
-
-- 后台管理的修改保存在浏览器 `localStorage`，可通过「恢复初始数据」按钮还原 `data/games.json` 中的初始数据；
-- 「个人设置 → 清理数据」可清除本机的收藏、评价、评论等本地记录；
-- 推荐使用最新版 Chrome / Edge 浏览器访问。

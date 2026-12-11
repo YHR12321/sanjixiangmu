@@ -10,3 +10,8 @@ backend/node_modules/
 backend/.env
 backend/uploads/
 backend/data/yhr_kb.json
+
+# 路径 A 本地数据库文件（可由 npm start 自动重建）
+backend/data/yhr_taptap.db
+backend/data/yhr_taptap.db-shm
+backend/data/yhr_taptap.db-wal
