@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b26"/><stop offset=".55" stop-color="#241a55"/><stop offset="1" stop-color="#3b1660"/>
+    </linearGradient>
+    <radialGradient id="neb" cx=".3" cy=".35" r=".55">
+      <stop offset="0" stop-color="#6a5bff" stop-opacity=".6"/><stop offset="1" stop-color="#6a5bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="comet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7ff0ff" stop-opacity="0"/><stop offset="1" stop-color="#7ff0ff"/>
+    </linearGradient>
+    <linearGradient id="planet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d2f8f"/><stop offset="1" stop-color="#120d33"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#neb)"/>
+  <g fill="#ffffff">
+    <circle cx="90" cy="110" r="2.5"/><circle cx="220" cy="70" r="1.8"/><circle cx="360" cy="150" r="2.2"/><circle cx="520" cy="90" r="2.8"/>
+    <circle cx="680" cy="180" r="1.6"/><circle cx="120" cy="300" r="2"/><circle cx="260" cy="430" r="1.5"/><circle cx="480" cy="520" r="2.4"/>
+    <circle cx="620" cy="400" r="1.8"/><circle cx="80" cy="560" r="2.2"/><circle cx="1050" cy="90" r="2.4"/><circle cx="1140" cy="240" r="1.8"/>
+  </g>
+  <g transform="translate(850 330)">
+    <circle r="190" fill="url(#planet)"/>
+    <circle r="190" fill="none" stroke="#8b7bff" stroke-width="2" opacity=".7"/>
+    <ellipse rx="300" ry="72" fill="none" stroke="#a9e9ff" stroke-width="12" opacity=".4" transform="rotate(-16)"/>
+    <ellipse rx="300" ry="72" fill="none" stroke="#d6f6ff" stroke-width="3" opacity=".9" transform="rotate(-16)"/>
+    <path d="M-80-80c50-48 140-38 162 18 15 38-18 74-66 74-50 0-84-38-96-92Z" fill="#6f5ce0" opacity=".8"/>
+    <path d="M-122 50c38-20 88-12 108 18-38 28-88 20-108-18Z" fill="#3d2f8f" opacity=".9"/>
+  </g>
+  <path d="M60 620C320 520 520 470 760 460" fill="none" stroke="url(#comet)" stroke-width="6" opacity=".9"/>
+  <path d="M300 140l34 14-24 20 30 12-58 30 16-36-28-16Z" fill="#c9a6ff" opacity=".9"/>
+  <g fill="#7ff0ff" opacity=".8">
+    <circle cx="760" cy="120" r="4"/><circle cx="980" cy="560" r="5"/><circle cx="430" cy="240" r="3"/>
+  </g>
+  <path d="M0 640c180-40 360-40 540-10s420 30 660-10v55H0Z" fill="#06081a" opacity=".8"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#140a24"/><stop offset=".55" stop-color="#3a1450"/><stop offset="1" stop-color="#5c1a52"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".45" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ff6fd8" stop-opacity=".65"/><stop offset="1" stop-color="#ff6fd8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ff8ad8"/>
+    </linearGradient>
+    <linearGradient id="shard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc2f0" stop-opacity=".9"/><stop offset="1" stop-color="#8f4bff" stop-opacity=".5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <ellipse cx="540" cy="340" rx="460" ry="320" fill="url(#glow)"/>
+  <path d="M700 40 540 300h130l-90 240 280-330H730l110-170Z" fill="url(#bolt)"/>
+  <path d="M700 40 540 300h130l-90 240 280-330H730l110-170Z" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+  <g fill="url(#shard)" opacity=".9">
+    <path d="M240 180l60-70 40 96-70 44Z"/>
+    <path d="M980 200l64 26-38 78-58-36Z"/>
+    <path d="M880 470l70-44 36 84-70 40Z"/>
+    <path d="M180 460l54 30-44 70-48-42Z"/>
+  </g>
+  <g stroke="#ffc2f0" stroke-width="2" fill="none" opacity=".5">
+    <path d="M300 620 460 460M820 140 700 300M960 560l-90-100"/>
+  </g>
+  <g fill="#ffffff" opacity=".75">
+    <circle cx="140" cy="120" r="2.4"/><circle cx="420" cy="90" r="2"/><circle cx="1060" cy="110" r="2.6"/><circle cx="340" cy="560" r="2"/><circle cx="1120" cy="520" r="2.2"/>
+  </g>
+  <path d="M0 640c220-30 420-30 620 0s380 26 580-6v41H0Z" fill="#12081f" opacity=".8"/>
+</svg>

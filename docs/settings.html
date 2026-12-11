@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TapTap 模仿项目个人设置页面：头像、昵称、签名与外观设置。">
+  <title>个人设置 | 叶浩然 24002120407</title>
+  <!-- 作者：叶浩然  学号：24002120407  时间：2026-12-11  页面：个人设置（我的） -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/yehaoran.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body data-page="settings">
+  <div class="yhr_app yhr_app--plain">
+    <header class="yhr_topbar yhr_topbar--sub">
+      <a class="yhr_icon-btn" href="profile.html" aria-label="返回我的">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-back"></use></svg>
+      </a>
+      <h1 class="yhr_topbar-title">个人设置</h1>
+      <div class="yhr_topbar-actions">
+        <button class="yhr_icon-btn" type="button" data-yhr-theme aria-label="切换深浅色主题">
+          <svg class="yhr_icon yhr_icon-moon" aria-hidden="true"><use href="images/icons.svg#i-moon"></use></svg>
+          <svg class="yhr_icon yhr_icon-sun" aria-hidden="true"><use href="images/icons.svg#i-sun"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="yhr_page yhr_page-enter">
+      <form id="yhrSettingsForm" novalidate>
+        <h2 class="yhr_form-title">个人资料</h2>
+        <div class="yhr_form-card yhr_settings-card">
+          <div class="yhr_field yhr_field--col">
+            <span class="yhr_field-label">选择头像</span>
+            <div class="yhr_avatar-picker" id="yhrAvatarPicker"></div>
+          </div>
+          <label class="yhr_field" for="yhrSettingNickname">
+            <span class="yhr_field-label">昵称</span>
+            <input class="yhr_field-input" id="yhrSettingNickname" type="text" maxlength="12" placeholder="请输入昵称">
+          </label>
+          <label class="yhr_field" for="yhrSettingPhone">
+            <span class="yhr_field-label">手机号</span>
+            <input class="yhr_field-input" id="yhrSettingPhone" type="tel" maxlength="11" placeholder="选填，仅本地保存">
+          </label>
+          <div class="yhr_field">
+            <span class="yhr_field-label">常用平台</span>
+            <select class="yhr_field-input" id="yhrSettingPlatform" aria-label="常用平台">
+              <option value="Android">Android</option>
+              <option value="iOS">iOS</option>
+              <option value="双端">双端</option>
+            </select>
+          </div>
+          <div class="yhr_field yhr_field--col">
+            <span class="yhr_field-label">个性签名</span>
+            <textarea id="yhrSettingSignature" maxlength="60" placeholder="介绍一下你自己吧"></textarea>
+          </div>
+        </div>
+
+        <button class="yhr_btn yhr_btn--primary yhr_btn--block yhr_settings-save" type="submit">保存资料</button>
+        <p class="yhr_settings-tip">资料通过后端接口保存到 SQLite 数据库，登录后可在任意浏览器同步。</p>
+      </form>
+
+      <h2 class="yhr_form-title">外观与数据</h2>
+      <div class="yhr_form-card">
+        <button class="yhr_field" id="yhrSettingTheme" type="button">
+          <span class="yhr_field-label">深色模式</span>
+          <span class="yhr_menu-label">切换浅色 / 深色外观</span>
+          <span class="yhr_switch" id="yhrSettingThemeSwitch" aria-hidden="true"></span>
+        </button>
+        <button class="yhr_field" id="yhrClearData" type="button">
+          <span class="yhr_field-label">清理数据</span>
+          <span class="yhr_menu-label yhr_menu-label--danger">清除本地收藏、点赞与主题记录</span>
+        </button>
+      </div>
+
+      <footer class="yhr_footer">
+        <p>TapTap 模仿 · 高级网页设计 I 三级项目</p>
+        <p>叶浩然 · 24002120407 · 2026-12-11</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/yhr_static_api.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

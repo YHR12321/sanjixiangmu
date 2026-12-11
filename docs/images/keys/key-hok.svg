@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a0b12"/><stop offset=".6" stop-color="#5c1420"/><stop offset="1" stop-color="#1b070c"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd88a"/><stop offset=".55" stop-color="#ff9d3f"/><stop offset="1" stop-color="#ff9d3f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sword" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe6a8"/><stop offset="1" stop-color="#d98b2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="600" cy="300" r="330" fill="url(#sun)" opacity=".9"/>
+  <circle cx="600" cy="300" r="140" fill="#ffe6a8" opacity=".85"/>
+  <path d="M0 470l210-120 170 70 220-130 220 110 180-70 200 80v265H0Z" fill="#1a0810" opacity=".85"/>
+  <path d="M0 560l260-110 210 80 250-110 260 100 220-70v225H0Z" fill="#0d0408"/>
+  <g transform="translate(600 390)" opacity=".95">
+    <path d="M-10-200 26-40 8 150-30 150-46-40Z" fill="url(#sword)"/>
+    <path d="M-92 130h190l-16 40H-76Z" fill="#b06a2a"/>
+    <path d="M-12 170h24v150h-24Z" fill="#7a4a1c"/>
+    <circle cy="330" r="18" fill="#ffd88a"/>
+  </g>
+  <g fill="#ffb347" opacity=".75">
+    <path d="M180 170l12 34 34 12-34 12-12 34-12-34-34-12 34-12Z"/>
+    <path d="M1010 130l9 26 26 9-26 9-9 26-9-26-26-9 26-9Z"/>
+  </g>
+  <g fill="#ff7a45" opacity=".6">
+    <circle cx="330" cy="330" r="4"/><circle cx="900" cy="300" r="5"/><circle cx="1080" cy="420" r="3"/>
+  </g>
+  <path d="M0 640c200-26 380-26 560 0s400 20 640-10v45H0Z" fill="#000" opacity=".45"/>
+</svg>

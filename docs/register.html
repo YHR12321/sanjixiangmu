@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TapTap 模仿项目注册页面，支持手机号、昵称、密码校验与后端注册接口。">
+  <title>注册 | 叶浩然 24002120407</title>
+  <!-- 作者：叶浩然  学号：24002120407  时间：2026-12-11  页面：注册页 -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/yehaoran.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body data-page="register">
+  <div class="yhr_login-app">
+    <div class="yhr_login-bg" aria-hidden="true"></div>
+    <div class="yhr_login-mask" aria-hidden="true"></div>
+
+    <a class="yhr_login-back" href="login.html" aria-label="返回登录">
+      <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-back"></use></svg>
+    </a>
+
+    <div class="yhr_login-hero">
+      <img src="images/logo.svg" alt="TapTap Logo">
+      <h1>加入 TapTap</h1>
+      <p>注册账号，收藏游戏与玩家评价</p>
+    </div>
+
+    <div class="yhr_login-card">
+      <h2 class="yhr_login-title">创建账号</h2>
+      <form id="yhrRegisterForm" novalidate>
+        <label class="yhr_login-field" for="yhrRegisterPhone">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-phone"></use></svg>
+          <input id="yhrRegisterPhone" type="tel" maxlength="11" placeholder="请输入 11 位手机号" autocomplete="tel">
+        </label>
+        <label class="yhr_login-field" for="yhrRegisterNickname">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-user"></use></svg>
+          <input id="yhrRegisterNickname" type="text" maxlength="12" placeholder="设置昵称（2-12 个字符）" autocomplete="nickname">
+        </label>
+        <div class="yhr_login-field">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-lock"></use></svg>
+          <input id="yhrRegisterPassword" type="password" maxlength="20" placeholder="设置密码（至少 6 位）" autocomplete="new-password">
+          <button class="yhr_pwd-toggle" id="yhrRegisterPwdToggle" type="button" aria-label="显示或隐藏密码">
+            <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-eye"></use></svg>
+          </button>
+        </div>
+        <div class="yhr_login-field">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-shield"></use></svg>
+          <input id="yhrRegisterConfirm" type="password" maxlength="20" placeholder="再次输入密码" autocomplete="new-password">
+        </div>
+        <p class="yhr_login-error" id="yhrRegisterError" role="alert"></p>
+        <button class="yhr_btn yhr_btn--primary yhr_btn--block yhr_login-submit" id="yhrRegisterSubmit" type="submit">注册并登录</button>
+      </form>
+      <p class="yhr_login-switch">已有账号？<a href="login.html">返回登录</a></p>
+      <p class="yhr_login-hint">密码使用 scrypt 加盐加密后保存到 SQLite 数据库。</p>
+    </div>
+
+    <footer class="yhr_footer">
+      <p>TapTap 模仿 · 高级网页设计 I 三级项目</p>
+      <p>叶浩然 · 24002120407 · 2026-12-11</p>
+    </footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/yhr_static_api.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

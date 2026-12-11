@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TapTap 模仿项目游戏详情页，展示游戏资料、截图与玩家评价。">
+  <title>游戏详情 | 叶浩然 24002120407</title>
+  <!-- 作者：叶浩然  学号：24002120407  时间：2026-12-11  页面：内容页面（三级页面） -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/yehaoran.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body data-page="detail">
+  <div class="yhr_app yhr_app--plain yhr_detail-app">
+    <header class="yhr_topbar yhr_topbar--sub">
+      <a class="yhr_icon-btn" href="index.html" aria-label="返回首页">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-back"></use></svg>
+      </a>
+      <span class="yhr_topbar-title" id="yhrDetailTitle">游戏详情</span>
+      <div class="yhr_topbar-actions">
+        <button class="yhr_icon-btn" type="button" data-yhr-theme aria-label="切换深浅色主题">
+          <svg class="yhr_icon yhr_icon-moon" aria-hidden="true"><use href="images/icons.svg#i-moon"></use></svg>
+          <svg class="yhr_icon yhr_icon-sun" aria-hidden="true"><use href="images/icons.svg#i-sun"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="yhr_page yhr_page-enter yhr_detail-page">
+      <section class="yhr_detail-hero" aria-label="游戏基本信息">
+        <div class="yhr_detail-bg" id="yhrDetailBg"></div>
+        <div class="yhr_detail-mask"></div>
+        <div class="yhr_detail-inner">
+          <div class="yhr_detail-head">
+            <img class="yhr_detail-cover" id="yhrDetailCover" src="images/logo.svg" alt="游戏封面">
+            <div class="yhr_detail-info">
+              <h1 class="yhr_detail-name" id="yhrDetailName">加载中...</h1>
+              <p class="yhr_detail-sub" id="yhrDetailSub">正在获取游戏资料</p>
+              <div class="yhr_detail-rate">
+                <strong id="yhrDetailScore">--</strong>
+                <span id="yhrDetailCount"></span>
+              </div>
+            </div>
+          </div>
+          <div class="yhr_detail-stats" id="yhrDetailStats"></div>
+        </div>
+      </section>
+
+      <div id="yhrDetailBody"></div>
+    </main>
+
+    <div class="yhr_detail-bar">
+      <div class="yhr_detail-actions">
+        <button class="yhr_btn yhr_btn--primary" id="yhrDetailInstall" type="button">下载游戏</button>
+        <button class="yhr_detail-action" id="yhrDetailFav" type="button">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-heart"></use></svg>
+          <span>收藏</span>
+        </button>
+        <button class="yhr_detail-action" id="yhrDetailShare" type="button" aria-label="分享">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-share"></use></svg>
+        </button>
+      </div>
+    </div>
+  <footer class="yhr_footer">
+      <p>TapTap 模仿 · 高级网页设计 I 三级项目</p>
+      <p>叶浩然 · 24002120407 · 2026-12-11</p>
+    </footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/yhr_static_api.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

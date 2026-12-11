@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TapTap 模仿项目后台管理页面：游戏、帖子、用户三个实体的增删改查、搜索分页与数据仪表盘。">
+  <title>后台管理 | 叶浩然 24002120407</title>
+  <!-- 作者：叶浩然  学号：24002120407  时间：2026-12-11  页面：后台管理 -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/yehaoran.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body class="yhr_admin-body" data-page="admin">
+  <div class="yhr_admin">
+    <aside class="yhr_admin-side">
+      <div class="yhr_admin-brand">
+        <img src="images/logo.svg" alt="TapTap Logo">
+        <div>TapTap<br><small>后台管理系统</small></div>
+      </div>
+      <nav class="yhr_admin-nav" aria-label="后台导航">
+        <button class="yhr_admin-nav-item is-active" type="button" data-view="overview">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-trend"></use></svg>数据概览
+        </button>
+        <button class="yhr_admin-nav-item" type="button" data-view="games">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-gamepad"></use></svg>游戏管理
+        </button>
+        <button class="yhr_admin-nav-item" type="button" data-view="posts">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-chat"></use></svg>帖子管理
+        </button>
+        <button class="yhr_admin-nav-item" type="button" data-view="users">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-user"></use></svg>用户管理
+        </button>
+      </nav>
+      <div class="yhr_admin-side-foot">高级网页设计 I 三级项目<br>叶浩然 · 24002120407</div>
+    </aside>
+
+    <main class="yhr_admin-main">
+      <div class="yhr_admin-top">
+        <div>
+          <h1 class="yhr_admin-title" id="yhrAdminTitle">数据概览</h1>
+          <p class="yhr_admin-sub" id="yhrAdminSub">数据来自 SQLite 数据库，统计与图表由接口实时驱动</p>
+        </div>
+        <div class="yhr_admin-top-actions">
+          <span class="yhr_admin-user" id="yhrAdminUser"></span>
+          <button class="yhr_btn yhr_btn--ghost yhr_btn--sm" id="yhrAdminLogout" type="button">退出</button>
+          <button class="yhr_btn yhr_btn--ghost yhr_btn--sm" id="yhrAdminReset" type="button">恢复初始数据</button>
+          <button class="yhr_btn yhr_btn--primary yhr_btn--sm" id="yhrAdminAdd" type="button">+ 新增</button>
+        </div>
+      </div>
+
+      <section id="yhrAdminOverview">
+        <section class="yhr_stats" id="yhrAdminStats" aria-label="数据统计"></section>
+
+        <section class="yhr_chart" aria-label="分类占比">
+          <div class="yhr_chart-head">游戏分类占比 <small>按游戏数量统计</small></div>
+          <div id="yhrAdminChart"></div>
+        </section>
+
+        <section class="yhr_chart" aria-label="近七天新增">
+          <div class="yhr_chart-head">近 7 天新增内容 <small>游戏 + 帖子 + 用户</small></div>
+          <div id="yhrAdminRecent"></div>
+        </section>
+      </section>
+
+      <section id="yhrAdminManage" class="yhr_hidden">
+        <div class="yhr_admin-toolbar">
+          <label class="yhr_admin-search" for="yhrAdminSearch">
+            <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-search"></use></svg>
+            <input id="yhrAdminSearch" type="search" placeholder="搜索名称、作者或标签" autocomplete="off">
+          </label>
+          <select class="yhr_select" id="yhrAdminSort" aria-label="排序方式">
+            <option value="default">默认顺序</option>
+            <option value="rating">评分从高到低</option>
+            <option value="download">下载量从高到低</option>
+          </select>
+          <select class="yhr_select" id="yhrAdminSize" aria-label="每页条数">
+            <option value="8">每页 8 条</option>
+            <option value="12">每页 12 条</option>
+            <option value="20">每页 20 条</option>
+          </select>
+        </div>
+
+        <section class="yhr_admin-list" id="yhrAdminList" aria-label="管理列表">
+          <div class="yhr_admin-row yhr_admin-row--head" id="yhrAdminHead"></div>
+          <div id="yhrAdminRows"></div>
+        </section>
+
+        <div class="yhr_admin-pager" id="yhrAdminPager"></div>
+      </section>
+
+      <footer class="yhr_footer">
+        <p>TapTap 模仿 · 高级网页设计 I 三级项目 · 后台管理</p>
+        <p>叶浩然 · 24002120407 · 2026-12-11</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 游戏表单 -->
+  <div class="yhr_modal" id="yhrAdminModal" role="dialog" aria-modal="true" aria-labelledby="yhrModalTitle">
+    <div class="yhr_modal-card">
+      <div class="yhr_modal-head">
+        <h2 id="yhrModalTitle">新增游戏</h2>
+        <button class="yhr_admin-icon-btn" id="yhrModalClose" type="button" aria-label="关闭弹窗">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-close"></use></svg>
+        </button>
+      </div>
+      <form id="yhrGameForm" novalidate>
+        <div class="yhr_form-grid">
+          <div class="yhr_form-field">
+            <label for="yhrFieldName">游戏名称 *</label>
+            <input id="yhrFieldName" type="text" maxlength="20" placeholder="如：原神">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrFieldCategory">游戏分类</label>
+            <select id="yhrFieldCategory"></select>
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrFieldRating">评分（0 - 10）</label>
+            <input id="yhrFieldRating" type="number" min="0" max="10" step="0.1" placeholder="如：9.1">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrFieldDownload">下载量</label>
+            <input id="yhrFieldDownload" type="text" maxlength="12" placeholder="如：1200万">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrFieldSize">安装包大小</label>
+            <input id="yhrFieldSize" type="text" maxlength="12" placeholder="如：386MB">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrFieldDeveloper">开发商</label>
+            <input id="yhrFieldDeveloper" type="text" maxlength="24" placeholder="如：米哈游">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrFieldCover">封面图片</label>
+            <select id="yhrFieldCover"></select>
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrFieldTags">标签（用逗号分隔）</label>
+            <input id="yhrFieldTags" type="text" maxlength="40" placeholder="如：开放世界,二次元">
+          </div>
+          <div class="yhr_form-field yhr_form-field--full">
+            <label for="yhrFieldIntro">游戏简介</label>
+            <textarea id="yhrFieldIntro" maxlength="200" placeholder="一句话介绍这款游戏"></textarea>
+          </div>
+        </div>
+        <p class="yhr_form-error" id="yhrFormError" role="alert"></p>
+        <div class="yhr_modal-foot">
+          <button class="yhr_btn yhr_btn--ghost" id="yhrModalCancel" type="button">取消</button>
+          <button class="yhr_btn yhr_btn--primary" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 帖子表单 -->
+  <div class="yhr_modal" id="yhrPostModal" role="dialog" aria-modal="true" aria-labelledby="yhrPostModalTitle">
+    <div class="yhr_modal-card">
+      <div class="yhr_modal-head">
+        <h2 id="yhrPostModalTitle">新增帖子</h2>
+        <button class="yhr_admin-icon-btn" id="yhrPostModalClose" type="button" aria-label="关闭弹窗">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-close"></use></svg>
+        </button>
+      </div>
+      <form id="yhrPostForm" novalidate>
+        <div class="yhr_form-grid">
+          <div class="yhr_form-field yhr_form-field--full">
+            <label for="yhrPostTitleField">帖子标题 *</label>
+            <input id="yhrPostTitleField" type="text" maxlength="40" placeholder="如：5.2 深渊满星配队思路">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrPostAuthorField">作者</label>
+            <input id="yhrPostAuthorField" type="text" maxlength="20" placeholder="如：璃月小导游">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrPostTagsField">标签（用逗号分隔）</label>
+            <input id="yhrPostTagsField" type="text" maxlength="40" placeholder="如：原神,攻略">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrPostViewsField">阅读量</label>
+            <input id="yhrPostViewsField" type="number" min="0" step="1" placeholder="如：12840">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrPostLikesField">点赞量</label>
+            <input id="yhrPostLikesField" type="number" min="0" step="1" placeholder="如：326">
+          </div>
+          <div class="yhr_form-field yhr_form-field--full">
+            <label for="yhrPostContentField">正文（每行一段） *</label>
+            <textarea id="yhrPostContentField" maxlength="600" placeholder="第一段&#10;第二段"></textarea>
+          </div>
+        </div>
+        <p class="yhr_form-error" id="yhrPostFormError" role="alert"></p>
+        <div class="yhr_modal-foot">
+          <button class="yhr_btn yhr_btn--ghost" id="yhrPostModalCancel" type="button">取消</button>
+          <button class="yhr_btn yhr_btn--primary" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 用户表单 -->
+  <div class="yhr_modal" id="yhrUserModal" role="dialog" aria-modal="true" aria-labelledby="yhrUserModalTitle">
+    <div class="yhr_modal-card">
+      <div class="yhr_modal-head">
+        <h2 id="yhrUserModalTitle">新增用户</h2>
+        <button class="yhr_admin-icon-btn" id="yhrUserModalClose" type="button" aria-label="关闭弹窗">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-close"></use></svg>
+        </button>
+      </div>
+      <form id="yhrUserForm" novalidate>
+        <div class="yhr_form-grid">
+          <div class="yhr_form-field">
+            <label for="yhrUserPhoneField">手机号 *</label>
+            <input id="yhrUserPhoneField" type="tel" maxlength="11" placeholder="11 位手机号">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrUserNicknameField">昵称 *</label>
+            <input id="yhrUserNicknameField" type="text" maxlength="12" placeholder="如：TapTap 玩家">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrUserPasswordField">密码（新增时必填）</label>
+            <input id="yhrUserPasswordField" type="password" maxlength="20" placeholder="至少 6 位">
+          </div>
+          <div class="yhr_form-field">
+            <label for="yhrUserPlatformField">平台</label>
+            <select id="yhrUserPlatformField">
+              <option value="Android">Android</option>
+              <option value="iOS">iOS</option>
+              <option value="PC">PC</option>
+            </select>
+          </div>
+          <div class="yhr_form-field yhr_form-field--full">
+            <label for="yhrUserSignatureField">个性签名</label>
+            <input id="yhrUserSignatureField" type="text" maxlength="40" placeholder="一句话介绍自己">
+          </div>
+        </div>
+        <p class="yhr_form-error" id="yhrUserFormError" role="alert"></p>
+        <div class="yhr_modal-foot">
+          <button class="yhr_btn yhr_btn--ghost" id="yhrUserModalCancel" type="button">取消</button>
+          <button class="yhr_btn yhr_btn--primary" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/yhr_static_api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

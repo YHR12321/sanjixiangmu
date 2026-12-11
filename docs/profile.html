@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TapTap 模仿项目个人中心：我的收藏、个人设置与后台入口。">
+  <title>我的游戏 | 叶浩然 24002120407</title>
+  <!-- 作者：叶浩然  学号：24002120407  时间：2026-12-11  页面：个人设置（我的） -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/yehaoran.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body data-page="profile">
+  <div class="yhr_app">
+    <header class="yhr_topbar yhr_pagebar">
+      <h1 class="yhr_pagebar-title">我的游戏<span class="yhr_pagebar-sub">收藏、评价与个人资料</span></h1>
+      <div class="yhr_pagebar-actions">
+        <a class="yhr_icon-btn" href="settings.html" aria-label="个人设置">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-gear"></use></svg>
+        </a>
+        <button class="yhr_icon-btn" type="button" data-yhr-theme aria-label="切换深浅色主题">
+          <svg class="yhr_icon yhr_icon-moon" aria-hidden="true"><use href="images/icons.svg#i-moon"></use></svg>
+          <svg class="yhr_icon yhr_icon-sun" aria-hidden="true"><use href="images/icons.svg#i-sun"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="yhr_page">
+      <section class="yhr_profile-hero" aria-label="个人信息">
+        <div class="yhr_profile-row">
+          <img class="yhr_profile-avatar" id="yhrProfileAvatar" src="images/avatars/avatar-yhr.svg" alt="用户头像">
+          <div class="yhr_profile-main">
+            <div class="yhr_profile-name">
+              <span id="yhrProfileName">未登录玩家</span>
+              <span class="yhr_profile-badge" id="yhrProfileBadge">未登录</span>
+            </div>
+            <p class="yhr_profile-bio" id="yhrProfileBio">登录后即可同步收藏、评价与社区互动</p>
+          </div>
+          <a class="yhr_profile-edit" id="yhrProfileEdit" href="login.html">
+            <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-edit"></use></svg>
+            <span>登录</span>
+          </a>
+        </div>
+        <div class="yhr_profile-stats">
+          <div class="yhr_profile-stat">
+            <strong id="yhrStatFav">0</strong>
+            <span>收藏游戏</span>
+          </div>
+          <div class="yhr_profile-stat">
+            <strong id="yhrStatLike">0</strong>
+            <span>点赞帖子</span>
+          </div>
+          <div class="yhr_profile-stat">
+            <strong id="yhrStatReview">0</strong>
+            <span>发表评价</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="yhr_section" id="yhrFavSection" aria-label="我的收藏">
+        <div class="yhr_section-head">
+          <h2 class="yhr_section-title">我的收藏</h2>
+          <a class="yhr_link-more" href="library.html">去逛逛
+            <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-arrow-right"></use></svg>
+          </a>
+        </div>
+        <div class="yhr_fav-list" id="yhrFavList"></div>
+      </section>
+
+      <div class="yhr_menu" role="menu" aria-label="个人菜单">
+        <a class="yhr_menu-item" href="ai.html" role="menuitem">
+          <span class="yhr_menu-icon"><svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-robot"></use></svg></span>
+          <span class="yhr_menu-label">AI 游戏助手</span>
+          <span class="yhr_menu-value">LLM</span>
+          <svg class="yhr_icon yhr_icon--chevron" aria-hidden="true"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </a>
+        <a class="yhr_menu-item" href="settings.html" role="menuitem">
+          <span class="yhr_menu-icon"><svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-gear"></use></svg></span>
+          <span class="yhr_menu-label">个人设置</span>
+          <svg class="yhr_icon yhr_icon--chevron" aria-hidden="true"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </a>
+        <a class="yhr_menu-item" href="#yhrFavSection" role="menuitem">
+          <span class="yhr_menu-icon"><svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-star"></use></svg></span>
+          <span class="yhr_menu-label">我的收藏</span>
+          <span class="yhr_menu-value" id="yhrMenuFavCount">0 款</span>
+          <svg class="yhr_icon yhr_icon--chevron" aria-hidden="true"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </a>
+        <button class="yhr_menu-item" id="yhrThemeRow" type="button" role="menuitem">
+          <span class="yhr_menu-icon"><svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-moon"></use></svg></span>
+          <span class="yhr_menu-label">深色模式</span>
+          <span class="yhr_switch" id="yhrThemeSwitch" aria-hidden="true"></span>
+        </button>
+        <button class="yhr_menu-item" id="yhrMenuAdmin" type="button" role="menuitem">
+          <span class="yhr_menu-icon"><svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-shield"></use></svg></span>
+          <span class="yhr_menu-label">后台管理</span>
+          <svg class="yhr_icon yhr_icon--chevron" aria-hidden="true"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </button>
+        <button class="yhr_menu-item is-danger" id="yhrLogout" type="button" role="menuitem">
+          <span class="yhr_menu-icon"><svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-logout"></use></svg></span>
+          <span class="yhr_menu-label">退出登录</span>
+          <svg class="yhr_icon yhr_icon--chevron" aria-hidden="true"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </button>
+      </div>
+    </main>
+
+    <footer class="yhr_footer">
+      <p>TapTap 模仿 · 高级网页设计 I 三级项目</p>
+      <p>叶浩然 · 24002120407 · 2026-12-11</p>
+    </footer>
+
+    <nav class="yhr_tabbar yhr_tabbar--five" aria-label="底部导航">
+      <a class="yhr_tab" href="index.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-gamepad"></use></svg>
+        <span>找游戏</span>
+      </a>
+      <a class="yhr_tab" href="rank.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-chart"></use></svg>
+        <span>排行榜</span>
+      </a>
+      <a class="yhr_tab" href="community.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-chat"></use></svg>
+        <span>社区</span>
+      </a>
+      <a class="yhr_tab" href="community.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-comment"></use></svg>
+        <span>消息</span>
+      </a>
+      <a class="yhr_tab is-active" href="profile.html" aria-current="page">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-grid"></use></svg>
+        <span>我的游戏</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/yhr_static_api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TapTap 模仿项目排行榜页面：热玩榜、新游榜、预约榜。">
+  <title>排行榜 | 叶浩然 24002120407</title>
+  <!-- 作者：叶浩然  学号：24002120407  时间：2026-12-11  页面：栏目首页（二级页面） -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/yehaoran.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body data-page="rank">
+  <div class="yhr_app">
+    <header class="yhr_topbar yhr_pagebar">
+      <h1 class="yhr_pagebar-title">排行榜<span class="yhr_pagebar-sub">全站好游戏，一榜看全</span></h1>
+      <div class="yhr_pagebar-actions">
+        <a class="yhr_icon-btn" href="library.html" aria-label="搜索游戏">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-search"></use></svg>
+        </a>
+        <button class="yhr_icon-btn" type="button" data-yhr-theme aria-label="切换深浅色主题">
+          <svg class="yhr_icon yhr_icon-moon" aria-hidden="true"><use href="images/icons.svg#i-moon"></use></svg>
+          <svg class="yhr_icon yhr_icon-sun" aria-hidden="true"><use href="images/icons.svg#i-sun"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="yhr_page yhr_page-enter">
+      <div class="yhr_rank-note">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-trend"></use></svg>
+        <span>榜单依据近 7 天玩家评分与下载热度实时更新</span>
+      </div>
+
+      <div class="yhr_rank-tabs" role="tablist" aria-label="榜单切换">
+        <button class="yhr_rank-tab is-active" type="button" data-tab="hot" role="tab" aria-selected="true">热玩榜</button>
+        <button class="yhr_rank-tab" type="button" data-tab="new" role="tab" aria-selected="false">新游榜</button>
+        <button class="yhr_rank-tab" type="button" data-tab="reserve" role="tab" aria-selected="false">预约榜</button>
+      </div>
+
+      <section class="yhr_podium" id="yhrPodium" aria-label="前三名"></section>
+      <div class="yhr_rank-list" id="yhrRankList"></div>
+    </main>
+
+    <footer class="yhr_footer">
+      <p>TapTap 模仿 · 高级网页设计 I 三级项目</p>
+      <p>叶浩然 · 24002120407 · 2026-12-11</p>
+    </footer>
+
+    <nav class="yhr_tabbar yhr_tabbar--five" aria-label="底部导航">
+      <a class="yhr_tab" href="index.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-gamepad"></use></svg>
+        <span>找游戏</span>
+      </a>
+      <a class="yhr_tab is-active" href="rank.html" aria-current="page">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-chart"></use></svg>
+        <span>排行榜</span>
+      </a>
+      <a class="yhr_tab" href="community.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-chat"></use></svg>
+        <span>社区</span>
+      </a>
+      <a class="yhr_tab" href="community.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-comment"></use></svg>
+        <span>消息</span>
+      </a>
+      <a class="yhr_tab" href="profile.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-grid"></use></svg>
+        <span>我的游戏</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/yhr_static_api.js"></script>
+  <script src="js/rank.js"></script>
+</body>
+</html>

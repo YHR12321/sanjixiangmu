@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TapTap 模仿项目社区页面，浏览玩家攻略、测评与日常分享。">
+  <title>社区 | 叶浩然 24002120407</title>
+  <!-- 作者：叶浩然  学号：24002120407  时间：2026-12-11  页面：社区栏目首页（二级页面） -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/yehaoran.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body data-page="community">
+  <div class="yhr_app">
+    <header class="yhr_topbar yhr_pagebar">
+      <h1 class="yhr_pagebar-title">社区<span class="yhr_pagebar-sub">攻略、测评与玩家的日常</span></h1>
+      <div class="yhr_pagebar-actions">
+        <a class="yhr_icon-btn" href="library.html" aria-label="搜索游戏">
+          <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-search"></use></svg>
+        </a>
+        <button class="yhr_icon-btn" type="button" data-yhr-theme aria-label="切换深浅色主题">
+          <svg class="yhr_icon yhr_icon-moon" aria-hidden="true"><use href="images/icons.svg#i-moon"></use></svg>
+          <svg class="yhr_icon yhr_icon-sun" aria-hidden="true"><use href="images/icons.svg#i-sun"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="yhr_page yhr_page-enter">
+      <section class="yhr_comm-hot" aria-label="本周话题">
+        <a class="yhr_comm-hot-link" href="detail.html?id=starfleet">
+          <img src="images/generated/starfleet-hero.jpg" alt="星轨远征 本周话题">
+          <span class="yhr_comm-hot-mask"></span>
+          <span class="yhr_comm-hot-text">
+            <span class="yhr_comm-hot-tag">本周话题</span>
+            <strong>新游开荒：星轨远征</strong>
+            <span class="yhr_comm-hot-desc">舰队怎么配？来看看大家的思路</span>
+          </span>
+        </a>
+      </section>
+
+      <div class="yhr_comm-tabs" role="tablist" aria-label="帖子分类">
+        <button class="yhr_comm-tab is-active" type="button" data-filter="all">推荐</button>
+        <button class="yhr_comm-tab" type="button" data-filter="攻略">攻略</button>
+        <button class="yhr_comm-tab" type="button" data-filter="测评">测评</button>
+      </div>
+
+      <div id="yhrPostList"></div>
+    </main>
+
+    <footer class="yhr_footer">
+      <p>TapTap 模仿 · 高级网页设计 I 三级项目</p>
+      <p>叶浩然 · 24002120407 · 2026-12-11</p>
+    </footer>
+
+    <nav class="yhr_tabbar yhr_tabbar--five" aria-label="底部导航">
+      <a class="yhr_tab" href="index.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-gamepad"></use></svg>
+        <span>找游戏</span>
+      </a>
+      <a class="yhr_tab" href="rank.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-chart"></use></svg>
+        <span>排行榜</span>
+      </a>
+      <a class="yhr_tab is-active" href="community.html" aria-current="page">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-chat"></use></svg>
+        <span>社区</span>
+      </a>
+      <a class="yhr_tab" href="community.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-comment"></use></svg>
+        <span>消息</span>
+      </a>
+      <a class="yhr_tab" href="profile.html">
+        <svg class="yhr_icon" aria-hidden="true"><use href="images/icons.svg#i-grid"></use></svg>
+        <span>我的游戏</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/yhr_static_api.js"></script>
+  <script src="js/community.js"></script>
+</body>
+</html>

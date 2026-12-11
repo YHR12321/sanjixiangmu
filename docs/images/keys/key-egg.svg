@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe6f2"/><stop offset=".55" stop-color="#e8f4ff"/><stop offset="1" stop-color="#fff6d9"/>
+    </linearGradient>
+    <linearGradient id="egg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb6c9"/><stop offset="1" stop-color="#ff7fa3"/>
+    </linearGradient>
+    <linearGradient id="egg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a6d8ff"/><stop offset="1" stop-color="#6fb4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g fill="#ffd3e2" opacity=".8">
+    <ellipse cx="140" cy="640" rx="300" ry="90"/><ellipse cx="1100" cy="650" rx="280" ry="80"/>
+  </g>
+  <g fill="#cfe9ff" opacity=".85">
+    <ellipse cx="600" cy="700" rx="500" ry="100"/>
+  </g>
+  <g transform="translate(430 330)">
+    <path d="M0-190C92-190 150-104 150 0 150 116 82 190 0 190-82 190-150 116-150 0-150-104-92-190 0-190Z" fill="url(#egg1)"/>
+    <ellipse cx="0" cy="60" rx="86" ry="66" fill="#fff" opacity=".22"/>
+    <ellipse cx="-48" cy="-34" rx="13" ry="18" fill="#3a2230"/>
+    <ellipse cx="48" cy="-34" rx="13" ry="18" fill="#3a2230"/>
+    <path d="M-26 22c16 18 36 18 52 0" stroke="#3a2230" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-72" cy="10" rx="20" ry="12" fill="#ff9fb8" opacity=".8"/>
+    <ellipse cx="72" cy="10" rx="20" ry="12" fill="#ff9fb8" opacity=".8"/>
+  </g>
+  <g transform="translate(800 390)">
+    <path d="M0-140C70-140 114-76 114 0 114 86 62 140 0 140-62 140-114 86-114 0-114-76-70-140 0-140Z" fill="url(#egg2)"/>
+    <ellipse cx="-36" cy="-24" rx="10" ry="14" fill="#233043"/>
+    <ellipse cx="36" cy="-24" rx="10" ry="14" fill="#233043"/>
+    <path d="M-18 18c12 14 24 14 36 0" stroke="#233043" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-54" rx="14" ry="28" fill="#fff" opacity=".55"/>
+  </g>
+  <g fill="#ffcf5c">
+    <path d="M180 150l10 28 28 10-28 10-10 28-10-28-28-10 28-10Z"/>
+    <path d="M1030 120l8 22 22 8-22 8-8 22-8-22-22-8 22-8Z"/>
+    <path d="M960 480l7 18 18 7-18 7-7 18-7-18-18-7 18-7Z"/>
+    <path d="M250 480l6 16 16 6-16 6-6 16-6-16-16-6 16-6Z"/>
+  </g>
+  <g fill="#ffffff" opacity=".85">
+    <circle cx="330" cy="230" r="6"/><circle cx="900" cy="210" r="5"/><circle cx="160" cy="330" r="4"/><circle cx="1080" cy="330" r="4"/>
+  </g>
+</svg>

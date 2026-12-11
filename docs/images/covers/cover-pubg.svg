@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="854" viewBox="0 0 640 854">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a22"/><stop offset=".55" stop-color="#3d4a2f"/><stop offset="1" stop-color="#161f18"/></linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35c" stop-opacity=".55"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="640" height="854" fill="url(#bg)"/>
+  <rect width="640" height="420" fill="url(#haze)"/>
+  <circle cx="470" cy="220" r="90" fill="#ffd9a0" opacity=".55"/>
+  <path d="M0 620l120-70 90 30 110-46 120 50 100-30 100 26v274H0Z" fill="#101914" opacity=".9"/>
+  <path d="M0 720l170-60 130 40 150-50 190 52v152H0Z" fill="#0a100c"/>
+  <g transform="translate(320 330)">
+    <path d="M-130-30C-70-120 70-120 130-30 90 20 60 40 60 90H-60c0-50-30-70-70-120Z" fill="#e8dbc0" opacity=".92"/>
+    <path d="M-60 90h120l-16 46H-44Z" fill="#8c7a5c"/>
+    <path d="M-130-30h260" stroke="#5c4d34" stroke-width="6"/>
+    <g stroke="#8c7a5c" stroke-width="4" fill="none"><path d="M0-96v-44M-90 130l-20 100M90 130l20 100"/></g>
+  </g>
+  <g stroke="#f6e6c4" stroke-width="3" opacity=".8" fill="none">
+    <circle cx="160" cy="200" r="26"/><path d="M160 160v-20M160 240v20M120 200h-20M200 200h20"/>
+  </g>
+  <rect x="60" y="760" width="520" height="3" fill="#ffb35c" opacity=".5"/>
+</svg>
