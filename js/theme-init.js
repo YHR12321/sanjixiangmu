@@ -1,4 +1,9 @@
-/* 主题初始化：在样式渲染前读取本地主题，避免闪屏 */
+/*
+ * 姓名：叶浩然    学号：24002120407
+ * 时间：2026-12-11
+ * 文件：js/theme-init.js
+ * 说明：在样式渲染前读取本地主题，避免闪屏
+ */
 (function () {
   try {
     var saved = localStorage.getItem('yhr_theme');

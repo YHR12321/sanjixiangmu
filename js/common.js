@@ -1,7 +1,8 @@
 /* ============================================================
-   高级网页设计 I 期末项目 · TapTap 模仿
+   高级网页设计 I 三级项目 · TapTap 模仿
    姓名：叶浩然    学号：24002120407
-   文件：js/common.js  公共工具 / 主题 / Toast / 数据请求
+   时间：2026-12-11
+   文件：js/common.js  公共工具 / 主题 / Toast / 接口请求 / 登录态
    ============================================================ */
 
 (function (window, document) {
@@ -57,6 +58,56 @@
         throw new Error('接口请求失败：' + url + '（' + res.status + '）');
       }
       return res.json();
+    });
+  };
+
+  /* ---------------- 登录态 ---------------- */
+  YHR.getToken = function () {
+    return YHR.storage.get('token', '');
+  };
+
+  YHR.setSession = function (token, user) {
+    YHR.storage.set('token', token);
+    YHR.storage.set('user', user);
+  };
+
+  YHR.clearSession = function () {
+    YHR.storage.remove('token');
+    YHR.storage.remove('user');
+  };
+
+  YHR.loginUrl = function () {
+    var yhr_page = window.location.pathname.split('/').pop() || 'index.html';
+    return 'login.html?redirect=' + encodeURIComponent(yhr_page + window.location.search);
+  };
+
+  /* ---------------- 统一接口请求（自动携带 token） ---------------- */
+  YHR.api = function (url, options) {
+    var yhr_opt = Object.assign({ cache: 'no-store' }, options || {});
+    var yhr_token = YHR.getToken();
+    yhr_opt.headers = Object.assign({}, yhr_opt.headers || {});
+    if (yhr_opt.body && typeof yhr_opt.body !== 'string') {
+      yhr_opt.body = JSON.stringify(yhr_opt.body);
+      yhr_opt.headers['Content-Type'] = 'application/json';
+    }
+    if (yhr_token) {
+      yhr_opt.headers.Authorization = 'Bearer ' + yhr_token;
+    }
+
+    return fetch(url, yhr_opt).then(function (res) {
+      return res.json().then(function (json) {
+        if (json.code === 401) {
+          YHR.clearSession();
+          if (url.indexOf('api/admin') === 0) {
+            window.location.replace(YHR.loginUrl());
+          }
+          throw new Error(json.message || '登录已过期，请重新登录');
+        }
+        if (!res.ok || json.code !== 0) {
+          throw new Error(json.message || '接口请求失败（' + res.status + '）');
+        }
+        return json.data;
+      });
     });
   };
 
@@ -290,11 +341,44 @@
     return YHR.KEY_ART[game.id] || (game.shots && game.shots[0]) || game.cover;
   };
 
+  /* ---------------- 角色权限 ---------------- */
+  YHR.isAdmin = function () {
+    var yhr_user = YHR.getUser();
+    return !!(yhr_user && yhr_user.role === 'admin');
+  };
+
+  YHR.refreshUser = function () {
+    if (!YHR.getToken()) return Promise.resolve(YHR.getUser());
+    return YHR.api('api/auth/me')
+      .then(function (data) {
+        YHR.storage.set('user', data.user);
+        return data.user;
+      })
+      .catch(function () {
+        return YHR.getUser();
+      });
+  };
+
+  /* 管理员登录后只允许停留在后台管理页，访问前台页面会被送回后台 */
+  YHR.guardRole = function () {
+    var yhr_page = document.body ? document.body.getAttribute('data-page') : '';
+    if (!yhr_page || yhr_page === 'login' || yhr_page === 'register' || yhr_page === 'admin') return;
+    if (YHR.isAdmin()) {
+      window.location.replace('admin.html');
+    }
+  };
+
   /* ---------------- 页面初始化 ---------------- */
   function init() {
     YHR.initThemeToggle();
     YHR.initBackTop();
     YHR.observeReveal();
+    YHR.guardRole();
+    if (YHR.getToken()) {
+      YHR.refreshUser().then(function () {
+        YHR.guardRole();
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
