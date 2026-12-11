@@ -1,14 +1,14 @@
 /* ============================================================
-   高级网页设计 I 期末项目 · TapTap 模仿
+   高级网页设计 I 三级项目 · TapTap 模仿
    姓名：叶浩然    学号：24002120407
+   时间：2026-12-11
    文件：css/app.css  应用外壳 / 顶部栏 / 底部导航 / 通用模块
    ============================================================ */
 
 /* ---------------- 应用外壳 ---------------- */
 .yhr_app {
   position: relative;
-  width: 100%;
-  max-width: 480px;
+  width: 480px;
   min-height: 100vh;
   margin: 0 auto;
   background: var(--yhr-bg);
@@ -24,12 +24,6 @@
 
 .yhr_page {
   padding: 2px 16px 18px;
-}
-
-@media (min-width: 520px) {
-  .yhr_app {
-    min-height: 100vh;
-  }
 }
 
 /* ---------------- 顶部栏 ---------------- */
@@ -1684,4 +1678,23 @@ body .yhr_app {
 
 .yhr_chip {
   background: var(--yhr-chip);
+}
+/* ---------------- 页脚 ---------------- */
+.yhr_footer {
+  padding: 20px 16px 24px;
+  border-top: 1px solid var(--yhr-line);
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--yhr-text-3);
+}
+
+.yhr_footer p {
+  margin: 0;
+}
+
+.yhr_login-app .yhr_footer {
+  margin-top: auto;
+  border-top: 0;
+  color: rgba(255, 255, 255, 0.55);
 }
