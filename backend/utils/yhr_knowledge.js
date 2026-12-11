@@ -1,12 +1,14 @@
 /*
  * 姓名：叶浩然  学号：24002120407
+ * 时间：2026-12-11
  * TapTap AI 助手 · 知识库与检索工具
+ * 说明：游戏资料直接读取路径 A 的 SQLite 数据库
  */
 const yhr_fs = require('fs');
 const yhr_path = require('path');
 const yhr_crypto = require('crypto');
+const yhr_db = require('../db/yhr_db');
 
-const yhr_gamesPath = yhr_path.join(__dirname, '..', '..', 'data', 'games.json');
 const yhr_kbPath = yhr_path.join(__dirname, '..', 'data', 'yhr_kb.json');
 
 function yhr_readJson(yhr_file, yhr_fallback) {
@@ -22,14 +24,13 @@ function yhr_writeJson(yhr_file, yhr_data) {
   yhr_fs.writeFileSync(yhr_file, JSON.stringify(yhr_data, null, 2), 'utf8');
 }
 
-/* ---------------- 把游戏数据转成知识库文档 ---------------- */
+/* ---------------- 把数据库中的游戏数据转成知识库文档 ---------------- */
 function yhr_gameDocs() {
-  const yhr_data = yhr_readJson(yhr_gamesPath, { games: [] });
-  return (yhr_data.games || []).map((yhr_game) => ({
+  return yhr_db.yhr_listAllGames().map((yhr_game) => ({
     id: 'game:' + yhr_game.id,
     gameId: yhr_game.id,
     title: yhr_game.name,
-    source: 'data/games.json#' + yhr_game.id,
+    source: '数据库 yhr_games#' + yhr_game.id,
     content:
       '《' + yhr_game.name + '》是一款' + yhr_game.category + '游戏，标签：' +
       (yhr_game.tags || []).join('、') + '。评分 ' + yhr_game.rating +
@@ -41,8 +42,7 @@ function yhr_gameDocs() {
 }
 
 function yhr_rankDoc() {
-  const yhr_data = yhr_readJson(yhr_gamesPath, { games: [] });
-  const yhr_top = (yhr_data.games || [])
+  const yhr_top = yhr_db.yhr_listAllGames()
     .slice()
     .sort((yhr_a, yhr_b) => yhr_b.rating - yhr_a.rating)
     .slice(0, 5)
@@ -54,7 +54,7 @@ function yhr_rankDoc() {
   return {
     id: 'rank',
     title: 'TapTap 评分榜',
-    source: 'data/games.json#评分榜',
+    source: '数据库 yhr_games#评分榜',
     content:
       'TapTap 游戏库当前评分最高的五款游戏：' + yhr_top +
       '。评分榜用于回答“评分最高、排行榜、高分游戏、游戏推荐”等问题。'

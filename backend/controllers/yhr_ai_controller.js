@@ -1,6 +1,8 @@
 /*
  * 姓名：叶浩然  学号：24002120407
+ * 时间：2026-12-11
  * TapTap AI 助手 · 控制器
+ * 说明：接口响应统一使用 { code, message, data }
  */
 const yhr_fs = require('fs');
 const { yhr_extractText, yhr_splitText } = require('../utils/yhr_text_extractor');
@@ -41,7 +43,7 @@ const yhr_chat = async (yhr_req, yhr_res) => {
   const yhr_lastUser = yhr_history.filter((yhr_item) => yhr_item.role === 'user').pop();
 
   if (!yhr_lastUser || !yhr_lastUser.content.trim()) {
-    return yhr_res.status(400).json({ code: 1, msg: '请输入你想问的游戏问题', data: {} });
+    return yhr_res.status(400).json({ code: 1, message: '请输入你想问的游戏问题', data: {} });
   }
 
   const yhr_docs = yhr_retrieve(yhr_lastUser.content);
@@ -56,7 +58,7 @@ const yhr_chat = async (yhr_req, yhr_res) => {
 
     return yhr_res.json({
       code: 0,
-      msg: 'ok',
+      message: 'ok',
       data: {
         reply: yhr_result.reply,
         provider: yhr_result.provider,
@@ -67,14 +69,14 @@ const yhr_chat = async (yhr_req, yhr_res) => {
     });
   } catch (yhr_error) {
     console.error('[AI 对话失败] ' + yhr_error.message);
-    return yhr_res.status(500).json({ code: 1, msg: yhr_error.message, data: {} });
+    return yhr_res.status(500).json({ code: 1, message: yhr_error.message, data: {} });
   }
 };
 
 /* ---------------- 知识库文件上传 ---------------- */
 const yhr_uploadKb = async (yhr_req, yhr_res) => {
   if (!yhr_req.file) {
-    return yhr_res.status(400).json({ code: 1, msg: '请选择要上传的知识库文件', data: {} });
+    return yhr_res.status(400).json({ code: 1, message: '请选择要上传的知识库文件', data: {} });
   }
 
   const yhr_file = yhr_req.file;
@@ -104,7 +106,7 @@ const yhr_uploadKb = async (yhr_req, yhr_res) => {
 
     return yhr_res.json({
       code: 0,
-      msg: '知识库文件上传并解析成功',
+      message: '知识库文件上传并解析成功',
       data: {
         id: yhr_record.id,
         name: yhr_record.name,
@@ -114,27 +116,27 @@ const yhr_uploadKb = async (yhr_req, yhr_res) => {
   } catch (yhr_error) {
     yhr_fs.unlink(yhr_file.path, () => {});
     console.error('[知识库上传失败] ' + yhr_error.message);
-    return yhr_res.status(500).json({ code: 1, msg: yhr_error.message, data: {} });
+    return yhr_res.status(500).json({ code: 1, message: yhr_error.message, data: {} });
   }
 };
 
 const yhr_getKbFiles = (yhr_req, yhr_res) => {
-  return yhr_res.json({ code: 0, msg: 'ok', data: { files: yhr_listKbFiles() } });
+  return yhr_res.json({ code: 0, message: 'ok', data: { files: yhr_listKbFiles() } });
 };
 
 const yhr_removeKbFile = (yhr_req, yhr_res) => {
   const yhr_ok = yhr_deleteKbFile(yhr_req.params.id);
   if (!yhr_ok) {
-    return yhr_res.status(404).json({ code: 1, msg: '知识库文件不存在', data: {} });
+    return yhr_res.status(404).json({ code: 1, message: '知识库文件不存在', data: {} });
   }
-  return yhr_res.json({ code: 0, msg: '已删除', data: {} });
+  return yhr_res.json({ code: 0, message: '已删除', data: {} });
 };
 
 const yhr_health = (yhr_req, yhr_res) => {
   const yhr_silicon = yhr_getProvider('siliconflow');
   return yhr_res.json({
     code: 0,
-    msg: 'TapTap AI 助手服务运行中',
+    message: 'TapTap AI 助手服务运行中',
     data: {
       provider: yhr_silicon.label,
       model: yhr_silicon.model,
